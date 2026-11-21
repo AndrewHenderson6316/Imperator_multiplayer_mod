@@ -1,0 +1,32 @@
+# Country modifiers granted by Multiplayer Mod formables
+
+# Barcino: The Bridal Compact
+barcino_bridal_compact = {
+	happiness_for_wrong_culture_modifier = 0.06
+	cultural_integration_speed_modifier = 0.2
+}
+
+# Toletum: Laws of the Assembly
+toletum_laws_of_the_assembly = {
+	enact_law_cost_modifier = -0.2
+	ruler_popularity_gain = 0.1
+}
+
+# Tolosa: The Gold of Tolosa
+tolosa_gold_of_the_temples = {
+	omen_power = 0.15
+	global_commerce_modifier = 0.1
+	monthly_tyranny = 0.03
+}
+
+# Lesbian League: Daughters of Sappho (active only while a woman leads)
+lsl_daughters_of_sappho = {
+	oratory_tech_investment = 0.1
+	happiness_for_same_culture_modifier = 0.06
+}
+
+# Lesbian League: Mare Sapphicum (permanent)
+lsl_mare_sapphicum = {
+	naval_morale_modifier = 0.05
+	global_commerce_modifier = 0.05
+}

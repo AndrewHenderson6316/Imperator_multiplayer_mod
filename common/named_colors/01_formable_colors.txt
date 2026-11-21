@@ -1,0 +1,15 @@
+colors = {
+	portucale_color = rgb { 32 96 150 }
+
+	saka_madyes_color = rgb { 140 45 35 }
+
+	barcino_color = rgb { 50 70 120 }
+
+	toletum_color = rgb { 55 105 70 }
+
+	tolosa_color = rgb { 180 140 55 }
+
+	lesbian_league_color = rgb { 120 80 160 }
+
+	celtica_color = rgb { 95 110 60 }
+}

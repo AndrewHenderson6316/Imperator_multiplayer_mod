@@ -1,0 +1,134 @@
+PORTUCALE_FLAG = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 32 96 150 }
+	color2 = rgb { 32 96 150 }
+
+	colored_emblem = {
+		texture = "ce_ship_01.dds"
+		color1 = "ck2_white"
+		instance = { scale = { 0.85 0.85 } }
+	}
+	colored_emblem = {
+		texture = "ce_border_waves_02.dds"
+		color1 = "ck2_white"
+		instance = { rotation = 180 }
+		instance = { scale = { 1.0 1.0 } }
+	}
+}
+SAKA_MADYES_FLAG = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 140 45 35 }
+	color2 = rgb { 140 45 35 }
+
+	colored_emblem = {
+		texture = "ce_deer_02.dds"
+		color1 = rgb { 196 150 40 }
+		color2 = rgb { 60 20 15 }
+		instance = {scale = { 0.9 0.9 } }
+	}
+	colored_emblem = {
+		texture = "ce_border_zigzag_01.dds"
+		color1 = rgb { 196 150 40 }
+		color2 = rgb { 60 20 15 }
+		instance = { rotation = 0 }
+		instance = { rotation = 180 }
+	}
+}
+
+BARCINO_FLAG = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 30 45 80 }
+	color2 = rgb { 30 45 80 }
+
+	colored_emblem = {
+		texture = "ce_eagle_04.dds"
+		color1 = rgb { 205 165 60 }
+		color2 = rgb { 235 225 200 }
+		instance = { scale = { 0.75 0.75 } }
+	}
+	colored_emblem = {
+		texture = "ce_border_runes_01.dds"
+		color1 = rgb { 205 165 60 }
+		instance = { rotation = 0 }
+		instance = { rotation = 180 }
+	}
+}
+
+TOLETUM_FLAG = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 35 70 50 }
+	color2 = rgb { 35 70 50 }
+
+	colored_emblem = {
+		texture = "ce_spearhead_01.dds"
+		color1 = rgb { 205 165 60 }
+		color2 = rgb { 235 225 200 }
+		instance = { scale = { 0.9 0.9 } rotation = 270 }
+	}
+	colored_emblem = {
+		texture = "ce_border_runes_01.dds"
+		color1 = rgb { 205 165 60 }
+		instance = { rotation = 0 }
+		instance = { rotation = 180 }
+	}
+}
+
+# Tolosa: the cross of the Volcae Tectosages, gold on dark red with runic borders
+TOLOSA_FLAG = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 60 30 30 }
+	color2 = rgb { 60 30 30 }
+
+	colored_emblem = {
+		texture = "ce_volcae.dds"
+		color1 = rgb { 215 175 60 }
+		color2 = rgb { 240 230 200 }
+		instance = { scale = { 0.8 0.8 } }
+	}
+	colored_emblem = {
+		texture = "ce_border_runes_01.dds"
+		color1 = rgb { 215 175 60 }
+		instance = { rotation = 0 }
+		instance = { rotation = 180 }
+	}
+}
+
+# Lesbian League: Sappho's lyre on violet, with leaf borders
+LESBIAN_LEAGUE_FLAG = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 95 60 140 }
+	color2 = rgb { 95 60 140 }
+
+	colored_emblem = {
+		texture = "ce_lyre.dds"
+		color1 = rgb { 240 225 170 }
+		color2 = rgb { 120 80 160 }
+		instance = { scale = { 0.85 0.85 } }
+	}
+	colored_emblem = {
+		texture = "ce_border_leaves_01.dds"
+		color1 = rgb { 240 225 170 }
+		instance = { rotation = 0 }
+		instance = { rotation = 180 }
+	}
+}
+
+# Celtica: a stone verraco boar on Meseta green
+CELTICA_FLAG = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 70 80 45 }
+	color2 = rgb { 70 80 45 }
+
+	colored_emblem = {
+		texture = "ce_boar_01.dds"
+		color1 = rgb { 215 205 180 }
+		color2 = rgb { 70 80 45 }
+		instance = { scale = { 0.8 0.8 } }
+	}
+	colored_emblem = {
+		texture = "ce_border_iberian_01.dds"
+		color1 = rgb { 215 205 180 }
+		instance = { rotation = 0 }
+		instance = { rotation = 180 }
+	}
+}

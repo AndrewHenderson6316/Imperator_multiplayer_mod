@@ -1,0 +1,209 @@
+country_decisions = {
+
+	# Form the Lesbian League
+	form_lesbian_league = {
+
+		potential = {
+			num_of_cities >= 1
+			NOT = { tag = LSL }
+			primary_culture = aeolian
+			NOR = {
+				is_tier_2_formable_trigger = yes
+				is_endgame_tag_trigger = yes
+			}
+			OR = {
+				is_ai = no
+				num_of_cities >= 20
+			}
+		}
+
+		highlight = {
+			scope:province = {
+				OR = {
+					is_in_area = aeolia_area
+					is_in_area = aegean_islands_area
+				}
+			}
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = formable_not_lesbian_league_exists
+				NOT = {
+					any_country = {
+						tag = LSL
+					}
+				}
+			}
+			can_form_nation_trigger = yes
+			owns_or_subject_owns_area = aeolia_area
+			owns_or_subject_owns_area = aegean_islands_area
+			custom_tooltip = {
+				text = lesbian_league_capital_tt
+				capital_scope = { province_id = 283 }
+			}
+		}
+
+		effect = {
+			custom_tooltip = "tier_2_formable_tooltip"
+			change_country_name = "LESBIAN_LEAGUE_NAME"
+			hidden_effect = {
+				change_country_adjective = "LESBIAN_LEAGUE_ADJECTIVE"
+				change_country_color = "lesbian_league_color"
+				change_country_flag = LESBIAN_LEAGUE_FLAG
+				change_country_tag = LSL
+			}
+			set_country_heritage = lesbian_league_heritage
+			set_gender_equality = yes
+			capital_scope = {
+				capital_formable_medium_effect = yes
+				if = {
+					limit = { has_city_status = no }
+					set_city_status = city
+				}
+				else = {
+					formable_capital_modifier_normal_effect = yes
+				}
+			}
+			add_3_free_province_investments = yes
+
+			custom_tooltip = "lesbian_league_sappho_tt"
+			hidden_effect = {
+				create_character = {
+					first_name = "Sappho"
+					female = yes
+					age = 30
+					culture = culture:aeolian
+					religion = root.religion
+					no_traits = yes
+					dna = "AuwC7LGAsYDlf+V/ApcClwAbABsCdAJ0Ao4CjgOuA64CkAKQAosCiwJ5AnkDmgOaAoQChAJoAmgBVAFUAmwCbAKDAoMCfAJ8AmsCawJ5AnkCZwJnAm0CbQBDAEMCagJqAoACgAJ5AnkCeQJ5AooCigJ7AnsClQKVAmoCagKIAogChAKEAoMCgwKSApICbQJtAoMCgwKWApYCjAKMApUClQJrAmsBYgFiAEMAQwKQApACdwJ3AnECcQJ/An8CmQKZAo4CjgKHAocCbQJtAm4CbgJxAnECaQJpAnECcQKDAoMCagJqAncCdwKAAoAAPwA/ABAAEAAgACABfAF8AG0AbQL9Av0A1ADUAA0ADQKKAooBRQFFAEgASAB/AH8AOQA5APAA8AEPAQ8AzwDPArYCtgD9AP0B4AHgABcAFwB/AH8C1ALUAGYAZgDZANkArACsAAAAAATQBNAACgAKA1gDWABzAHMAdQB1AQYBBgCaAJoHXAdcAH8AfwDOAM4F7wXvADMAMwXIBcgCfgJ+AqwCrAAAAAAAAAAAAAAAAA=="
+					save_scope_as = lsl_sappho
+				}
+				scope:lsl_sappho = {
+					add_finesse = 3
+					add_charisma = 4
+					add_trait = poet
+					add_trait = silver_tongued
+					add_trait = cultured
+					add_trait = scholar
+				}
+				current_ruler = {
+					add_friend = scope:lsl_sappho
+				}
+				create_family = scope:lsl_sappho
+				set_as_ruler = scope:lsl_sappho
+			}
+			custom_tooltip = "lesbian_league_daughters_tt"
+			hidden_effect = {
+				trigger_event = { id = lesbian_league.1 }
+			}
+
+			custom_tooltip = "form_lesbian_league_claims_tooltip"
+			hidden_effect = {
+				area:sporades_area = { formable_area_province_effect = yes }
+				area:crete_area = { formable_area_province_effect = yes }
+				p:286 = { if = { limit = { NOT = { owner = root } } add_claim = root } }	# Chios
+				p:1974 = { if = { limit = { NOT = { owner = root } } add_claim = root } }	# Samos
+				p:270 = { if = { limit = { NOT = { owner = root } } add_claim = root } }	# Lemnos
+				p:297 = { if = { limit = { NOT = { owner = root } } add_claim = root } }	# Imbros
+				p:1774 = { if = { limit = { NOT = { owner = root } } add_claim = root } }	# Samothrake
+				p:356 = { if = { limit = { NOT = { owner = root } } add_claim = root } }	# Thasos
+				p:277 = { if = { limit = { NOT = { owner = root } } add_claim = root } }	# Skyros
+				p:420 = { if = { limit = { NOT = { owner = root } } add_claim = root } }	# Peparethos
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+ # Rename Aegean decision
+	proclaim_mare_sapphicum = {
+
+		potential = {
+			tag = LSL
+			NOT = { has_variable = lsl_mare_sapphicum_proclaimed }
+		}
+
+		highlight = {
+			scope:province = {
+				OR = {
+					is_in_area = sporades_area
+					is_in_area = crete_area
+					province_id = 286
+					province_id = 1974
+					province_id = 270
+					province_id = 297
+					province_id = 1774
+					province_id = 356
+					province_id = 277
+					province_id = 420
+					province_id = 220
+					province_id = 1903
+					province_id = 452
+				}
+			}
+		}
+
+		allow = {
+			owns_or_subject_owns_area = sporades_area
+			owns_or_subject_owns_area = crete_area
+			owns_or_subject_owns = 286	# Chios
+			owns_or_subject_owns = 1974	# Samos
+			owns_or_subject_owns = 270	# Lemnos
+			owns_or_subject_owns = 297	# Imbros
+			owns_or_subject_owns = 1774	# Samothrake
+			owns_or_subject_owns = 356	# Thasos
+			owns_or_subject_owns = 277	# Skyros
+			owns_or_subject_owns = 420	# Peparethos
+			owns_or_subject_owns = 220	# Ikaria
+			owns_or_subject_owns = 1903	# Andros
+			owns_or_subject_owns = 452	# Tenos
+		}
+
+		effect = {
+			set_variable = lsl_mare_sapphicum_proclaimed
+			custom_tooltip = "proclaim_mare_sapphicum_rename_tt"
+			hidden_effect = {
+				p:2590 = { change_province_name = "Mare Sapphicum" }
+				p:2592 = { change_province_name = "Mare Sapphicum" }
+				p:2593 = { change_province_name = "Mare Sapphicum" }
+				p:2594 = { change_province_name = "Mare Sapphicum" }
+				p:2595 = { change_province_name = "Mare Sapphicum" }
+				p:2603 = { change_province_name = "Mare Sapphicum" }
+				p:2604 = { change_province_name = "Mare Sapphicum" }
+				p:2605 = { change_province_name = "Mare Sapphicum" }
+				p:2607 = { change_province_name = "Mare Sapphicum" }
+				p:2608 = { change_province_name = "Mare Sapphicum" }
+				p:2609 = { change_province_name = "Mare Sapphicum" }
+				p:2614 = { change_province_name = "Mare Sapphicum" }
+				p:2615 = { change_province_name = "Mare Sapphicum" }
+				p:2616 = { change_province_name = "Mare Sapphicum" }
+				p:2617 = { change_province_name = "Mare Sapphicum" }
+				p:2619 = { change_province_name = "Mare Sapphicum" }
+				p:2620 = { change_province_name = "Mare Sapphicum" }
+				p:2621 = { change_province_name = "Mare Sapphicum" }
+				p:2622 = { change_province_name = "Mare Sapphicum" }
+				p:5865 = { change_province_name = "Mare Sapphicum" }
+				p:6418 = { change_province_name = "Mare Sapphicum" }
+				p:6436 = { change_province_name = "Mare Sapphicum" }
+				p:6437 = { change_province_name = "Mare Sapphicum" }
+				p:7747 = { change_province_name = "Mare Sapphicum" }
+				p:7748 = { change_province_name = "Mare Sapphicum" }
+				p:7749 = { change_province_name = "Mare Sapphicum" }
+				p:7750 = { change_province_name = "Mare Sapphicum" }
+				p:7906 = { change_province_name = "Mare Sapphicum" }
+				p:7907 = { change_province_name = "Mare Sapphicum" }
+				p:8020 = { change_province_name = "Mare Sapphicum" }
+			}
+			add_country_modifier = {
+				name = lsl_mare_sapphicum
+				duration = -1
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

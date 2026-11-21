@@ -1,0 +1,108 @@
+country_decisions = {
+
+	# Form Tolosa
+	form_tolosa = {
+
+		potential = {
+			num_of_cities >= 1
+			NOT = { tag = TUL }
+			primary_culture = gothonic
+			NOR = {
+				is_tier_2_formable_trigger = yes
+				is_endgame_tag_trigger = yes
+			}
+			OR = {
+				is_ai = no
+				num_of_cities >= 30
+			}
+		}
+
+		highlight = {
+			scope:province = {
+				OR = {
+					is_in_area = narbonensis_orientalis_area
+					is_in_area = narbonensis_occidentalis_area
+					is_in_area = aquitania_orientalis_area
+					is_in_area = cessetania_area
+					is_in_area = indiketia_area
+					is_in_area = carpetania_area
+					is_in_area = lobetania_area
+				}
+			}
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = formable_not_tolosa_exists
+				NOT = {
+					any_country = {
+						tag = TUL
+					}
+				}
+			}
+			can_form_nation_trigger = yes
+			owns_or_subject_owns_area = narbonensis_orientalis_area
+			owns_or_subject_owns_area = narbonensis_occidentalis_area
+			owns_or_subject_owns_area = aquitania_orientalis_area
+			custom_tooltip = {
+				text = tolosa_iberian_core_tt
+				OR = {
+					owns_or_subject_owns_area = cessetania_area
+					owns_or_subject_owns_area = indiketia_area
+					owns_or_subject_owns_area = carpetania_area
+					owns_or_subject_owns_area = lobetania_area
+				}
+			}
+			custom_tooltip = {
+				text = tolosa_capital_tt
+				capital_scope = { province_id = 2265 }
+			}
+			custom_tooltip = {
+				text = tolosa_temple_tt
+				OR = {
+					is_ai = yes
+					p:2265 = { num_of_temple_building >= 1 }
+				}
+			}
+		}
+
+		effect = {
+			custom_tooltip = "tier_2_formable_tooltip"
+			change_country_name = "TOLOSA_NAME"
+			hidden_effect = {
+				change_country_adjective = "TOLOSA_ADJECTIVE"
+				change_country_color = "tolosa_color"
+				change_country_flag = TOLOSA_FLAG
+				change_country_tag = TUL
+			}
+			set_country_heritage = tolosa_heritage
+			capital_scope = {
+				capital_formable_medium_effect = yes
+				if = {
+					limit = { has_city_status = no }
+					set_city_status = city
+				}
+				else = {
+					formable_capital_modifier_normal_effect = yes
+				}
+			}
+			add_3_free_province_investments = yes
+
+			add_treasury = 500
+			add_country_modifier = {
+				name = tolosa_gold_of_the_temples
+				duration = 7300
+			}
+
+			custom_tooltip = "form_tolosa_claims_tooltip"
+			hidden_effect = {
+				region:aquitaine_region = { formable_region_province_effect = yes }
+				region:tarraconensis_region = { formable_region_province_effect = yes }
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

@@ -1,0 +1,38 @@
+﻿namespace = lesbian_league
+
+# Daughters of Sappho
+lesbian_league.1 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = { tag = LSL }
+			if = {
+				limit = {
+					exists = current_ruler
+					current_ruler = { is_female = yes }
+				}
+				if = {
+					limit = { NOT = { has_country_modifier = lsl_daughters_of_sappho } }
+					add_country_modifier = {
+						name = lsl_daughters_of_sappho
+						duration = -1
+					}
+				}
+			}
+			else_if = {
+				limit = { has_country_modifier = lsl_daughters_of_sappho }
+				remove_country_modifier = lsl_daughters_of_sappho
+			}
+			trigger_event = {
+				id = lesbian_league.1
+				days = 365
+			}
+		}
+		else_if = {
+			limit = { has_country_modifier = lsl_daughters_of_sappho }
+			remove_country_modifier = lsl_daughters_of_sappho
+		}
+	}
+}

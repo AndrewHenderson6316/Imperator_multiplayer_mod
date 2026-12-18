@@ -1,0 +1,224 @@
+﻿# Madyan Empire: roll a prophecy of the Enarees. Requires scope:madyan_oracle_host (the Madyan Empire).
+# Base 20% good, 50% mixed, 30% bad. Each hemp province moves 2% to good, from bad first (down to 10%), then from mixed (down to 20%). Cap: 70% good.
+madyan_enaree_prophecy_effect = {
+	random_list = {
+		20 = {
+			modifier = {
+				add = 2
+				scope:madyan_oracle_host = { any_owned_province = { count >= 1 trade_goods = hemp } }
+			}
+			modifier = {
+				add = 2
+				scope:madyan_oracle_host = { any_owned_province = { count >= 2 trade_goods = hemp } }
+			}
+			modifier = {
+				add = 2
+				scope:madyan_oracle_host = { any_owned_province = { count >= 3 trade_goods = hemp } }
+			}
+			modifier = {
+				add = 2
+				scope:madyan_oracle_host = { any_owned_province = { count >= 4 trade_goods = hemp } }
+			}
+			modifier = {
+				add = 2
+				scope:madyan_oracle_host = { any_owned_province = { count >= 5 trade_goods = hemp } }
+			}
+			modifier = {
+				add = 2
+				scope:madyan_oracle_host = { any_owned_province = { count >= 6 trade_goods = hemp } }
+			}
+			modifier = {
+				add = 2
+				scope:madyan_oracle_host = { any_owned_province = { count >= 7 trade_goods = hemp } }
+			}
+			modifier = {
+				add = 2
+				scope:madyan_oracle_host = { any_owned_province = { count >= 8 trade_goods = hemp } }
+			}
+			modifier = {
+				add = 2
+				scope:madyan_oracle_host = { any_owned_province = { count >= 9 trade_goods = hemp } }
+			}
+			modifier = {
+				add = 2
+				scope:madyan_oracle_host = { any_owned_province = { count >= 10 trade_goods = hemp } }
+			}
+			modifier = {
+				add = 2
+				scope:madyan_oracle_host = { any_owned_province = { count >= 11 trade_goods = hemp } }
+			}
+			modifier = {
+				add = 2
+				scope:madyan_oracle_host = { any_owned_province = { count >= 12 trade_goods = hemp } }
+			}
+			modifier = {
+				add = 2
+				scope:madyan_oracle_host = { any_owned_province = { count >= 13 trade_goods = hemp } }
+			}
+			modifier = {
+				add = 2
+				scope:madyan_oracle_host = { any_owned_province = { count >= 14 trade_goods = hemp } }
+			}
+			modifier = {
+				add = 2
+				scope:madyan_oracle_host = { any_owned_province = { count >= 15 trade_goods = hemp } }
+			}
+			modifier = {
+				add = 2
+				scope:madyan_oracle_host = { any_owned_province = { count >= 16 trade_goods = hemp } }
+			}
+			modifier = {
+				add = 2
+				scope:madyan_oracle_host = { any_owned_province = { count >= 17 trade_goods = hemp } }
+			}
+			modifier = {
+				add = 2
+				scope:madyan_oracle_host = { any_owned_province = { count >= 18 trade_goods = hemp } }
+			}
+			modifier = {
+				add = 2
+				scope:madyan_oracle_host = { any_owned_province = { count >= 19 trade_goods = hemp } }
+			}
+			modifier = {
+				add = 2
+				scope:madyan_oracle_host = { any_owned_province = { count >= 20 trade_goods = hemp } }
+			}
+			modifier = {
+				add = 2
+				scope:madyan_oracle_host = { any_owned_province = { count >= 21 trade_goods = hemp } }
+			}
+			modifier = {
+				add = 2
+				scope:madyan_oracle_host = { any_owned_province = { count >= 22 trade_goods = hemp } }
+			}
+			modifier = {
+				add = 2
+				scope:madyan_oracle_host = { any_owned_province = { count >= 23 trade_goods = hemp } }
+			}
+			modifier = {
+				add = 2
+				scope:madyan_oracle_host = { any_owned_province = { count >= 24 trade_goods = hemp } }
+			}
+			modifier = {
+				add = 2
+				scope:madyan_oracle_host = { any_owned_province = { count >= 25 trade_goods = hemp } }
+			}
+			custom_tooltip = madyan_prophecy_good_tt
+			hidden_effect = {
+				trigger_event = { id = madyan.30 }
+			}
+		}
+		50 = {
+			modifier = {
+				add = -2
+				scope:madyan_oracle_host = { any_owned_province = { count >= 11 trade_goods = hemp } }
+			}
+			modifier = {
+				add = -2
+				scope:madyan_oracle_host = { any_owned_province = { count >= 12 trade_goods = hemp } }
+			}
+			modifier = {
+				add = -2
+				scope:madyan_oracle_host = { any_owned_province = { count >= 13 trade_goods = hemp } }
+			}
+			modifier = {
+				add = -2
+				scope:madyan_oracle_host = { any_owned_province = { count >= 14 trade_goods = hemp } }
+			}
+			modifier = {
+				add = -2
+				scope:madyan_oracle_host = { any_owned_province = { count >= 15 trade_goods = hemp } }
+			}
+			modifier = {
+				add = -2
+				scope:madyan_oracle_host = { any_owned_province = { count >= 16 trade_goods = hemp } }
+			}
+			modifier = {
+				add = -2
+				scope:madyan_oracle_host = { any_owned_province = { count >= 17 trade_goods = hemp } }
+			}
+			modifier = {
+				add = -2
+				scope:madyan_oracle_host = { any_owned_province = { count >= 18 trade_goods = hemp } }
+			}
+			modifier = {
+				add = -2
+				scope:madyan_oracle_host = { any_owned_province = { count >= 19 trade_goods = hemp } }
+			}
+			modifier = {
+				add = -2
+				scope:madyan_oracle_host = { any_owned_province = { count >= 20 trade_goods = hemp } }
+			}
+			modifier = {
+				add = -2
+				scope:madyan_oracle_host = { any_owned_province = { count >= 21 trade_goods = hemp } }
+			}
+			modifier = {
+				add = -2
+				scope:madyan_oracle_host = { any_owned_province = { count >= 22 trade_goods = hemp } }
+			}
+			modifier = {
+				add = -2
+				scope:madyan_oracle_host = { any_owned_province = { count >= 23 trade_goods = hemp } }
+			}
+			modifier = {
+				add = -2
+				scope:madyan_oracle_host = { any_owned_province = { count >= 24 trade_goods = hemp } }
+			}
+			modifier = {
+				add = -2
+				scope:madyan_oracle_host = { any_owned_province = { count >= 25 trade_goods = hemp } }
+			}
+			custom_tooltip = madyan_prophecy_mixed_tt
+			hidden_effect = {
+				trigger_event = { id = madyan.31 }
+			}
+		}
+		30 = {
+			modifier = {
+				add = -2
+				scope:madyan_oracle_host = { any_owned_province = { count >= 1 trade_goods = hemp } }
+			}
+			modifier = {
+				add = -2
+				scope:madyan_oracle_host = { any_owned_province = { count >= 2 trade_goods = hemp } }
+			}
+			modifier = {
+				add = -2
+				scope:madyan_oracle_host = { any_owned_province = { count >= 3 trade_goods = hemp } }
+			}
+			modifier = {
+				add = -2
+				scope:madyan_oracle_host = { any_owned_province = { count >= 4 trade_goods = hemp } }
+			}
+			modifier = {
+				add = -2
+				scope:madyan_oracle_host = { any_owned_province = { count >= 5 trade_goods = hemp } }
+			}
+			modifier = {
+				add = -2
+				scope:madyan_oracle_host = { any_owned_province = { count >= 6 trade_goods = hemp } }
+			}
+			modifier = {
+				add = -2
+				scope:madyan_oracle_host = { any_owned_province = { count >= 7 trade_goods = hemp } }
+			}
+			modifier = {
+				add = -2
+				scope:madyan_oracle_host = { any_owned_province = { count >= 8 trade_goods = hemp } }
+			}
+			modifier = {
+				add = -2
+				scope:madyan_oracle_host = { any_owned_province = { count >= 9 trade_goods = hemp } }
+			}
+			modifier = {
+				add = -2
+				scope:madyan_oracle_host = { any_owned_province = { count >= 10 trade_goods = hemp } }
+			}
+			custom_tooltip = madyan_prophecy_bad_tt
+			hidden_effect = {
+				trigger_event = { id = madyan.32 }
+			}
+		}
+	}
+}

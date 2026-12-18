@@ -1,0 +1,74 @@
+﻿country_decisions = {
+
+	# Form the Imperium Romaniae (tier 2, Nova Roma)
+	form_imperium_romaniae = {
+
+		potential = {
+			num_of_cities >= 1
+			tag = NVR
+		}
+
+		highlight = {
+			scope:province = {
+				OR = {
+					is_in_area = europa_area
+					is_in_area = thracia_area
+					is_in_area = bithynia_inferior_area
+				}
+			}
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = formable_not_imperium_romaniae_exists
+				NOT = {
+					any_country = {
+						tag = IRO
+					}
+				}
+			}
+			can_form_nation_trigger = yes
+			latin_left_italy_trigger = yes
+			owns_or_subject_owns_area = europa_area
+			owns_or_subject_owns_area = thracia_area
+			owns_or_subject_owns_area = bithynia_inferior_area
+		}
+
+		effect = {
+			custom_tooltip = "tier_2_formable_tooltip"
+			change_country_name = "IMPERIUM_ROMANIAE_NAME"
+			hidden_effect = {
+				change_country_adjective = "IMPERIUM_ROMANIAE_ADJECTIVE"
+				change_country_color = "imperium_romaniae_color"
+				change_country_flag = IMPERIUM_ROMANIAE_FLAG
+				change_country_tag = IRO
+			}
+			custom_tooltip = helvetia_peregrina_heritage_kept_tt
+			libyan_become_kingdom_effect = yes
+			custom_tooltip = imperium_romaniae_capital_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { capital_scope = { province_id = 1453 } } }
+					set_capital = 1453
+				}
+			}
+			p:1453 = {
+				capital_formable_medium_effect = yes
+				formable_capital_modifier_normal_effect = yes
+			}
+			add_3_free_province_investments = yes
+
+			custom_tooltip = "form_imperium_romaniae_claims_tooltip"
+			hidden_effect = {
+				region:thrace_region = { formable_region_province_effect = yes }
+				region:macedonia_region = { formable_region_province_effect = yes }
+				region:greece_region = { formable_region_province_effect = yes }
+				region:bithynia_region = { formable_region_province_effect = yes }
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

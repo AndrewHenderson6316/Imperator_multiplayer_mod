@@ -1,0 +1,27 @@
+﻿namespace = troia_nova
+
+# Found Troia Nova: choose whether the new city becomes the capital
+troia_nova.1 = {
+	type = country_event
+	title = "troia_nova.1.t"
+	desc = "troia_nova.1.desc"
+	picture = throneroom
+
+	option = {
+		name = "troia_nova.1.a"
+		if = {
+			limit = { owns = 2022 }
+			set_capital = 2022
+			hidden_effect = {
+				p:2022.state = {
+					set_state_capital = 2022
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "troia_nova.1.b"
+		add_political_influence = 25
+	}
+}

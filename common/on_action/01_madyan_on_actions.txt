@@ -1,0 +1,6 @@
+﻿# Madyan Empire: the Curse of Artimpasa
+on_being_born = {
+	events = {
+		madyan.40
+	}
+}

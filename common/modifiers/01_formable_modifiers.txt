@@ -1,4 +1,4 @@
-# Country modifiers granted by Multiplayer Mod formables
+﻿# Country modifiers granted by Multiplayer Mod formables
 
 # Barcino: The Bridal Compact
 barcino_bridal_compact = {
@@ -29,4 +29,436 @@ lsl_daughters_of_sappho = {
 lsl_mare_sapphicum = {
 	naval_morale_modifier = 0.05
 	global_commerce_modifier = 0.05
+}
+
+# Troia Nova: Return to Ilion
+troia_nova_return_to_ilion = {
+	naval_morale_modifier = 0.1
+	agressive_expansion_impact = -0.1
+}
+
+# Troia Nova: the new Troy at Londinium (province modifier)
+troia_nova_new_troy = {
+	local_building_slot = 1
+	local_population_capacity_modifier = 0.15
+}
+
+# Hyperborea: the Marrow-Peace (province modifier)
+hyperborea_marrow_peace = {
+	local_defensive = 0.25
+	local_hostile_attrition = 2
+}
+
+# Hyperborea: Host of the Feast
+hyperborea_host_of_the_feast = {
+	diplomatic_reputation = 1
+	global_capital_trade_routes = 1
+}
+
+# Avar Khaganate: the Ring (province modifier)
+avar_the_ring = {
+	local_defensive = 0.25
+	local_tax_modifier = 0.25
+	local_building_slot = 1
+}
+
+# Hesperides: the Golden Orchard (province modifier, capital)
+hesperides_golden_orchard = {
+	local_population_capacity_modifier = 0.2
+	local_monthly_food = 3
+	local_defensive = 0.25
+	local_hostile_attrition = 2
+}
+
+# Hesperides: Oasis orchard (province modifier)
+hesperides_oasis_orchard = {
+	local_population_capacity_modifier = 0.15
+	local_monthly_food = 2
+}
+
+# Amazonia: the Girdle of Hippolyta
+amazonia_girdle_of_hippolyta = {
+	land_morale_modifier = 0.05
+	discipline = 0.025
+}
+
+# Austrasia: Mayor of the Palace
+austrasia_mayor_of_the_palace = {
+	monthly_political_influence_modifier = 0.2
+	monthly_legitimacy = -0.02
+}
+
+# Burgundia: the Law of Gundobad
+burgundia_gundobad_law = {
+	global_unrest = -0.15
+	cultural_integration_speed_modifier = 0.1
+}
+
+# Alesia: Burn the Granaries
+alesia_burned_granaries = {
+	hostile_attrition = 1
+	global_monthly_food_modifier = -0.25
+}
+
+# Sakastan: Saka chieftains
+sakastan_saka_chieftains = {
+	horse_archers_morale = 0.05
+	land_morale_recovery = 0.05
+}
+
+# Sakastan: House of Suren
+sakastan_house_of_suren = {
+	heavy_cavalry_offensive = 0.1
+	global_nobles_happyness = 0.06
+}
+
+# Sakastan: Helmand canals (province modifier)
+sakastan_canal_fields = {
+	local_monthly_food_modifier = 0.2
+	local_population_capacity_modifier = 0.1
+}
+
+# Kingdom of Eunus: Judgement of the Masters
+eunus_vengeance = {
+	global_freemen_happyness = 0.08
+	land_morale_recovery = 0.05
+}
+
+eunus_mercy = {
+	improve_relation_impact = 0.2
+	happiness_for_wrong_culture_group_modifier = 0.04
+}
+
+# Kingdom of Eunus: Coins of Demeter
+eunus_coins_of_demeter_mod = {
+	happiness_for_wrong_culture_group_modifier = 0.06
+	global_commerce_modifier = 0.05
+}
+
+# Aquitaine: Summon the Dukes
+aquitaine_ducal_privileges = {
+	governor_loyalty = 10
+	global_tax_modifier = -0.05
+}
+
+aquitaine_dukes_humbled = {
+	governor_loyalty = 5
+	global_monthly_state_loyalty = 0.05
+}
+
+# Mediolania: The Crossroads of Britain
+mediolania_crossroads_mod = {
+	build_expensive_roads_cost_modifier = -0.3
+	global_state_trade_routes = 0.15
+	global_commerce_modifier = 0.05
+}
+
+# Mediolania: Salt works of Salinae (province modifier)
+mediolania_salt_works = {
+	local_goods_from_slaves = 1
+	local_tax_modifier = 0.1
+}
+
+# Mediolania: Planned towns (province modifier)
+mediolania_planned_town = {
+	local_building_slot = 1
+	local_population_capacity_modifier = 0.1
+}
+
+# Troia Nova: the new Troy (country commerce)
+troia_nova_new_troy_commerce = {
+	global_commerce_modifier = 0.1
+}
+
+# Hyperborea: the Marrow-Peace (country commerce)
+hyperborea_marrow_peace_commerce = {
+	global_commerce_modifier = 0.1
+}
+
+# Hesperides: the Golden Orchard (country commerce)
+hesperides_golden_orchard_commerce = {
+	global_commerce_modifier = 0.15
+}
+
+# Shamsighiram: the Emesene reform (archers)
+shamsighiram_emesene_reform = {
+	archers_offensive = 0.1
+}
+
+# Minoa: the Drains of Knossos (province)
+minoa_drains = {
+	local_building_slot = 1
+	local_population_capacity = 10
+}
+
+# Minoa: Clear the Seas, hunt the pirates
+minoa_thalassocracy = {
+	global_capital_trade_routes = 1
+	naval_morale_modifier = 0.1
+}
+
+# Minoa: Clear the Seas, pirate clients
+minoa_pirate_clients = {
+	ship_cost = -0.15
+	naval_range = 0.25
+	diplomatic_reputation = -1
+}
+
+# Minoa: the Bull-Leaping Games
+minoa_bull_games = {
+	global_population_happiness = 0.05
+}
+
+minoa_royal_bull_games = {
+	global_population_happiness = 0.08
+}
+
+# Senate of Osca: the White Doe of Diana
+osca_white_doe = {
+	omen_power = 0.1
+}
+
+# Senate of Osca: the School at Osca
+osca_school = {
+	global_pop_assimilation_speed_modifier = 0.25
+}
+
+# Senate of Osca: Roman Discipline for Iberian Warriors
+osca_roman_discipline = {
+	discipline = 0.05
+}
+
+# Senate of Osca: Seat the Iberian Nobles
+osca_iberian_senators = {
+	happiness_for_wrong_culture_modifier = 0.1
+	happiness_for_wrong_culture_group_modifier = 0.1
+}
+
+# Senate of Osca: Keep it Roman (country culture)
+osca_true_senate = {
+	culture_happiness_modifier = 0.05
+}
+
+# Madyan Empire: the Twenty-Eight Years (temporary)
+madyan_twenty_eight_years = {
+	happiness_for_wrong_culture_modifier = 0.15
+	global_tax_modifier = 0.1
+	light_cavalry_morale = 0.1
+	horse_archers_morale = 0.1
+	diplomatic_reputation = 1
+}
+
+# Madyan Empire: the Lasting Dominion (all pillars completed)
+madyan_lasting_dominion = {
+	happiness_for_wrong_culture_modifier = 0.08
+	global_tax_modifier = 0.05
+	light_cavalry_morale = 0.05
+	horse_archers_morale = 0.05
+	diplomatic_reputation = 1
+	build_time = -0.1
+	build_cost = -0.1
+}
+
+# Madyan Empire: Lords of Asia by the Sword (Banquet survived)
+madyan_dominion_by_the_sword = {
+	happiness_for_wrong_culture_modifier = 0.05
+	global_tax_modifier = 0.2
+	light_cavalry_morale = 0.2
+	horse_archers_morale = 0.2
+	discipline = 0.05
+	tribute_income_modifier = 0.25
+}
+
+# Madyan Empire pillar: the Gold of Pharaoh
+madyan_tribute_of_pharaoh = {
+	global_commerce_modifier = 0.1
+}
+
+# Madyan Empire pillar: the Sanctuary of the Enarees (province)
+madyan_enaree_sanctuary = {
+	local_unrest = -1
+	local_tax_modifier = 0.1
+}
+
+# Madyan Empire pillar: Wed the Median Court
+madyan_median_court = {
+	monthly_political_influence_modifier = 0.1
+	character_loyalty = 5
+}
+
+# Madyan Empire pillar: Purge the Median Nobility (province)
+madyan_purge_terror = {
+	local_unrest = 3
+}
+
+madyan_cowed_medes = {
+	local_unrest = -1
+}
+
+# Madyan Empire pillar: Garrison the Zagros (province)
+madyan_zagros_garrison = {
+	local_unrest = -2
+	local_defensive = 0.15
+}
+
+# Madyan Empire pillar: Settle the Saka (province)
+madyan_saka_settlement = {
+	local_manpower_modifier = 0.1
+	local_tribesmen_output = 0.1
+}
+
+# Madyan Empire: prophecies of the Enarees (5 years)
+madyan_prophecy_good_victory = {
+	land_morale_modifier = 0.1
+	discipline = 0.05
+}
+
+madyan_prophecy_good_plenty = {
+	global_population_growth = 0.1
+	global_monthly_food_modifier = 0.15
+}
+
+madyan_prophecy_good_wealth = {
+	global_commerce_modifier = 0.15
+	global_tax_modifier = 0.1
+}
+
+madyan_prophecy_good_dynasty = {
+	character_loyalty = 10
+	ruler_popularity_gain = 0.1
+}
+
+madyan_prophecy_mixed_victory = {
+	land_morale_modifier = 0.1
+	manpower_recovery_speed = -0.15
+}
+
+madyan_prophecy_mixed_wealth = {
+	global_commerce_modifier = 0.15
+	stability_monthly_change = -0.05
+}
+
+madyan_prophecy_mixed_plenty = {
+	global_population_growth = 0.1
+	global_population_happiness = -0.05
+}
+
+madyan_prophecy_bad_defeat = {
+	land_morale_modifier = -0.1
+}
+
+madyan_prophecy_bad_famine = {
+	global_population_growth = -0.1
+}
+
+madyan_prophecy_bad_treachery = {
+	character_loyalty = -10
+}
+
+# Madyan Empire: Cyaxares' Banquet
+madyan_banquet_of_cyaxares = {
+	discipline = -0.1
+	land_morale_modifier = -0.15
+	manpower_recovery_speed = -0.25
+}
+
+madyan_palace_looted = {
+	local_tax_modifier = -0.25
+	local_unrest = 2
+}
+
+# Myrmidonia: Phthia rebuilt (province)
+myrmidonia_phthia = {
+	local_manpower_modifier = 0.15
+}
+
+# Kshaharata: the Sudarshana Lake (province)
+kshaharata_sudarshana_dam = {
+	local_monthly_food_modifier = 0.25
+	local_population_capacity = 8
+	local_output_modifier = 0.1
+}
+
+# Kshaharata: the Junagadh Inscription
+kshaharata_sanskrit_patrons = {
+	happiness_for_wrong_culture_group_modifier = 0.1
+	research_points_modifier = 0.05
+}
+
+kshaharata_saka_ways = {
+	horse_archers_morale = 0.1
+	light_cavalry_morale = 0.1
+	happiness_for_same_culture_modifier = 0.05
+}
+
+# Kshaharata: the Port of Barygaza
+kshaharata_yavana_trade = {
+	global_capital_trade_routes = 1
+}
+
+kshaharata_barygaza_port = {
+	state_commerce_modifier = 0.25
+}
+
+# Kshaharata: the Saka Era
+kshaharata_saka_era_mod = {
+	global_tax_modifier = 0.05
+}
+
+kshaharata_saka_era_kings = {
+	monthly_legitimacy = 0.05
+}
+
+kshaharata_saka_era_lords = {
+	ruler_popularity_gain = 0.1
+}
+
+# Kshaharata: the ruling houses (only one at a time)
+kshaharata_rule_kshaharata = {
+	global_commerce_modifier = 0.1
+	global_tax_modifier = 0.05
+}
+
+kshaharata_rule_kardamaka = {
+	build_cost = -0.15
+	happiness_for_same_culture_modifier = 0.05
+}
+
+kshaharata_rule_rudrasimha = {
+	global_defensive = 0.1
+	levy_size_multiplier = 0.05
+}
+
+# Kshaharata: a rival house waits for its chance
+kshaharata_rival_house = {
+	civil_war_threshold = -0.1
+}
+
+# Kshaharata: the Council of Satraps
+kshaharata_council = {
+	character_loyalty = 10
+	civil_war_threshold = 0.1
+}
+
+# Helvetia Peregrina: the Great Migration
+helvetia_great_migration = {
+	start_migration_cost_modifier = -0.375
+}
+
+# Noviodunon: Raise New Oppida
+helvetia_new_oppida = {
+	price_found_city_cost_modifier = -0.5
+}
+
+# Skenitai: the Road North
+skenitai_road_north = {
+	start_migration_cost_modifier = -0.375
+}
+
+nomades_herds_loosed = {
+	start_migration_cost_modifier = -0.375
+}
+
+asbystae_chariots_harnessed = {
+	start_migration_cost_modifier = -0.375
 }

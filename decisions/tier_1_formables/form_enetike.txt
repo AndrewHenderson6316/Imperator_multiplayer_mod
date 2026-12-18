@@ -1,0 +1,191 @@
+﻿country_decisions = {
+
+	# Form Enetike (tier 1, Sacrani)
+	form_enetike = {
+
+		potential = {
+			num_of_cities >= 1
+			tag = SCR
+		}
+
+		highlight = {
+			scope:province = {
+				OR = {
+					province_id = 1812
+					province_id = 1814
+					province_id = 1815
+					province_id = 1816
+				}
+			}
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = formable_not_enetike_exists
+				NOT = {
+					any_country = {
+						tag = ENT
+					}
+				}
+			}
+			can_form_nation_trigger = yes
+			latin_left_italy_trigger = yes
+			owns_or_subject_owns = 1812
+			owns_or_subject_owns = 1814
+			owns_or_subject_owns = 1815
+			owns_or_subject_owns = 1816
+		}
+
+		effect = {
+			custom_tooltip = "tier_1_formable_tooltip"
+			change_country_name = "ENETIKE_NAME"
+			hidden_effect = {
+				change_country_adjective = "ENETIKE_ADJECTIVE"
+				change_country_color = "enetike_color"
+				change_country_flag = ENETIKE_FLAG
+				change_country_tag = ENT
+			}
+			custom_tooltip = helvetia_peregrina_heritage_kept_tt
+			libyan_settle_government_effect = yes
+			custom_tooltip = enetike_capital_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { capital_scope = { province_id = 1812 } } }
+					set_capital = 1812
+				}
+			}
+			p:1812 = {
+				capital_formable_medium_effect = yes
+				formable_capital_modifier_normal_effect = yes
+			}
+			add_2_free_province_investments = yes
+
+			custom_tooltip = "form_enetike_claims_tooltip"
+			hidden_effect = {
+				area:paphlagonia_inferior_area = { formable_area_province_effect = yes }
+			}
+			custom_tooltip = enetike_name_lost_tt
+			hidden_effect = {
+				trigger_event = {
+					id = enetike.1
+					days = 1
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The Crown of Pylaemenes
+	enetike_crown_of_pylaemenes = {
+
+		potential = {
+			tag = ENT
+			NOT = { has_variable = enetike_crown_claimed }
+		}
+
+		allow = {
+			owns = 1812
+			political_influence >= 50
+		}
+
+		effect = {
+			set_variable = enetike_crown_claimed
+			add_political_influence = -50
+			custom_tooltip = enetike_crown_tt
+			hidden_effect = {
+				area:paphlagonia_superior_area = { formable_area_province_effect = yes }
+			}
+			current_ruler = {
+				add_popularity = 10
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# Horses of the Enetoi
+	enetike_horses_of_the_enetoi = {
+
+		potential = {
+			tag = ENT
+			NOT = { has_variable = enetike_horses_done }
+		}
+
+		allow = {
+			treasury >= 200
+		}
+
+		effect = {
+			set_variable = enetike_horses_done
+			add_treasury = -200
+			custom_tooltip = enetike_horses_tt
+			hidden_effect = {
+				capital_scope = {
+					set_trade_goods = horses
+				}
+			}
+			add_country_modifier = {
+				name = enetike_horse_breeders
+				duration = -1
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# Letters from the Adriatic
+	enetike_letters_from_the_adriatic = {
+
+		potential = {
+			tag = ENT
+			NOT = { has_variable = enetike_letters_sent }
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = enetike_veneti_exist_tt
+				any_country = {
+					primary_culture = venetic
+					NOT = { THIS = ROOT }
+				}
+			}
+			custom_tooltip = {
+				text = enetike_letters_pending_tt
+				NOT = { has_variable = enetike_letters_pending }
+			}
+		}
+
+		effect = {
+			custom_tooltip = enetike_letters_tt
+			set_variable = {
+				name = enetike_letters_pending
+				days = 90
+			}
+			hidden_effect = {
+				random_country = {
+					limit = {
+						primary_culture = venetic
+						NOT = { THIS = ROOT }
+					}
+					set_variable = {
+						name = enetike_letters_sender
+						value = root
+						days = 90
+					}
+					trigger_event = { id = enetike.10 }
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

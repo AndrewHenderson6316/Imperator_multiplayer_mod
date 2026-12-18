@@ -1,0 +1,6 @@
+﻿# Kshaharata: check the ruling house whenever the ruler changes
+on_ruler_change = {
+	events = {
+		kshaharata.20
+	}
+}

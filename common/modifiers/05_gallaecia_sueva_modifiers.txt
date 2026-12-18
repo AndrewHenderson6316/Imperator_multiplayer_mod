@@ -1,0 +1,28 @@
+﻿# Gallaecia Sueva decisions
+
+# Strike the King's Silver (permanent, country)
+gsv_kings_silver = {
+	global_commerce_modifier = 0.05
+}
+
+# The Correction of the Rustics (20 years, country, one of these)
+gsv_correcting_the_rustics = {
+	global_pop_conversion_speed_modifier = 0.5
+	happiness_for_same_religion_modifier = 0.06
+}
+
+gsv_iberic_faith = {
+	omen_power = 0.1
+	diplomatic_relations = 2
+}
+
+gsv_marite_faith = {
+	global_defensive = 0.15
+	hills_combat_bonus = 0.1
+}
+
+# Welcome the Britons (permanent, provinces of Asturia Septentrionalis)
+gsv_britons_of_britonia = {
+	local_migration_attraction = 2
+	local_manpower_modifier = 0.1
+}

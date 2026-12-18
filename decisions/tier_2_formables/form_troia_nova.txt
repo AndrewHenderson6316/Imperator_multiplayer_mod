@@ -1,0 +1,111 @@
+﻿country_decisions = {
+
+	# Form Troia Nova (tier 2)
+	form_troia_nova = {
+
+		potential = {
+			num_of_cities >= 1
+			NOT = { tag = TRV }
+			OR = {
+				country_culture_group = hellenic
+				country_culture_group = latin
+				tag = BTA
+			}
+			NOR = {
+				is_tier_2_formable_trigger = yes
+				is_endgame_tag_trigger = yes
+			}
+			any_owned_province = {
+				is_in_region = britain_region
+			}
+		}
+
+		highlight = {
+			scope:province = {
+				is_in_region = britain_region
+			}
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = formable_not_troia_nova_exists
+				NOT = {
+					any_country = {
+						tag = TRV
+					}
+				}
+			}
+			can_form_nation_trigger = yes
+			owns_or_subject_owns_region = britain_region
+			custom_tooltip = {
+				text = troia_nova_capital_tt
+				capital_scope = { is_in_region = britain_region }
+			}
+		}
+
+		effect = {
+			custom_tooltip = "tier_2_formable_tooltip"
+			if = {
+				limit = {
+					OR = {
+						tag = BTA
+						country_culture_group = latin
+					}
+				}
+				set_variable = troia_nova_latin
+				custom_tooltip = troia_nova_latin_tt
+				change_country_name = "TROINOVANTUM_NAME"
+				hidden_effect = {
+					change_country_adjective = "TROINOVANTUM_ADJECTIVE"
+				}
+			}
+			else = {
+				change_country_name = "TROIA_NOVA_NAME"
+				hidden_effect = {
+					change_country_adjective = "TROIA_NOVA_ADJECTIVE"
+				}
+			}
+			hidden_effect = {
+				change_country_color = "troia_nova_color"
+				change_country_flag = TROIA_NOVA_FLAG
+				change_country_tag = TRV
+			}
+			set_country_heritage = troia_nova_heritage
+			capital_scope = {
+				capital_formable_medium_effect = yes
+				if = {
+					limit = { has_city_status = no }
+					set_city_status = city
+				}
+				else = {
+					formable_capital_modifier_normal_effect = yes
+				}
+			}
+			add_3_free_province_investments = yes
+
+			# The return to Ilion
+			custom_tooltip = "troia_nova_ilion_tt"
+			hidden_effect = {
+				p:257 = { if = { limit = { NOT = { owner = root } } add_claim = root } }	# Ilion
+				p:258 = { if = { limit = { NOT = { owner = root } } add_claim = root } }	# Polymedion
+				p:259 = { if = { limit = { NOT = { owner = root } } add_claim = root } }	# Assos
+				p:260 = { if = { limit = { NOT = { owner = root } } add_claim = root } }	# Kebren
+				p:267 = { if = { limit = { NOT = { owner = root } } add_claim = root } }	# Kale Peuke
+				p:268 = { if = { limit = { NOT = { owner = root } } add_claim = root } }	# Skepsis
+			}
+			add_country_modifier = {
+				name = troia_nova_return_to_ilion
+				duration = 7300
+			}
+
+			custom_tooltip = "form_troia_nova_claims_tooltip"
+			hidden_effect = {
+				region:caledonia_region = { formable_region_province_effect = yes }
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

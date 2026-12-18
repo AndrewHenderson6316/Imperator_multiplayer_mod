@@ -1,0 +1,38 @@
+﻿namespace = emesa
+
+# New ruler of Emesa becomes High Priest of Elagabal
+emesa.1 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		OR = {
+			tag = EMS
+			tag = SHM
+		}
+		current_ruler = {
+			NOT = { has_trait = emesa_priest_king }
+		}
+	}
+
+	immediate = {
+		current_ruler = {
+			add_trait = emesa_priest_king
+		}
+	}
+}
+
+# Temple of Elagabal completion
+emesa.2 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		p:774 = {
+			finish_great_work_construction = {
+				great_work = "temple_of_elagabal"
+				locator = primary_great_work
+			}
+		}
+	}
+}

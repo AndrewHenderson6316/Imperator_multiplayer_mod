@@ -1,0 +1,32 @@
+﻿country_decisions = {
+
+	# Appoint a Mayor of the Palace
+	austrasia_appoint_mayor = {
+
+		potential = {
+			tag = AUS
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = austrasia_mayor_cooldown_tt
+				NOT = { has_country_modifier = austrasia_mayor_of_the_palace }
+			}
+			stability >= 40
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = austrasia_mayor_of_the_palace
+				duration = 3650
+			}
+			add_political_influence = 50
+			add_stability = -10
+			add_tyranny = 10
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

@@ -61,10 +61,29 @@ is_tier_1_formable_trigger = {
 		tag = SCO #Alba
 		tag = ALM #Alemannia
 		tag = BTN #Brittany
-# Eadrielas Added Tags:
+# Multiplayer Mod Added Tags:
 		tag = PCL #Portucale
 		tag = BCN #Barcino
 		tag = TLD #Toletum
+		tag = CRA #Corineia
+		tag = CYM #Cymru
+		tag = HYP #Hyperborea
+		tag = QHD #Qart Hadasht
+		tag = THM #Themiscyra
+		tag = ATM #Artemision
+		tag = SKS #Sakastan
+		tag = EUK #Kingdom of Eunus
+		tag = MDL #Mediolania
+		tag = EMS #Emesa
+		tag = MYR #Myrmidonia
+		tag = ICH #Ichnussa
+		tag = CLS #Calliste
+		tag = MYN #Myrina
+		tag = ENT #Enetike
+		tag = BTA #Brutia
+		tag = CTA #Carteia
+		tag = NVR #Nova Roma
+		tag = TPB #Taprobane
 	}
 }
 
@@ -128,12 +147,31 @@ is_tier_2_formable_trigger = {
 		tag = BGY #Burgundy
 		tag = GPD #Gepidia
 		tag = VAN #Vandalia
-# Eadrielas Added Tags:
+# Multiplayer Mod Added Tags:
 		tag = MDY #Saka Madyes
 		tag = TUL #Tolosa
 		tag = LSL #Lesbian League
 		tag = CTC #Celtica
+		tag = TRV #Troia Nova
+		tag = GSV #Gallaecia Sueva
+		tag = AVR #Avar Khaganate
+		tag = HSP #Hesperides
+		tag = AMZ #Amazonia
+		tag = NST #Neustria
+		tag = AUS #Austrasia
+		tag = BGU #Burgundia
+		tag = WRM #Kingdom of Worms
+		tag = XYZ #Xiao Yuezhi
+		tag = ALS #Alesia
+		tag = AQT #Aquitaine
+		tag = SHM #Shamsighiram
+		tag = MNO #Minoa
+		tag = OSC #Senate of Osca
+		tag = KHR #Kshaharata
+		tag = NVD #Noviodunon
 		tag = TLO #Tolosa
+		tag = DNO #Danaoi
+		tag = IRO #Imperium Romaniae
 	}
 }
 
@@ -173,6 +211,7 @@ is_endgame_tag_trigger = {
 		tag = PAN #Pannonia
 		tag = OGK #Ostrogothic Kingdom
 		tag = VGK #Visigothic Kingdom
+		tag = MDE #Madyan Empire
 	}
 }
 

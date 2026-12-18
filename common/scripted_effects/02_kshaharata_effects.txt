@@ -1,0 +1,16 @@
+﻿# Kshaharata: schedule the next house to rise, if any remain
+kshaharata_schedule_next_house_effect = {
+	if = {
+		limit = { var:kshaharata_house_count < 3 }
+		custom_tooltip = kshaharata_next_house_tt
+		hidden_effect = {
+			trigger_event = {
+				id = kshaharata.10
+				days = { 14600 18250 }
+			}
+		}
+	}
+	else = {
+		custom_tooltip = kshaharata_all_houses_tt
+	}
+}

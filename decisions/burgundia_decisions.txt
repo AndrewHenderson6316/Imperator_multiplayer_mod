@@ -1,0 +1,31 @@
+﻿country_decisions = {
+
+	# Proclaim the Law of Gundobad
+	burgundia_law_of_gundobad = {
+
+		potential = {
+			tag = BGU
+			NOT = { has_variable = law_of_gundobad_proclaimed }
+		}
+
+		allow = {
+			war = no
+			political_influence >= 100
+			stability >= 40
+		}
+
+		effect = {
+			set_variable = law_of_gundobad_proclaimed
+			add_political_influence = -100
+			add_stability = 10
+			add_country_modifier = {
+				name = burgundia_gundobad_law
+				duration = -1
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

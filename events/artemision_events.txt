@@ -1,0 +1,16 @@
+﻿namespace = artemision
+
+# Temple of Ephesian Artemis completion
+artemision.1 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		p:1031 = {
+			finish_great_work_construction = {
+				great_work = "temple_of_ephesian_artemis"
+				locator = primary_great_work
+			}
+		}
+	}
+}

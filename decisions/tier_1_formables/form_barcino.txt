@@ -1,4 +1,4 @@
-country_decisions = {
+﻿country_decisions = {
 
 	# Form Barcino
 	form_barcino = {
@@ -58,6 +58,15 @@ country_decisions = {
 		effect = {
 			custom_tooltip = "tier_1_formable_tooltip"
 			change_country_name = "BARCINO_NAME"
+			if = {
+				limit = { is_tribal = yes }
+				add_country_modifier = {
+					name = civilized_tribe
+					duration = 5475
+				}
+				change_government = tribal_federation
+				switch_government_type_event_clearup_effect = yes
+			}
 			hidden_effect = {
 				change_country_adjective = "BARCINO_ADJECTIVE"
 				change_country_color = "barcino_color"
@@ -67,12 +76,14 @@ country_decisions = {
 			set_country_heritage = barcino_heritage
 			capital_scope = {
 				change_province_name = "Barcino"
-				capital_formable_small_effect = yes
+				establish_city_effect = yes
 				if = {
-					limit = { has_city_status = no }
-					set_city_status = city
+					limit = { root = { is_tribal = yes } }
+					capital_formable_tribal_effect = yes
+					formable_capital_modifier_tribal_effect = yes
 				}
 				else = {
+					capital_formable_small_effect = yes
 					formable_capital_modifier_normal_effect = yes
 				}
 			}

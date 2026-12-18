@@ -1,0 +1,118 @@
+﻿country_decisions = {
+
+	# Form Amazonia (tier 2)
+	form_amazonia = {
+
+		potential = {
+			num_of_cities >= 1
+			NOT = { tag = AMZ }
+			OR = {
+				tag = THM
+				primary_culture = sarmatian
+				primary_culture = siraci
+			}
+			OR = {
+				tag = THM
+				is_tier_1_formable_trigger = no
+			}
+			NOR = {
+				is_tier_2_formable_trigger = yes
+				is_endgame_tag_trigger = yes
+			}
+			any_owned_province = {
+				OR = {
+					is_in_area = paphlagonia_inferior_area
+					is_in_area = paphlagonia_superior_area
+					is_in_area = pontus_area
+					is_in_area = pontus_colopene_area
+					is_in_area = machelonia_area
+				}
+			}
+		}
+
+		highlight = {
+			scope:province = {
+				OR = {
+				is_in_area = paphlagonia_inferior_area
+				is_in_area = paphlagonia_superior_area
+				is_in_area = pontus_area
+				is_in_area = pontus_colopene_area
+				is_in_area = machelonia_area
+				}
+			}
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = formable_not_amazonia_exists
+				NOT = {
+					any_country = {
+						tag = AMZ
+					}
+				}
+			}
+			can_form_nation_trigger = yes
+			owns_or_subject_owns_area = paphlagonia_inferior_area
+			owns_or_subject_owns_area = paphlagonia_superior_area
+			owns_or_subject_owns_area = pontus_area
+			owns_or_subject_owns_area = pontus_colopene_area
+			owns_or_subject_owns_area = machelonia_area
+		}
+
+		effect = {
+			custom_tooltip = "tier_2_formable_tooltip"
+			if = {
+				limit = { NOT = { tag = THM } }
+				custom_tooltip = amazonia_themiscyra_legacy_tt
+				set_gender_equality = yes
+				custom_tooltip = amazonia_capital_tt
+				hidden_effect = {
+					if = {
+						limit = { NOT = { owns = 1806 } }
+						p:1806 = { set_owned_by = root }
+					}
+					if = {
+						limit = { NOT = { capital_scope = { province_id = 1806 } } }
+						set_capital = 1806
+					}
+					p:1806.state = {
+						set_state_capital = 1806
+					}
+				}
+			}
+			change_country_name = "AMAZONIA_NAME"
+			hidden_effect = {
+				change_country_adjective = "AMAZONIA_ADJECTIVE"
+				change_country_color = "amazonia_color"
+				change_country_flag = AMAZONIA_FLAG
+				change_country_tag = AMZ
+			}
+			set_country_heritage = themiscyra_heritage
+			p:1806 = {
+				capital_formable_medium_effect = yes
+				if = {
+					limit = { has_city_status = no }
+					set_city_status = city
+				}
+				else = {
+					formable_capital_modifier_normal_effect = yes
+				}
+			}
+			add_3_free_province_investments = yes
+
+			custom_tooltip = "form_amazonia_claims_tooltip"
+			hidden_effect = {
+				area:colchis_area = { formable_area_province_effect = yes }
+				area:armenia_minor_area = { formable_area_province_effect = yes }
+				area:cappadocia_area = { formable_area_province_effect = yes }
+			}
+
+			custom_tooltip = amazonia_choice_tt
+			trigger_event = amazonia.1
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

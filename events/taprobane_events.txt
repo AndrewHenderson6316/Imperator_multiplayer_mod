@@ -1,0 +1,97 @@
+﻿namespace = taprobane
+
+# The Freedman of Plocamus
+taprobane.1 = {
+	type = country_event
+	title = taprobane.1.t
+	desc = taprobane.1.desc
+	picture = trade_port
+
+	option = {
+		name = taprobane.1.a
+		add_country_modifier = {
+			name = taprobane_tales_of_the_west
+			duration = 3650
+		}
+	}
+}
+
+# The Latins offer gold for a landing (sent to the owner of Mahatittha)
+taprobane.20 = {
+	type = country_event
+	title = taprobane.20.t
+	desc = taprobane.20.desc
+	picture = trade_port
+
+	option = {
+		name = taprobane.20.a
+		custom_tooltip = taprobane_sell_tt
+		hidden_effect = {
+			if = {
+				limit = { has_variable = taprobane_buyer }
+				var:taprobane_buyer = {
+					add_treasury = -1000
+				}
+				add_treasury = 1000
+				every_owned_province = {
+					limit = {
+						is_capital = no
+						OR = {
+							province_id = 6972
+							province_id = 6969
+						}
+					}
+					set_owned_by = root.var:taprobane_buyer
+				}
+				var:taprobane_buyer = {
+					trigger_event = { id = taprobane.21 }
+				}
+				remove_variable = taprobane_buyer
+			}
+		}
+		ai_chance = {
+			factor = 100
+		}
+	}
+
+	option = {
+		name = taprobane.20.b
+		custom_tooltip = taprobane_refuse_tt
+		hidden_effect = {
+			if = {
+				limit = { has_variable = taprobane_buyer }
+				var:taprobane_buyer = {
+					trigger_event = { id = taprobane.22 }
+				}
+				remove_variable = taprobane_buyer
+			}
+		}
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+taprobane.21 = {
+	type = country_event
+	title = taprobane.21.t
+	desc = taprobane.21.desc
+	picture = trade_port
+
+	option = {
+		name = taprobane.21.a
+		remove_variable = taprobane_offer_pending
+	}
+}
+
+taprobane.22 = {
+	type = country_event
+	title = taprobane.22.t
+	desc = taprobane.22.desc
+	picture = council_country
+
+	option = {
+		name = taprobane.22.a
+		remove_variable = taprobane_offer_pending
+	}
+}

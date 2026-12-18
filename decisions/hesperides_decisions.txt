@@ -1,0 +1,108 @@
+﻿country_decisions = {
+
+	# Plant the Golden Orchard
+	hesperides_plant_golden_orchard = {
+
+		potential = {
+			tag = HSP
+			NOT = { has_variable = hesperides_orchard_planted }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 8360
+			}
+		}
+
+		allow = {
+			treasury >= 300
+			owns = 8360
+		}
+
+		effect = {
+			set_variable = hesperides_orchard_planted
+			add_treasury = -300
+			p:8360 = {
+				change_province_name = "Garden of the Hesperides"
+				set_trade_goods = fruits
+				add_permanent_province_modifier = {
+					name = hesperides_golden_orchard
+				}
+			}
+			add_country_modifier = {
+				name = hesperides_golden_orchard_commerce
+				duration = -1
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# Water the Oases
+	hesperides_water_the_oases = {
+
+		potential = {
+			tag = HSP
+			has_variable = hesperides_orchard_planted
+		}
+
+		highlight = {
+			scope:province = {
+				owner = root
+				OR = {
+					terrain = oasis
+					has_province_modifier = hesperides_golden_orchard
+				}
+				NOT = { has_province_modifier = hesperides_oasis_orchard }
+			}
+		}
+
+		allow = {
+			treasury >= 300
+			custom_tooltip = {
+				text = hesperides_water_cooldown_tt
+				NOT = { has_variable = hesperides_oases_watered }
+			}
+			custom_tooltip = {
+				text = hesperides_water_target_tt
+				any_owned_province = {
+					OR = {
+						terrain = oasis
+						has_province_modifier = hesperides_golden_orchard
+					}
+					NOT = { has_province_modifier = hesperides_oasis_orchard }
+				}
+			}
+		}
+
+		effect = {
+			add_treasury = -300
+			set_variable = {
+				name = hesperides_oases_watered
+				days = 7300
+			}
+			custom_tooltip = hesperides_water_effect_tt
+			hidden_effect = {
+				random_owned_province = {
+					limit = {
+						OR = {
+						terrain = oasis
+						has_province_modifier = hesperides_golden_orchard
+					}
+					NOT = { has_province_modifier = hesperides_oasis_orchard }
+					}
+					set_trade_goods = fruits
+					add_permanent_province_modifier = {
+						name = hesperides_oasis_orchard
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

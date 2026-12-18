@@ -1,0 +1,6 @@
+﻿# Emesa: every new ruler becomes High Priest of Elagabal
+on_ruler_change = {
+	events = {
+		emesa.1
+	}
+}

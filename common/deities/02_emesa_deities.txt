@@ -1,0 +1,68 @@
+﻿# Emesa: Elagabal, the sun god of Emesa
+deity_elagabal = {
+	trigger = {
+		polytheistic_check_religion_trigger = yes
+		OR = {
+			tag = EMS
+			tag = SHM
+		}
+	}
+	icon = deity_cr_car_shapash
+	passive_modifier = { monthly_legitimacy = 0.05 }
+	omen = { global_pop_conversion_speed_modifier = omen_global_pop_conversion_speed_modifier_svalue }
+	religion = arabian_pantheon
+	deity_category = culture
+	deification_trigger = {
+		can_deify_trigger = yes
+	}
+
+	on_activate = {
+		custom_tooltip = elagabal_apotheosis_tt
+		hidden_effect = {
+			while = {
+				count = 10
+				limit = {
+					any_owned_province = {
+						any_pops_in_province = {
+							NOT = { pop_religion = root.religion }
+						}
+					}
+				}
+				random_owned_province = {
+					limit = {
+						any_pops_in_province = {
+							NOT = { pop_religion = root.religion }
+						}
+					}
+					random_pops_in_province = {
+						limit = {
+							NOT = { pop_religion = root.religion }
+						}
+						set_pop_religion = root.religion
+					}
+				}
+			}
+		}
+	}
+}
+
+# Shamsighiram: al-Shams al-Ghalib, the conquering sun
+deity_sol_invictus_elagabal = {
+	trigger = {
+		polytheistic_check_religion_trigger = yes
+		tag = SHM
+		has_variable = sol_invictus_proclaimed
+	}
+	icon = deity_war
+	passive_modifier = { ruler_popularity_gain = 0.05 }
+	omen = { land_morale_modifier = 0.05 }
+	religion = arabian_pantheon
+	deity_category = war
+	deification_trigger = {
+		can_deify_trigger = yes
+	}
+
+	on_activate = {
+		military_apotheosis_capital_freemen_effect = yes
+	}
+}

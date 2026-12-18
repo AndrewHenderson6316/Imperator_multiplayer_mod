@@ -1,6 +1,6 @@
-country_decisions = {
+﻿country_decisions = {
 
-	# Form Celtica
+	# Form Celtica (tier 2)
 	form_celtica = {
 
 		potential = {

@@ -1,0 +1,170 @@
+﻿country_decisions = {
+
+	# Form the Sacrani (migration, untiered)
+	form_sacrani = {
+
+		potential = {
+			num_of_cities >= 1
+			NOT = { tag = SCR }
+			country_culture_group = latin
+			NOR = {
+				is_tier_1_formable_trigger = yes
+				is_tier_2_formable_trigger = yes
+				is_endgame_tag_trigger = yes
+			}
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = formable_not_sacrani_exists
+				NOT = {
+					any_country = {
+						tag = SCR
+					}
+				}
+			}
+			can_form_nation_trigger = yes
+			trigger_if = {
+				limit = { primary_culture = roman }
+				custom_tooltip = {
+					text = sacrani_culture_roman_tt
+					any_owned_province = {
+						count >= 9
+						dominant_province_culture = roman
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = { primary_culture = venetic }
+				custom_tooltip = {
+					text = sacrani_culture_venetic_tt
+					any_owned_province = {
+						count >= 7
+						dominant_province_culture = venetic
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = { primary_culture = ligurian }
+				custom_tooltip = {
+					text = sacrani_culture_ligurian_tt
+					any_owned_province = {
+						count >= 9
+						dominant_province_culture = ligurian
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = { primary_culture = etruscan }
+				custom_tooltip = {
+					text = sacrani_culture_etruscan_tt
+					any_owned_province = {
+						count >= 12
+						dominant_province_culture = etruscan
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = { primary_culture = rhaetian }
+				custom_tooltip = {
+					text = sacrani_culture_rhaetian_tt
+					any_owned_province = {
+						count >= 5
+						dominant_province_culture = rhaetian
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = { primary_culture = umbrian }
+				custom_tooltip = {
+					text = sacrani_culture_umbrian_tt
+					any_owned_province = {
+						count >= 6
+						dominant_province_culture = umbrian
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = { primary_culture = samnite }
+				custom_tooltip = {
+					text = sacrani_culture_samnite_tt
+					any_owned_province = {
+						count >= 15
+						dominant_province_culture = samnite
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = { primary_culture = siculian }
+				custom_tooltip = {
+					text = sacrani_culture_siculian_tt
+					any_owned_province = {
+						count >= 5
+						dominant_province_culture = siculian
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = { primary_culture = bruttian }
+				custom_tooltip = {
+					text = sacrani_culture_bruttian_tt
+					any_owned_province = {
+						count >= 3
+						dominant_province_culture = bruttian
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = { primary_culture = lucanian }
+				custom_tooltip = {
+					text = sacrani_culture_lucanian_tt
+					any_owned_province = {
+						count >= 4
+						dominant_province_culture = lucanian
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = { primary_culture = histrian }
+				custom_tooltip = {
+					text = sacrani_culture_histrian_tt
+					any_owned_province = {
+						count >= 3
+						dominant_province_culture = histrian
+					}
+				}
+			}
+			trigger_else = {
+				custom_tooltip = {
+					text = sacrani_latin_culture_tt
+					always = no
+				}
+			}
+		}
+
+		effect = {
+			custom_tooltip = migration_formable_tooltip
+			change_country_name = "SACRANI_NAME"
+			hidden_effect = {
+				change_country_adjective = "SACRANI_ADJECTIVE"
+				change_country_color = "sacrani_color"
+				change_country_flag = SACRANI_FLAG
+				change_country_tag = SCR
+			}
+			custom_tooltip = helvetia_peregrina_heritage_kept_tt
+			if = {
+				limit = { NOT = { government = tribal_chiefdom } }
+				change_government = tribal_chiefdom
+				switch_government_type_event_clearup_effect = yes
+			}
+			add_country_modifier = {
+				name = sacrani_sacred_spring
+				duration = 3650
+			}
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+}

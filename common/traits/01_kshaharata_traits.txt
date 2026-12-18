@@ -1,0 +1,17 @@
+﻿# Kshaharata: member of the house of Kshaharata (marker only)
+kshaharata_house_kshaharata = {
+	type = status
+	prominence = 10
+}
+
+# Kshaharata: member of the house of Kardamaka (marker only)
+kshaharata_house_kardamaka = {
+	type = status
+	prominence = 10
+}
+
+# Kshaharata: member of the house of Rudrasimha (marker only)
+kshaharata_house_rudrasimha = {
+	type = status
+	prominence = 10
+}

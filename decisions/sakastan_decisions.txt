@@ -1,0 +1,234 @@
+﻿country_decisions = {
+
+	# Dig the Helmand Canals
+	sakastan_helmand_canals = {
+
+		potential = {
+			tag = SKS
+		}
+
+		highlight = {
+			scope:province = {
+				owner = root
+				is_in_area = drangiana_area
+			}
+		}
+
+		allow = {
+			treasury >= 200
+			owns = 6560
+			custom_tooltip = {
+				text = sakastan_canals_cooldown_tt
+				NOT = { has_variable = sakastan_canals_dug }
+			}
+		}
+
+		effect = {
+			add_treasury = -200
+			set_variable = {
+				name = sakastan_canals_dug
+				days = 9125
+			}
+			p:6560.state = {
+				add_state_modifier = {
+					name = sakastan_canal_fields
+					duration = 9125
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The Indus Road
+	sakastan_indus_road = {
+
+		potential = {
+			tag = SKS
+			NOT = { has_variable = sakastan_indus_road_taken }
+		}
+
+		highlight = {
+			scope:province = {
+				OR = {
+					is_in_area = arachosia_area
+					is_in_area = pactya_area
+				}
+			}
+		}
+
+		allow = {
+			political_influence >= 50
+			owns_or_subject_owns_area = drangiana_area
+			owns_or_subject_owns_area = arachosia_area
+			owns_or_subject_owns_area = pactya_area
+		}
+
+		effect = {
+			set_variable = sakastan_indus_road_taken
+			add_political_influence = -50
+			custom_tooltip = sakastan_indus_road_claims_tt
+			hidden_effect = {
+				region:gandhara_region = { formable_region_province_effect = yes }
+				region:maru_region = { formable_region_province_effect = yes }
+				area:parecania_area = { formable_area_province_effect = yes }
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# Serve the Arsacids
+	sakastan_serve_the_arsacids = {
+
+		potential = {
+			tag = SKS
+			has_variable = sakastan_house_of_suren
+			NOT = { has_variable = sakastan_parthia_stance }
+			any_country = {
+				OR = {
+					tag = PTH
+					tag = DHE
+					tag = PAR
+				}
+				is_subject = no
+			}
+		}
+
+		allow = {
+			is_subject = no
+			custom_tooltip = {
+				text = sakastan_fealty_cooldown_tt
+				NOT = { has_variable = sakastan_fealty_refused }
+			}
+			custom_tooltip = {
+				text = sakastan_not_at_war_parthia_tt
+				NOT = {
+					any_country = {
+						OR = {
+							tag = PTH
+							tag = DHE
+							tag = PAR
+						}
+						war_with = root
+					}
+				}
+			}
+		}
+
+		effect = {
+			custom_tooltip = sakastan_serve_the_arsacids_tt
+			hidden_effect = {
+				save_scope_as = sakastan_scope
+				random_country = {
+					limit = {
+						OR = {
+							tag = PTH
+							tag = DHE
+							tag = PAR
+						}
+						is_subject = no
+					}
+					trigger_event = sakastan.2
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+
+	# Kingmakers of Parthia
+	sakastan_kingmakers = {
+
+		potential = {
+			tag = SKS
+			has_variable = sakastan_house_of_suren
+			NOT = { has_variable = sakastan_parthia_stance }
+			any_country = {
+				OR = {
+					tag = PTH
+					tag = DHE
+					tag = PAR
+				}
+			}
+		}
+
+		allow = {
+			is_subject = no
+			political_influence >= 100
+		}
+
+		effect = {
+			set_variable = sakastan_parthia_stance
+			add_political_influence = -100
+			custom_tooltip = sakastan_kingmakers_claims_tt
+			hidden_effect = {
+				every_province = {
+					limit = {
+						OR = {
+							is_in_region = ariana_region
+							is_in_region = parthia_region
+						}
+						owner = {
+							OR = {
+								tag = PTH
+								tag = DHE
+								tag = PAR
+							}
+						}
+					}
+					add_claim = root
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+
+	# Adopt the Parthian Court
+	sakastan_parthian_court = {
+
+		potential = {
+			tag = SKS
+			has_variable = sakastan_house_of_suren
+			NOT = { primary_culture = parthian }
+		}
+
+		allow = {
+			political_influence >= 150
+			stability >= 50
+		}
+
+		effect = {
+			add_political_influence = -150
+			custom_tooltip = sakastan_parthian_court_tt
+			hidden_effect = {
+				set_primary_culture_cleanup_effect = {
+					NEW_PRIMARY_CULTURE = parthian
+					MAKE_OLD_CULTURE_INTEGRATED = yes
+				}
+				every_character = {
+					limit = {
+						OR = {
+							from_ruler_family = yes
+							is_minor_character = no
+						}
+					}
+					set_culture = parthian
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+}

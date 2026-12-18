@@ -1,0 +1,129 @@
+﻿country_decisions = {
+
+	# Form Hyperborea (tier 1)
+	form_hyperborea = {
+
+		potential = {
+			num_of_cities >= 1
+			NOT = { tag = HYP }
+			OR = {
+				primary_culture = androphagian
+				primary_culture = fennic
+			}
+			NOR = {
+				is_tier_1_formable_trigger = yes
+				is_tier_2_formable_trigger = yes
+				is_endgame_tag_trigger = yes
+			}
+			any_owned_province = {
+				OR = {
+					is_in_area = ilmandu_superior_area
+					is_in_area = ilmandu_inferior_area
+				}
+			}
+		}
+
+		highlight = {
+			scope:province = {
+				OR = {
+					is_in_area = ilmandu_superior_area
+					is_in_area = ilmandu_inferior_area
+				}
+			}
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = formable_not_hyperborea_exists
+				NOT = {
+					any_country = {
+						tag = HYP
+					}
+				}
+			}
+			can_form_nation_trigger = yes
+			owns_or_subject_owns_area = ilmandu_superior_area
+			owns_or_subject_owns_area = ilmandu_inferior_area
+			custom_tooltip = {
+				text = hyperborea_capital_tt
+				capital_scope = {
+					OR = {
+						province_id = 9374
+						province_id = 9375
+					}
+				}
+			}
+			custom_tooltip = {
+				text = hyperborea_granaries_tt
+				OR = {
+					any_owned_province = {
+						num_of_population_building >= 3
+					}
+					any_owned_province = {
+						count >= 3
+						num_of_population_building >= 1
+					}
+					AND = {
+						any_owned_province = {
+							num_of_population_building >= 2
+						}
+						any_owned_province = {
+							count >= 2
+							num_of_population_building >= 1
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { tag = ANP }
+				custom_tooltip = hyperborea_ends_androphagia_missions_tt
+			}
+			custom_tooltip = "tier_1_formable_tooltip"
+			set_variable = hyperborea_formed
+			change_country_name = "HYPERBOREA_NAME"
+			if = {
+				limit = { is_tribal = yes }
+				add_country_modifier = {
+					name = civilized_tribe
+					duration = 5475
+				}
+				change_government = tribal_federation
+				switch_government_type_event_clearup_effect = yes
+			}
+			hidden_effect = {
+				change_country_adjective = "HYPERBOREA_ADJECTIVE"
+				change_country_color = "hyperborea_color"
+				change_country_flag = HYPERBOREA_FLAG
+				change_country_tag = HYP
+			}
+			set_country_heritage = hyperborea_heritage
+			capital_scope = {
+				establish_city_effect = yes
+				if = {
+					limit = { root = { is_tribal = yes } }
+					capital_formable_tribal_effect = yes
+					formable_capital_modifier_tribal_effect = yes
+				}
+				else = {
+					capital_formable_small_effect = yes
+					formable_capital_modifier_normal_effect = yes
+				}
+			}
+			add_2_free_province_investments = yes
+
+			custom_tooltip = "form_hyperborea_claims_tooltip"
+			hidden_effect = {
+				area:velho_area = { formable_area_province_effect = yes }
+				area:joki_area = { formable_area_province_effect = yes }
+				area:daugava_area = { formable_area_province_effect = yes }
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

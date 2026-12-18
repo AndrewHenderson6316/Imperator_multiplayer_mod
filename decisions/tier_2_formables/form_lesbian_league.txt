@@ -1,4 +1,4 @@
-country_decisions = {
+﻿country_decisions = {
 
 	# Form the Lesbian League
 	form_lesbian_league = {
@@ -6,7 +6,10 @@ country_decisions = {
 		potential = {
 			num_of_cities >= 1
 			NOT = { tag = LSL }
-			primary_culture = aeolian
+			OR = {
+				primary_culture = aeolian
+				tag = MYN
+			}
 			NOR = {
 				is_tier_2_formable_trigger = yes
 				is_endgame_tag_trigger = yes
@@ -46,9 +49,21 @@ country_decisions = {
 
 		effect = {
 			custom_tooltip = "tier_2_formable_tooltip"
-			change_country_name = "LESBIAN_LEAGUE_NAME"
+			if = {
+				limit = { tag = MYN }
+				set_variable = lsl_league_of_mytilene
+				change_country_name = "LEAGUE_OF_MYTILENE_NAME"
+				hidden_effect = {
+					change_country_adjective = "LEAGUE_OF_MYTILENE_ADJECTIVE"
+				}
+			}
+			else = {
+				change_country_name = "LESBIAN_LEAGUE_NAME"
+				hidden_effect = {
+					change_country_adjective = "LESBIAN_LEAGUE_ADJECTIVE"
+				}
+			}
 			hidden_effect = {
-				change_country_adjective = "LESBIAN_LEAGUE_ADJECTIVE"
 				change_country_color = "lesbian_league_color"
 				change_country_flag = LESBIAN_LEAGUE_FLAG
 				change_country_tag = LSL
@@ -67,31 +82,72 @@ country_decisions = {
 			}
 			add_3_free_province_investments = yes
 
-			custom_tooltip = "lesbian_league_sappho_tt"
-			hidden_effect = {
-				create_character = {
-					first_name = "Sappho"
-					female = yes
-					age = 30
-					culture = culture:aeolian
-					religion = root.religion
-					no_traits = yes
-					dna = "AuwC7LGAsYDlf+V/ApcClwAbABsCdAJ0Ao4CjgOuA64CkAKQAosCiwJ5AnkDmgOaAoQChAJoAmgBVAFUAmwCbAKDAoMCfAJ8AmsCawJ5AnkCZwJnAm0CbQBDAEMCagJqAoACgAJ5AnkCeQJ5AooCigJ7AnsClQKVAmoCagKIAogChAKEAoMCgwKSApICbQJtAoMCgwKWApYCjAKMApUClQJrAmsBYgFiAEMAQwKQApACdwJ3AnECcQJ/An8CmQKZAo4CjgKHAocCbQJtAm4CbgJxAnECaQJpAnECcQKDAoMCagJqAncCdwKAAoAAPwA/ABAAEAAgACABfAF8AG0AbQL9Av0A1ADUAA0ADQKKAooBRQFFAEgASAB/AH8AOQA5APAA8AEPAQ8AzwDPArYCtgD9AP0B4AHgABcAFwB/AH8C1ALUAGYAZgDZANkArACsAAAAAATQBNAACgAKA1gDWABzAHMAdQB1AQYBBgCaAJoHXAdcAH8AfwDOAM4F7wXvADMAMwXIBcgCfgJ+AqwCrAAAAAAAAAAAAAAAAA=="
-					save_scope_as = lsl_sappho
+			if = {
+				limit = {
+					OR = {
+						tag = MYN
+						has_variable = lsl_league_of_mytilene
+					}
 				}
-				scope:lsl_sappho = {
-					add_finesse = 3
-					add_charisma = 4
-					add_trait = poet
-					add_trait = silver_tongued
-					add_trait = cultured
-					add_trait = scholar
+				custom_tooltip = "lesbian_league_mytilene_tt"
+				hidden_effect = {
+					create_character = {
+						first_name = "Mytilene"
+						female = yes
+						age = 28
+						culture = root.culture
+						religion = root.religion
+						no_traits = yes
+						save_scope_as = lsl_mytilene
+					}
+					scope:lsl_mytilene = {
+						add_martial = 6
+						add_charisma = 3
+						add_zeal = 2
+						add_trait = brave
+						add_trait = ambitious
+						add_trait = confident
+						add_trait = seadog
+					}
+					if = {
+						limit = { exists = current_ruler.family }
+						scope:lsl_mytilene = {
+							set_family = root.current_ruler.family
+						}
+					}
+					else = {
+						create_family = scope:lsl_mytilene
+					}
+					set_as_ruler = scope:lsl_mytilene
 				}
-				current_ruler = {
-					add_friend = scope:lsl_sappho
+			}
+			else = {
+				custom_tooltip = "lesbian_league_sappho_tt"
+				hidden_effect = {
+					create_character = {
+						first_name = "Sappho"
+						female = yes
+						age = 30
+						culture = culture:aeolian
+						religion = root.religion
+						no_traits = yes
+						dna = "AuwC7LGAsYDlf+V/ApcClwAbABsCdAJ0Ao4CjgOuA64CkAKQAosCiwJ5AnkDmgOaAoQChAJoAmgBVAFUAmwCbAKDAoMCfAJ8AmsCawJ5AnkCZwJnAm0CbQBDAEMCagJqAoACgAJ5AnkCeQJ5AooCigJ7AnsClQKVAmoCagKIAogChAKEAoMCgwKSApICbQJtAoMCgwKWApYCjAKMApUClQJrAmsBYgFiAEMAQwKQApACdwJ3AnECcQJ/An8CmQKZAo4CjgKHAocCbQJtAm4CbgJxAnECaQJpAnECcQKDAoMCagJqAncCdwKAAoAAPwA/ABAAEAAgACABfAF8AG0AbQL9Av0A1ADUAA0ADQKKAooBRQFFAEgASAB/AH8AOQA5APAA8AEPAQ8AzwDPArYCtgD9AP0B4AHgABcAFwB/AH8C1ALUAGYAZgDZANkArACsAAAAAATQBNAACgAKA1gDWABzAHMAdQB1AQYBBgCaAJoHXAdcAH8AfwDOAM4F7wXvADMAMwXIBcgCfgJ+AqwCrAAAAAAAAAAAAAAAAA=="
+						save_scope_as = lsl_sappho
+					}
+					scope:lsl_sappho = {
+						add_finesse = 3
+						add_charisma = 4
+						add_trait = poet
+						add_trait = silver_tongued
+						add_trait = cultured
+						add_trait = scholar
+					}
+					current_ruler = {
+						add_friend = scope:lsl_sappho
+					}
+					create_family = scope:lsl_sappho
+					set_as_ruler = scope:lsl_sappho
 				}
-				create_family = scope:lsl_sappho
-				set_as_ruler = scope:lsl_sappho
 			}
 			custom_tooltip = "lesbian_league_daughters_tt"
 			hidden_effect = {
@@ -117,7 +173,7 @@ country_decisions = {
 			base = 1
 		}
 	}
- # Rename Aegean decision
+ # Rename Aegean decision follow-up
 	proclaim_mare_sapphicum = {
 
 		potential = {

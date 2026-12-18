@@ -1,0 +1,83 @@
+﻿country_decisions = {
+
+	# Raise the Kingdom of Worms
+	form_kingdom_of_worms = {
+
+		potential = {
+			num_of_cities >= 1
+			NOT = { tag = WRM }
+			has_global_variable = nibelung_hoard_found
+			OR = {
+				any_country_treasure = { THIS = global_var:nibelung_hoard_treasure }
+				any_owned_holy_site = {
+					any_province_treasure = { THIS = global_var:nibelung_hoard_treasure }
+				}
+			}
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 3056
+			}
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = formable_not_kingdom_of_worms_exists
+				NOT = {
+					any_country = {
+						tag = WRM
+					}
+				}
+			}
+			custom_tooltip = {
+				text = worms_hoard_in_holy_site_tt
+				any_owned_holy_site = {
+					any_province_treasure = { THIS = global_var:nibelung_hoard_treasure }
+				}
+			}
+			owns_or_subject_owns = 3056
+		}
+
+		effect = {
+			change_country_name = "KINGDOM_OF_WORMS_NAME"
+			hidden_effect = {
+				change_country_adjective = "KINGDOM_OF_WORMS_ADJECTIVE"
+				change_country_color = "kingdom_of_worms_color"
+				change_country_flag = KINGDOM_OF_WORMS_FLAG
+				change_country_tag = WRM
+			}
+			set_country_heritage = kingdom_of_worms_heritage
+			custom_tooltip = worms_capital_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { owns = 3056 } }
+					p:3056 = { set_owned_by = root }
+				}
+				if = {
+					limit = { NOT = { capital_scope = { province_id = 3056 } } }
+					set_capital = 3056
+				}
+				p:3056.state = {
+					set_state_capital = 3056
+				}
+			}
+			p:3056 = {
+				change_province_name = "Worms"
+				capital_formable_medium_effect = yes
+				if = {
+					limit = { has_city_status = no }
+					set_city_status = city
+				}
+				else = {
+					formable_capital_modifier_normal_effect = yes
+				}
+			}
+			add_3_free_province_investments = yes
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

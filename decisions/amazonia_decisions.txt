@@ -1,0 +1,38 @@
+﻿country_decisions = {
+
+	# The Girdle of Hippolyta
+	amazonia_reclaim_girdle = {
+
+		potential = {
+			tag = AMZ
+			NOT = { has_variable = girdle_of_hippolyta_reclaimed }
+		}
+
+		allow = {
+			war = no
+			treasury >= 250
+			military_experience >= 50
+			custom_tooltip = {
+				text = amazonia_girdle_queen_tt
+				current_ruler = { is_female = yes }
+			}
+		}
+
+		effect = {
+			set_variable = girdle_of_hippolyta_reclaimed
+			add_treasury = -250
+			add_military_experience = -50
+			add_country_modifier = {
+				name = amazonia_girdle_of_hippolyta
+				duration = -1
+			}
+			current_ruler = {
+				add_popularity = 20
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

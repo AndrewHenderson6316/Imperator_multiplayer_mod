@@ -1,0 +1,102 @@
+﻿namespace = enetike
+
+# The Name Was Lost
+enetike.1 = {
+	type = country_event
+	title = enetike.1.t
+	desc = enetike.1.desc
+	picture = council_country
+
+	option = {
+		name = enetike.1.a
+		add_country_modifier = {
+			name = enetike_name_revived
+			duration = -1
+		}
+	}
+
+	option = {
+		name = enetike.1.b
+		add_country_modifier = {
+			name = enetike_among_the_paphlagonians
+			duration = -1
+		}
+	}
+}
+
+# Letters from the East (sent to a Venetic country)
+enetike.10 = {
+	type = country_event
+	title = enetike.10.t
+	desc = enetike.10.desc
+	picture = trade_port
+
+	option = {
+		name = enetike.10.a
+		custom_tooltip = enetike_accept_letters_tt
+		hidden_effect = {
+			if = {
+				limit = { has_variable = enetike_letters_sender }
+				add_country_modifier = {
+					name = enetike_kin_across_the_sea
+					duration = -1
+				}
+				var:enetike_letters_sender = {
+					add_country_modifier = {
+						name = enetike_kin_across_the_sea
+						duration = -1
+					}
+					set_variable = enetike_letters_sent
+					trigger_event = { id = enetike.11 }
+				}
+				remove_variable = enetike_letters_sender
+			}
+		}
+		ai_chance = {
+			factor = 100
+		}
+	}
+
+	option = {
+		name = enetike.10.b
+		custom_tooltip = enetike_refuse_letters_tt
+		hidden_effect = {
+			if = {
+				limit = { has_variable = enetike_letters_sender }
+				var:enetike_letters_sender = {
+					trigger_event = { id = enetike.12 }
+				}
+				remove_variable = enetike_letters_sender
+			}
+		}
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+# Our kin answer
+enetike.11 = {
+	type = country_event
+	title = enetike.11.t
+	desc = enetike.11.desc
+	picture = trade_port
+
+	option = {
+		name = enetike.11.a
+		remove_variable = enetike_letters_pending
+	}
+}
+
+# Our kin are silent
+enetike.12 = {
+	type = country_event
+	title = enetike.12.t
+	desc = enetike.12.desc
+	picture = council_country
+
+	option = {
+		name = enetike.12.a
+		remove_variable = enetike_letters_pending
+	}
+}

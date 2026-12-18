@@ -1,0 +1,27 @@
+﻿# Mainake Reborn (province modifier, always given)
+mainake_reborn = {
+	local_migration_attraction = 3
+}
+
+# The kind of city chosen in event mainake.1 (one of these)
+
+# Apoikia (Colonia)
+mainake_apoikia = {
+	local_migration_attraction = 2
+	local_pop_assimilation_speed = 1
+	local_pop_conversion_speed = 1
+}
+
+# Emporion (Trade City)
+mainake_emporion = {
+	local_tax_modifier = 0.3
+	local_pop_assimilation_speed = 1
+	city_monthly_state_loyalty = 0.1
+}
+
+# Klerouchia (Military Colony)
+mainake_klerouchia = {
+	local_manpower_modifier = 0.25
+	local_pop_assimilation_speed = 1
+	city_monthly_state_loyalty = 0.1
+}

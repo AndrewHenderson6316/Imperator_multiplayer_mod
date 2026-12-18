@@ -1,0 +1,211 @@
+﻿country_decisions = {
+
+	# Form Calliste (tier 1, Asbystae)
+	form_calliste = {
+
+		potential = {
+			num_of_cities >= 1
+			tag = ASB
+		}
+
+		highlight = {
+			scope:province = {
+				OR = {
+					province_id = 454
+					province_id = 387
+					province_id = 375
+				}
+			}
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = formable_not_calliste_exists
+				NOT = {
+					any_country = {
+						tag = CLS
+					}
+				}
+			}
+			can_form_nation_trigger = yes
+			owns_or_subject_owns = 454
+			owns_or_subject_owns = 387
+			owns_or_subject_owns = 375
+			libyan_left_africa_trigger = yes
+		}
+
+		effect = {
+			custom_tooltip = "tier_1_formable_tooltip"
+			change_country_name = "CALLISTE_NAME"
+			hidden_effect = {
+				change_country_adjective = "CALLISTE_ADJECTIVE"
+				change_country_color = "calliste_color"
+				change_country_flag = CALLISTE_FLAG
+				change_country_tag = CLS
+			}
+			custom_tooltip = helvetia_peregrina_heritage_kept_tt
+			libyan_settle_government_effect = yes
+			custom_tooltip = calliste_capital_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { capital_scope = { province_id = 454 } } }
+					set_capital = 454
+				}
+			}
+			p:454 = {
+				capital_formable_medium_effect = yes
+				formable_capital_modifier_normal_effect = yes
+			}
+			add_2_free_province_investments = yes
+
+			custom_tooltip = "form_calliste_claims_tooltip"
+			hidden_effect = {
+				area:aegean_islands_area = { formable_area_province_effect = yes }
+				area:cyrenaica_superioris_area = { formable_area_province_effect = yes }
+				trigger_event = {
+					id = calliste.10
+					days = { 1825 5475 }
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# Purchase Thera (Asbystae)
+	calliste_purchase_thera = {
+
+		potential = {
+			tag = ASB
+			NOT = { has_variable = libyan_purchase_made }
+			NOT = { owns = 454 }
+			p:454 = { has_owner = yes }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 454
+			}
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = calliste_offer_pending_tt
+				NOT = { has_variable = calliste_thera_offer_pending }
+				NOT = { has_variable = ichnussa_coast_offer_pending }
+			}
+			num_of_ports >= 1
+			treasury >= 300
+		}
+
+		effect = {
+			custom_tooltip = calliste_purchase_thera_tt
+			set_variable = {
+				name = calliste_thera_offer_pending
+				days = 90
+			}
+			hidden_effect = {
+				p:454.owner = {
+					set_variable = {
+						name = calliste_thera_buyer
+						value = root
+						days = 90
+					}
+					trigger_event = { id = calliste.1 }
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# Ships of Euphemus
+	calliste_ships_of_euphemus = {
+
+		potential = {
+			tag = CLS
+			NOT = { has_variable = calliste_ships_of_euphemus_done }
+		}
+
+		allow = {
+			num_of_ports >= 1
+			treasury >= 150
+		}
+
+		effect = {
+			set_variable = calliste_ships_of_euphemus_done
+			add_treasury = -150
+			add_country_modifier = {
+				name = calliste_euphemus_ships_mod
+				duration = 3650
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# A Haven Among the Isles
+	calliste_haven_among_isles = {
+
+		potential = {
+			tag = CLS
+			has_variable = calliste_ships_of_euphemus_done
+			NOT = { has_variable = calliste_pirate_haven }
+		}
+
+		allow = {
+			political_influence >= 50
+			capital_scope = { is_port = yes }
+		}
+
+		effect = {
+			set_variable = calliste_pirate_haven
+			add_political_influence = -50
+			custom_tooltip = calliste_haven_heritage_tt
+			set_country_heritage = calliste_pirate_heritage
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+
+	# Return the Clod
+	calliste_return_the_clod = {
+
+		potential = {
+			tag = CLS
+			NOT = { has_variable = calliste_clod_returned }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 3360
+			}
+		}
+
+		allow = {
+			owns = 3360
+			treasury >= 100
+		}
+
+		effect = {
+			set_variable = calliste_clod_returned
+			add_treasury = -100
+			custom_tooltip = calliste_clod_tt
+			hidden_effect = {
+				trigger_event = { id = calliste.20 }
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

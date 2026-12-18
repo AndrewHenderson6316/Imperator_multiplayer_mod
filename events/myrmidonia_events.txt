@@ -1,0 +1,16 @@
+﻿namespace = myrmidonia
+
+# Finish the Temple of Achilles
+myrmidonia.1 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		p:391 = {
+			finish_great_work_construction = {
+				great_work = "temple_of_achilles"
+				locator = primary_great_work
+			}
+		}
+	}
+}

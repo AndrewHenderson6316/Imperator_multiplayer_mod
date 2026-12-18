@@ -1,0 +1,231 @@
+﻿country_decisions = {
+
+	# Form the Danaoi (tier 2, Nomades)
+	form_danaoi = {
+
+		potential = {
+			num_of_cities >= 1
+			tag = NMD
+		}
+
+		highlight = {
+			scope:province = {
+				OR = {
+					province_id = 440
+					province_id = 441
+					province_id = 451
+					province_id = 7903
+					province_id = 7892
+					province_id = 7894
+				}
+			}
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = formable_not_danaoi_exists
+				NOT = {
+					any_country = {
+						tag = DNO
+					}
+				}
+			}
+			can_form_nation_trigger = yes
+			owns_or_subject_owns = 440
+			owns_or_subject_owns = 441
+			owns_or_subject_owns = 451
+			owns_or_subject_owns = 7903
+			owns_or_subject_owns = 7892
+			owns_or_subject_owns = 7894
+			libyan_left_africa_trigger = yes
+		}
+
+		effect = {
+			custom_tooltip = "tier_2_formable_tooltip"
+			change_country_name = "DANAOI_NAME"
+			hidden_effect = {
+				change_country_adjective = "DANAOI_ADJECTIVE"
+				change_country_color = "danaoi_color"
+				change_country_flag = DANAOI_FLAG
+				change_country_tag = DNO
+			}
+			custom_tooltip = helvetia_peregrina_heritage_kept_tt
+			libyan_become_republic_effect = yes
+			custom_tooltip = danaoi_capital_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { capital_scope = { province_id = 440 } } }
+					set_capital = 440
+				}
+			}
+			p:440 = {
+				capital_formable_medium_effect = yes
+				formable_capital_modifier_normal_effect = yes
+			}
+			add_3_free_province_investments = yes
+
+			custom_tooltip = "form_danaoi_claims_tooltip"
+			hidden_effect = {
+				area:achaea_area = { formable_area_province_effect = yes }
+				area:arcadia_area = { formable_area_province_effect = yes }
+				area:south_peleponnesos_area = { formable_area_province_effect = yes }
+			}
+
+			custom_tooltip = danaoi_omen_tt
+			hidden_effect = {
+				trigger_event = {
+					id = danaoi.1
+					days = 7
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The Springs of Lerna
+	danaoi_springs_of_lerna = {
+
+		potential = {
+			tag = DNO
+			NOT = { has_variable = danaoi_lerna_done }
+		}
+
+		highlight = {
+			scope:province = {
+				OR = {
+					province_id = 440
+					province_id = 441
+					province_id = 451
+					province_id = 7903
+					province_id = 7892
+					province_id = 7894
+				}
+			}
+		}
+
+		allow = {
+			owns = 440
+			treasury >= 200
+		}
+
+		effect = {
+			set_variable = danaoi_lerna_done
+			add_treasury = -200
+			custom_tooltip = danaoi_lerna_tt
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						OR = {
+							province_id = 440
+							province_id = 441
+							province_id = 451
+							province_id = 7903
+							province_id = 7892
+							province_id = 7894
+						}
+					}
+					add_permanent_province_modifier = {
+						name = danaoi_lerna_springs
+						duration = -1
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The Fifty Daughters
+	danaoi_fifty_daughters = {
+
+		potential = {
+			tag = DNO
+			NOT = { has_variable = danaoi_daughters_done }
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = danaoi_greek_neighbour_tt
+				any_neighbour_country = {
+					country_culture_group = hellenic
+				}
+			}
+			exists = current_ruler
+		}
+
+		effect = {
+			set_variable = danaoi_daughters_done
+			custom_tooltip = danaoi_daughters_tt
+			hidden_effect = {
+				random_neighbour_country = {
+					limit = { country_culture_group = hellenic }
+					save_scope_as = danaoi_grooms
+				}
+				trigger_event = { id = danaoi.10 }
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# All Greeks Are Danaans (Argive path)
+	danaoi_all_greeks_danaans = {
+
+		potential = {
+			tag = DNO
+			has_variable = danaoi_argive_path
+			NOT = { has_variable = danaoi_all_greeks_done }
+		}
+
+		allow = {
+			num_of_cities >= 30
+			political_influence >= 100
+		}
+
+		effect = {
+			set_variable = danaoi_all_greeks_done
+			add_political_influence = -100
+			custom_tooltip = danaoi_all_greeks_tt
+			hidden_effect = {
+				every_country_culture = {
+					limit = {
+						is_integrated = no
+						OR = {
+							is_culture = macedonian
+							is_culture = italiotian
+							is_culture = cretan
+							is_culture = achaean
+							is_culture = argolian
+							is_culture = arcadian
+							is_culture = epirote
+							is_culture = boeotian
+							is_culture = peloponnesian
+							is_culture = athenian
+							is_culture = euboean
+							is_culture = aetolian
+							is_culture = aegean
+							is_culture = ionian
+							is_culture = aeolian
+						}
+					}
+					root = { integrate_country_culture = prev }
+				}
+			}
+			add_country_modifier = {
+				name = danaoi_all_greeks
+				duration = -1
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

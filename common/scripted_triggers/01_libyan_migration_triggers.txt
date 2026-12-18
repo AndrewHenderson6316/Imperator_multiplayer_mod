@@ -1,0 +1,18 @@
+﻿# The migrating people has left North Africa behind
+libyan_left_africa_trigger = {
+	custom_tooltip = {
+		text = libyan_left_africa_tt
+		NOT = {
+			any_owned_province = {
+				OR = {
+					is_in_region = africa_region
+					is_in_region = numidia_region
+					is_in_region = mauretainia_region
+					is_in_region = atlas_region
+					is_in_region = fezzan_region
+					is_in_region = cyrenaica_region
+				}
+			}
+		}
+	}
+}

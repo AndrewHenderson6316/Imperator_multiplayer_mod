@@ -1,0 +1,56 @@
+﻿country_decisions = {
+
+	# Form Shamsighiram (tier 2)
+	form_shamsighiram = {
+
+		potential = {
+			tag = EMS
+		}
+
+		highlight = {
+			scope:province = {
+				is_in_region = syria_region
+			}
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = formable_not_shamsighiram_exists
+				NOT = {
+					any_country = {
+						tag = SHM
+					}
+				}
+			}
+			can_form_nation_trigger = yes
+			owns_or_subject_owns_region = syria_region
+		}
+
+		effect = {
+			custom_tooltip = "tier_2_formable_tooltip"
+			change_country_name = "SHAMSIGHIRAM_NAME"
+			hidden_effect = {
+				change_country_adjective = "SHAMSIGHIRAM_ADJECTIVE"
+				change_country_color = "shamsighiram_color"
+				change_country_flag = SHAMSIGHIRAM_FLAG
+				change_country_tag = SHM
+			}
+			set_country_heritage = shamsighiram_heritage
+			capital_scope = {
+				establish_city_effect = yes
+				capital_formable_medium_effect = yes
+				formable_capital_modifier_normal_effect = yes
+			}
+			add_3_free_province_investments = yes
+
+			custom_tooltip = "form_shamsighiram_claims_tooltip"
+			hidden_effect = {
+				region:palestine_region = { formable_region_province_effect = yes }
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

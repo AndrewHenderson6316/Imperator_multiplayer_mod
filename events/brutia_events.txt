@@ -1,0 +1,17 @@
+﻿namespace = brutia
+
+# The Oracle of Diana
+brutia.1 = {
+	type = country_event
+	title = brutia.1.t
+	desc = brutia.1.desc
+	picture = religious_rite
+
+	option = {
+		name = brutia.1.a
+		add_country_modifier = {
+			name = brutia_dianas_promise
+			duration = 3650
+		}
+	}
+}

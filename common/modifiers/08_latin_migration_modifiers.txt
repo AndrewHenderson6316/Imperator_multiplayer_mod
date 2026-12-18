@@ -1,0 +1,86 @@
+﻿# Sacrani
+sacrani_sacred_spring = {
+	start_migration_cost_modifier = -0.375
+}
+
+# Enetike
+enetike_name_revived = {
+	happiness_for_same_culture_modifier = 0.06
+	omen_power = 0.05
+}
+
+enetike_among_the_paphlagonians = {
+	cultural_integration_speed_modifier = 0.25
+	happiness_for_wrong_culture_modifier = 0.05
+}
+
+enetike_horse_breeders = {
+	light_cavalry_offensive = 0.10
+	light_cavalry_morale = 0.05
+}
+
+enetike_kin_across_the_sea = {
+	global_capital_trade_routes = 1
+	improve_relation_impact = 0.20
+}
+
+# Brutia
+brutia_dianas_promise = {
+	omen_power = 0.10
+	happiness_for_same_culture_modifier = 0.04
+}
+
+brutia_brutus_stone_mod = {
+	local_population_happiness = 0.05
+	local_population_capacity_modifier = 0.10
+}
+
+# Carteia
+carteia_sons_of_two_peoples = {
+	happiness_for_wrong_culture_modifier = 0.05
+	global_pop_assimilation_speed_modifier = 0.05
+}
+
+carteia_latin_line = {
+	happiness_for_same_culture_modifier = 0.06
+	global_pop_assimilation_speed_modifier = 0.10
+}
+
+carteia_rock_of_calpe_mod = {
+	navy_maintenance_cost = -0.10
+	naval_morale_modifier = 0.05
+}
+
+carteia_purple_dyers = {
+	global_export_commerce_modifier = 0.10
+}
+
+# Nova Roma
+nova_roma_city_of_constantine = {
+	local_population_capacity_modifier = 0.15
+	local_base_trade_routes = 1
+}
+
+nova_roma_land_walls_mod = {
+	local_defensive = 0.25
+}
+
+nova_roma_golden_horn_mod = {
+	global_capital_trade_routes = 1
+	global_import_commerce_modifier = 0.10
+}
+
+# Taprobane
+taprobane_tales_of_the_west = {
+	improve_relation_impact = 0.15
+}
+
+taprobane_embassy_mod = {
+	diplomatic_reputation = 2
+	global_export_commerce_modifier = 0.10
+}
+
+taprobane_pearls_mod = {
+	global_export_commerce_modifier = 0.05
+	warelephant_morale = 0.10
+}

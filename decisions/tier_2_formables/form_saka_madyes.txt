@@ -1,4 +1,4 @@
-country_decisions = {
+﻿country_decisions = {
 
 # Form Saka Madyes
 	form_saka_madyes = {
@@ -16,6 +16,14 @@ country_decisions = {
 			OR = {
 				country_culture_group = scythia
 				country_culture_group = scythian_east
+			}
+			any_owned_province = {
+				OR = {
+					is_in_region = albania_region
+					is_in_region = armenia_region
+					is_in_region = colchis_region
+					is_in_region = media_region
+				}
 			}
 			OR = {
 				is_ai = no

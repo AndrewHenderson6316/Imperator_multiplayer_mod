@@ -1,0 +1,140 @@
+﻿country_decisions = {
+
+	# Rebuild Phthia
+	myrmidonia_rebuild_phthia = {
+
+		potential = {
+			tag = MYR
+			NOT = { has_variable = myrmidonia_phthia_rebuilt }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 391
+			}
+		}
+
+		allow = {
+			treasury >= 200
+			custom_tooltip = {
+				text = myrmidonia_pagasai_capital_tt
+				capital_scope = {
+					province_id = 391
+				}
+			}
+		}
+
+		effect = {
+			set_variable = myrmidonia_phthia_rebuilt
+			add_treasury = -200
+			p:391 = {
+				change_province_name = "Phthia"
+				if = {
+					limit = { NOT = { has_city_status = yes } }
+					set_city_status = city
+				}
+				custom_tooltip = myrmidonia_ants_tt
+				hidden_effect = {
+					while = {
+						count = 8
+						create_pop = freemen
+					}
+				}
+				add_province_modifier = {
+					name = myrmidonia_phthia
+					duration = -1
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# Build the Temple of Achilles
+	myrmidonia_temple_of_achilles = {
+
+		potential = {
+			tag = MYR
+			has_variable = myrmidonia_phthia_rebuilt
+			NOT = { has_variable = myrmidonia_temple_built }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 391
+			}
+		}
+
+		allow = {
+			treasury >= 500
+			p:391 = {
+				owner = root
+				great_work_locator_is_free = primary_great_work
+			}
+		}
+
+		effect = {
+			set_variable = myrmidonia_temple_built
+			add_treasury = -500
+			p:391 = {
+				begin_great_work_construction = {
+					great_work = "temple_of_achilles"
+					locator = primary_great_work
+					is_ancient = yes
+				}
+			}
+			custom_tooltip = myrmidonia_temple_tt
+			if = {
+				limit = { religion = roman_pantheon }
+				custom_tooltip = myrmidonia_achilles_added_tt
+				hidden_effect = {
+					add_deity_to_pantheon = {
+						deity = deity:omen_achilles
+					}
+				}
+			}
+			hidden_effect = {
+				trigger_event = {
+					id = myrmidonia.1
+					days = 1
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The Blood of Peleus
+	myrmidonia_blood_of_peleus = {
+
+		potential = {
+			tag = MYR
+			NOT = { has_variable = myrmidonia_blood_of_peleus }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 391
+			}
+		}
+
+		allow = {
+			owns = 391
+		}
+
+		effect = {
+			set_variable = myrmidonia_blood_of_peleus
+			current_ruler = {
+				grant_bloodline_to_descendants_effect = { BLOODLINE = blood_of_aiakos }
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

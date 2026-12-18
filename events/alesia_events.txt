@@ -1,0 +1,62 @@
+﻿namespace = alesia
+
+# Vercingetorix
+alesia.1 = {
+	type = country_event
+	title = "alesia.1.t"
+	desc = "alesia.1.desc"
+	picture = celtic_village
+
+	option = {
+		name = "alesia.1.a"
+		custom_tooltip = alesia.1.a.tt
+			hidden_effect = {
+				create_character = {
+					first_name = "Vercingetorix"
+					female = no
+					age = 30
+					culture = root.culture
+					religion = root.religion
+					no_traits = yes
+					dna = "nABDXH9Zf1mjdht+AngCeAKMAowCfgJ+AokCiQKZApkCjgKOAnUCdQJ1AnUDmQOZAowCjAJ1AnUCaAJoAVwBXAKHAocCbAJsAn4CfgFfAV8CagJqAocChwKQApACcQJxAnACcAJ9An0CdAJ0AnYCdgKKAooCeQJ5ApgCmAKSApIBXgFeA6oDqgKTApMCiwKLABkAGQKCAoICawJrAmgCaAKYApgDrgOuAosCiwJ7AnsCkwKTAnICcgKCAoICiwKLAm4CbgJ6AnoClAKUAoYChgFhAWECdgJ2ApECkQFQAVACawJrAmwCbAKRApEAgQCBAI8AjwJ/An8BcgFyAPoA+gE/AT8AHAAcAOkA6QDoAOgAewB7AqkCqQB/AH8C6QLpAV8BXwFrAWsA0wDTAWoBagChAKEBbgFuAU4BTgB/AH8AogCiARcBFwAGAAYBOwE7ADEAMQLrAusCugK6AUsBSwDTANMAEgASA1EDUQS0BLQC/wfSAIMAfwGlAaUI0gjSAOkA6QR8BAwGggYaCRoJBQAAAAAAAAAAAAAAAA=="
+					save_scope_as = alesia_vercingetorix
+				}
+				scope:alesia_vercingetorix = {
+					add_martial = 5
+					add_charisma = 3
+					add_trait = brave
+					add_trait = ambitious
+					add_trait = intimidating
+				}
+				create_family = scope:alesia_vercingetorix
+				set_as_ruler = scope:alesia_vercingetorix
+			}
+	}
+
+	option = {
+		name = "alesia.1.b"
+		custom_tooltip = alesia.1.b.tt
+			hidden_effect = {
+				create_character = {
+					first_name = "Vercingetorix"
+					female = no
+					age = 30
+					culture = culture:arverni
+					religion = root.religion
+					no_traits = yes
+					dna = "nABDXH9Zf1mjdht+AngCeAKMAowCfgJ+AokCiQKZApkCjgKOAnUCdQJ1AnUDmQOZAowCjAJ1AnUCaAJoAVwBXAKHAocCbAJsAn4CfgFfAV8CagJqAocChwKQApACcQJxAnACcAJ9An0CdAJ0AnYCdgKKAooCeQJ5ApgCmAKSApIBXgFeA6oDqgKTApMCiwKLABkAGQKCAoICawJrAmgCaAKYApgDrgOuAosCiwJ7AnsCkwKTAnICcgKCAoICiwKLAm4CbgJ6AnoClAKUAoYChgFhAWECdgJ2ApECkQFQAVACawJrAmwCbAKRApEAgQCBAI8AjwJ/An8BcgFyAPoA+gE/AT8AHAAcAOkA6QDoAOgAewB7AqkCqQB/AH8C6QLpAV8BXwFrAWsA0wDTAWoBagChAKEBbgFuAU4BTgB/AH8AogCiARcBFwAGAAYBOwE7ADEAMQLrAusCugK6AUsBSwDTANMAEgASA1EDUQS0BLQC/wfSAIMAfwGlAaUI0gjSAOkA6QR8BAwGggYaCRoJBQAAAAAAAAAAAAAAAA=="
+					save_scope_as = alesia_vercingetorix
+				}
+				scope:alesia_vercingetorix = {
+					add_martial = 5
+					add_charisma = 3
+					add_trait = brave
+					add_trait = ambitious
+					add_trait = intimidating
+				}
+				current_ruler = {
+					add_friend = scope:alesia_vercingetorix
+				}
+			}
+	}
+}

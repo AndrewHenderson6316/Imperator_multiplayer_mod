@@ -1,0 +1,107 @@
+﻿country_decisions = {
+
+	# Form Cymru (tier 1)
+	form_cymru = {
+
+		potential = {
+			num_of_cities >= 1
+			NOT = { tag = CYM }
+			OR = {
+				primary_culture = demetian
+				primary_culture = ordovitian
+			}
+			NOR = {
+				is_tier_1_formable_trigger = yes
+				is_tier_2_formable_trigger = yes
+				is_endgame_tag_trigger = yes
+			}
+			any_owned_province = {
+				OR = {
+					is_in_area = britannia_secunda_meridionalis_area
+					is_in_area = britannia_secunda_septentrionalis_area
+				}
+			}
+		}
+
+		highlight = {
+			scope:province = {
+				OR = {
+					province_id = 2092
+					province_id = 2096
+					province_id = 2102
+					province_id = 2106
+					province_id = 9468
+				}
+			}
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = formable_not_cymru_exists
+				NOT = {
+					any_country = {
+						tag = CYM
+					}
+				}
+			}
+			can_form_nation_trigger = yes
+			owns_or_subject_owns = 2092
+			owns_or_subject_owns = 2096
+			owns_or_subject_owns = 2102
+			owns_or_subject_owns = 2106
+			owns_or_subject_owns = 9468
+			custom_tooltip = {
+				text = cymru_capital_tt
+				capital_scope = {
+					OR = {
+						is_in_area = britannia_secunda_meridionalis_area
+						is_in_area = britannia_secunda_septentrionalis_area
+					}
+				}
+			}
+		}
+
+		effect = {
+			custom_tooltip = "tier_1_formable_tooltip"
+			change_country_name = "CYMRU_NAME"
+			if = {
+				limit = { is_tribal = yes }
+				add_country_modifier = {
+					name = civilized_tribe
+					duration = 5475
+				}
+				change_government = tribal_federation
+				switch_government_type_event_clearup_effect = yes
+			}
+			hidden_effect = {
+				change_country_adjective = "CYMRU_ADJECTIVE"
+				change_country_color = "cymru_color"
+				change_country_flag = CYMRU_FLAG
+				change_country_tag = CYM
+			}
+			capital_scope = {
+				establish_city_effect = yes
+				if = {
+					limit = { root = { is_tribal = yes } }
+					capital_formable_tribal_effect = yes
+					formable_capital_modifier_tribal_effect = yes
+				}
+				else = {
+					capital_formable_small_effect = yes
+					formable_capital_modifier_normal_effect = yes
+				}
+			}
+			add_2_free_province_investments = yes
+
+			custom_tooltip = "form_cymru_claims_tooltip"
+			hidden_effect = {
+				area:britannia_secunda_meridionalis_area = { formable_area_province_effect = yes }
+				area:britannia_secunda_septentrionalis_area = { formable_area_province_effect = yes }
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

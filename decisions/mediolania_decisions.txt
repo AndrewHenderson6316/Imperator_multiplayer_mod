@@ -1,0 +1,173 @@
+﻿country_decisions = {
+
+	# The Crossroads of Britain
+	mediolania_crossroads = {
+
+		potential = {
+			tag = MDL
+			NOT = { has_variable = mediolania_crossroads_built }
+		}
+
+		highlight = {
+			scope:province = {
+				owner = root
+				OR = {
+					is_in_area = dobunnia_area
+					is_in_area = cornovia_area
+				}
+			}
+		}
+
+		allow = {
+			treasury >= 200
+			owns_or_subject_owns_area = dobunnia_area
+			owns_or_subject_owns_area = cornovia_area
+		}
+
+		effect = {
+			set_variable = mediolania_crossroads_built
+			add_treasury = -200
+			add_country_modifier = {
+				name = mediolania_crossroads_mod
+				duration = -1
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The Salt Springs of Salinae
+	mediolania_salt_springs = {
+
+		potential = {
+			owns = 2064	# Salinae: open to whoever owns it
+			NOT = { has_global_variable = mediolania_salt_developed }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 2064
+			}
+		}
+
+		allow = {
+			treasury >= 100
+			owns = 2064
+		}
+
+		effect = {
+			set_global_variable = mediolania_salt_developed
+			add_treasury = -100
+			p:2064 = {
+				if = {
+					limit = {
+						NOT = { trade_goods = salt }
+					}
+					set_trade_goods = salt
+				}
+				add_province_modifier = {
+					name = mediolania_salt_works
+					duration = -1
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# From Hillforts to Towns
+	mediolania_hillforts_to_towns = {
+
+		potential = {
+			tag = MDL
+			NOT = { has_variable = mediolania_towns_founded }
+		}
+
+		highlight = {
+			scope:province = {
+				OR = {
+					province_id = 2039
+					province_id = 2046
+					province_id = 2056
+					province_id = 2048
+					province_id = 2061
+				}
+			}
+		}
+
+		allow = {
+			treasury >= 300
+			political_influence >= 75
+			owns = 2039
+			owns = 2046
+			owns = 2056
+			owns = 2048
+			owns = 2061
+			custom_tooltip = {
+				text = mediolania_towns_state_capitals_tt
+				p:2039 = { is_state_capital = yes }
+				p:2046 = { is_state_capital = yes }
+			}
+			custom_tooltip = {
+				text = mediolania_towns_forts_tt
+				p:2039 = {
+					OR = {
+						num_of_fortress_building >= 1
+						num_of_hill_fort >= 1
+					}
+				}
+				p:2046 = {
+					OR = {
+						num_of_fortress_building >= 1
+						num_of_hill_fort >= 1
+					}
+				}
+			}
+		}
+
+		effect = {
+			set_variable = mediolania_towns_founded
+			add_treasury = -300
+			add_political_influence = -75
+			custom_tooltip = mediolania_towns_road_tt
+			hidden_effect = {
+				p:2046 = { add_road_towards = p:2056 }
+				p:2056 = { add_road_towards = p:2048 }
+				p:2048 = { add_road_towards = p:2061 }
+				p:2061 = { add_road_towards = p:2039 }
+			}
+			p:2039 = {
+				if = {
+					limit = { has_city_status = no }
+					set_city_status = city
+				}
+				else = {
+					add_province_modifier = {
+						name = mediolania_planned_town
+						duration = -1
+					}
+				}
+			}
+			p:2046 = {
+				if = {
+					limit = { has_city_status = no }
+					set_city_status = city
+				}
+				else = {
+					add_province_modifier = {
+						name = mediolania_planned_town
+						duration = -1
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

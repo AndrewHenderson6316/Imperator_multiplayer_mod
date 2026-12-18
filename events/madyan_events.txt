@@ -1,0 +1,1211 @@
+﻿namespace = madyan
+
+# Rule from the Saddle or the Throne
+madyan.1 = {
+	type = country_event
+	title = madyan.1.t
+	desc = madyan.1.desc
+	picture = steppe_cavalry
+
+	option = {
+		name = madyan.1.a
+		set_variable = madyan_rule_saddle
+		if = {
+			limit = { NOT = { government = steppe_horde } }
+			change_government = steppe_horde
+			switch_government_type_event_clearup_effect = yes
+		}
+	}
+
+	option = {
+		name = madyan.1.b
+		set_variable = madyan_rule_throne
+		if = {
+			limit = { is_tribal = yes }
+			add_country_modifier = {
+				name = civilized_tribe
+				duration = 5475
+			}
+		}
+		if = {
+			limit = { NOT = { government = despotic_monarchy } }
+			change_government = despotic_monarchy
+			switch_government_type_event_clearup_effect = yes
+		}
+	}
+}
+
+# The history of Madyes and the Twenty-Eight Years
+madyan.5 = {
+	type = country_event
+	title = madyan.5.t
+	desc = madyan.5.desc
+	picture = steppe_cavalry
+
+	option = {
+		name = madyan.5.a
+		custom_tooltip = madyan_pillars_list_tt
+		hidden_effect = {
+			trigger_event = { id = madyan.1 }
+		}
+	}
+}
+
+# Warning: 3 years left
+madyan.2 = {
+	type = country_event
+	title = madyan.2.t
+	desc = madyan.2.desc
+	picture = council_country
+
+	trigger = {
+		tag = MDE
+		has_variable = madyan_dominion_active
+	}
+
+	option = {
+		name = madyan.2.a
+		custom_tooltip = madyan_pillars_status_tt
+	}
+}
+
+# Warning: 1 year left
+madyan.3 = {
+	type = country_event
+	title = madyan.3.t
+	desc = madyan.3.desc
+	picture = council_country
+
+	trigger = {
+		tag = MDE
+		has_variable = madyan_dominion_active
+	}
+
+	option = {
+		name = madyan.3.a
+		custom_tooltip = madyan_pillars_status_tt
+	}
+}
+
+# The end of the Twenty-Eight Years
+madyan.4 = {
+	type = country_event
+	title = madyan.4.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					has_variable = madyan_pillar_median
+					has_variable = madyan_pillar_pharaoh
+					has_variable = madyan_pillar_ascalon
+					has_variable = madyan_pillar_nineveh
+					has_variable = madyan_pillar_zagros
+					has_variable = madyan_pillar_saka
+				}
+				desc = madyan.4.desc.lasting
+			}
+			desc = madyan.4.desc.banquet
+		}
+	}
+	picture = throneroom
+
+	trigger = {
+		tag = MDE
+		has_variable = madyan_dominion_active
+	}
+
+	immediate = {
+		remove_variable = madyan_dominion_active
+	}
+
+	option = {
+		name = madyan.4.a
+		trigger = {
+			has_variable = madyan_pillar_median
+			has_variable = madyan_pillar_pharaoh
+			has_variable = madyan_pillar_ascalon
+			has_variable = madyan_pillar_nineveh
+			has_variable = madyan_pillar_zagros
+			has_variable = madyan_pillar_saka
+		}
+		remove_country_modifier = madyan_twenty_eight_years
+		add_country_modifier = {
+			name = madyan_lasting_dominion
+			duration = -1
+		}
+	}
+
+	option = {
+		name = madyan.4.b
+		trigger = {
+			NAND = {
+				has_variable = madyan_pillar_median
+				has_variable = madyan_pillar_pharaoh
+				has_variable = madyan_pillar_ascalon
+				has_variable = madyan_pillar_nineveh
+				has_variable = madyan_pillar_zagros
+				has_variable = madyan_pillar_saka
+			}
+		}
+		remove_country_modifier = madyan_twenty_eight_years
+		custom_tooltip = madyan_banquet_tt
+		hidden_effect = {
+			trigger_event = { id = madyan.20 }
+		}
+	}
+}
+
+# The Median Question
+madyan.10 = {
+	type = country_event
+	title = madyan.10.t
+	desc = madyan.10.desc
+	picture = throneroom
+
+	option = {
+		name = madyan.10.a
+		set_variable = madyan_pillar_median
+		set_variable = madyan_median_wed
+		hidden_effect = {
+			if = {
+				limit = { current_ruler = { is_female = no } }
+				create_character = {
+					culture = median
+					religion = root.religion
+					female = yes
+					age = 18
+					save_scope_as = madyan_median_spouse
+				}
+			}
+			else = {
+				create_character = {
+					culture = median
+					religion = root.religion
+					female = no
+					age = 20
+					save_scope_as = madyan_median_spouse
+				}
+			}
+			current_ruler = {
+				marry_character = scope:madyan_median_spouse
+			}
+		}
+		custom_tooltip = madyan_median_marriage_tt
+		if = {
+			limit = {
+				any_country_culture = {
+					is_culture = median
+					is_integrated = no
+				}
+			}
+			random_country_culture = {
+				limit = { is_culture = median }
+				root = { integrate_country_culture = prev }
+			}
+		}
+		add_country_modifier = {
+			name = madyan_median_court
+			duration = -1
+		}
+	}
+
+	option = {
+		name = madyan.10.b
+		set_variable = madyan_pillar_median
+		set_variable = madyan_median_purged
+		add_stability = -15
+		custom_tooltip = madyan_median_purge_tt
+		hidden_effect = {
+			every_character = {
+				limit = {
+					is_ruler = no
+					has_culture = median
+				}
+				death = { death_reason = death_execution }
+			}
+			every_owned_province = {
+				limit = { is_in_region = media_region }
+				add_province_modifier = {
+					name = madyan_purge_terror
+					duration = 1825
+				}
+				add_province_modifier = {
+					name = madyan_cowed_medes
+					duration = -1
+				}
+			}
+		}
+	}
+}
+
+# The Palace of Madyes: check after 3 years
+madyan.11 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = {
+				p:862 = { owner = root }
+			}
+			p:862 = {
+				finish_great_work_construction = {
+					great_work = "palace_of_madyes"
+					locator = primary_great_work
+				}
+			}
+			trigger_event = { id = madyan.12 }
+		}
+		else = {
+			remove_variable = madyan_palace_begun
+		}
+	}
+}
+
+# The Palace of Madyes is completed
+madyan.12 = {
+	type = country_event
+	title = madyan.11.t
+	desc = madyan.11.desc
+	picture = throneroom
+
+	option = {
+		name = madyan.11.a
+		set_variable = madyan_pillar_nineveh
+	}
+}
+
+# Prophecy of the Enarees: good
+madyan.30 = {
+	type = country_event
+	title = madyan.30.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_variable = madyan_prophecy_victory }
+				desc = madyan_prophecy_good_victory_desc
+			}
+			triggered_desc = {
+				trigger = { has_variable = madyan_prophecy_plenty }
+				desc = madyan_prophecy_good_plenty_desc
+			}
+			triggered_desc = {
+				trigger = { has_variable = madyan_prophecy_wealth }
+				desc = madyan_prophecy_good_wealth_desc
+			}
+			triggered_desc = {
+				trigger = { has_variable = madyan_prophecy_dynasty }
+				desc = madyan_prophecy_good_dynasty_desc
+			}
+		}
+	}
+	picture = council_country
+
+	immediate = {
+		random_list = {
+			25 = { set_variable = { name = madyan_prophecy_victory days = 2 } }
+			25 = { set_variable = { name = madyan_prophecy_plenty days = 2 } }
+			25 = { set_variable = { name = madyan_prophecy_wealth days = 2 } }
+			25 = { set_variable = { name = madyan_prophecy_dynasty days = 2 } }
+		}
+	}
+
+	option = {
+		name = madyan.30.a
+		if = {
+			limit = { has_variable = madyan_prophecy_victory }
+			add_country_modifier = {
+				name = madyan_prophecy_good_victory
+				duration = 1825
+			}
+		}
+		if = {
+			limit = { has_variable = madyan_prophecy_plenty }
+			add_country_modifier = {
+				name = madyan_prophecy_good_plenty
+				duration = 1825
+			}
+		}
+		if = {
+			limit = { has_variable = madyan_prophecy_wealth }
+			add_country_modifier = {
+				name = madyan_prophecy_good_wealth
+				duration = 1825
+			}
+		}
+		if = {
+			limit = { has_variable = madyan_prophecy_dynasty }
+			add_country_modifier = {
+				name = madyan_prophecy_good_dynasty
+				duration = 1825
+			}
+		}
+	}
+}
+
+# Prophecy of the Enarees: mixed
+madyan.31 = {
+	type = country_event
+	title = madyan.31.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_variable = madyan_prophecy_victory }
+				desc = madyan_prophecy_mixed_victory_desc
+			}
+			triggered_desc = {
+				trigger = { has_variable = madyan_prophecy_wealth }
+				desc = madyan_prophecy_mixed_wealth_desc
+			}
+			triggered_desc = {
+				trigger = { has_variable = madyan_prophecy_plenty }
+				desc = madyan_prophecy_mixed_plenty_desc
+			}
+		}
+	}
+	picture = council_country
+
+	immediate = {
+		random_list = {
+			33 = { set_variable = { name = madyan_prophecy_victory days = 2 } }
+			33 = { set_variable = { name = madyan_prophecy_wealth days = 2 } }
+			33 = { set_variable = { name = madyan_prophecy_plenty days = 2 } }
+		}
+	}
+
+	option = {
+		name = madyan.31.a
+		if = {
+			limit = { has_variable = madyan_prophecy_victory }
+			add_country_modifier = {
+				name = madyan_prophecy_mixed_victory
+				duration = 1825
+			}
+		}
+		if = {
+			limit = { has_variable = madyan_prophecy_wealth }
+			add_country_modifier = {
+				name = madyan_prophecy_mixed_wealth
+				duration = 1825
+			}
+		}
+		if = {
+			limit = { has_variable = madyan_prophecy_plenty }
+			add_country_modifier = {
+				name = madyan_prophecy_mixed_plenty
+				duration = 1825
+			}
+		}
+	}
+}
+
+# Prophecy of the Enarees: bad
+madyan.32 = {
+	type = country_event
+	title = madyan.32.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_variable = madyan_prophecy_defeat }
+				desc = madyan_prophecy_bad_defeat_desc
+			}
+			triggered_desc = {
+				trigger = { has_variable = madyan_prophecy_famine }
+				desc = madyan_prophecy_bad_famine_desc
+			}
+			triggered_desc = {
+				trigger = { has_variable = madyan_prophecy_treachery }
+				desc = madyan_prophecy_bad_treachery_desc
+			}
+		}
+	}
+	picture = council_country
+
+	immediate = {
+		random_list = {
+			33 = { set_variable = { name = madyan_prophecy_defeat days = 2 } }
+			33 = { set_variable = { name = madyan_prophecy_famine days = 2 } }
+			33 = { set_variable = { name = madyan_prophecy_treachery days = 2 } }
+		}
+	}
+
+	option = {
+		name = madyan.32.a
+		if = {
+			limit = { has_variable = madyan_prophecy_defeat }
+			add_country_modifier = {
+				name = madyan_prophecy_bad_defeat
+				duration = 1825
+			}
+		}
+		if = {
+			limit = { has_variable = madyan_prophecy_famine }
+			add_country_modifier = {
+				name = madyan_prophecy_bad_famine
+				duration = 1825
+			}
+		}
+		if = {
+			limit = { has_variable = madyan_prophecy_treachery }
+			add_country_modifier = {
+				name = madyan_prophecy_bad_treachery
+				duration = 1825
+			}
+		}
+	}
+}
+
+# The Curse of Artimpasa
+madyan.40 = {
+	type = character_event
+	hidden = yes
+
+	trigger = {
+		is_female = no
+		exists = father
+		father = {
+			exists = employer
+			employer = {
+				has_variable = madyan_curse_of_artimpasa
+				exists = current_ruler
+			}
+			has_same_family = employer.current_ruler
+		}
+	}
+
+	immediate = {
+		random_list = {
+			50 = { add_trait = enaree }
+			50 = {}
+		}
+	}
+}
+
+# Cyaxares' Banquet
+madyan.20 = {
+	type = country_event
+	title = madyan.20.t
+	desc = madyan.20.desc
+	picture = throneroom
+
+	immediate = {
+		set_variable = madyan_banquet_active
+		hidden_effect = {
+			create_character = {
+				first_name = "Kyaxares"
+				culture = median
+				religion = zoroaster
+				female = no
+				age = 35
+				save_scope_as = madyan_cyaxares
+			}
+			scope:madyan_cyaxares = {
+				add_martial = 6
+				add_charisma = 3
+			}
+		}
+	}
+
+	option = {
+		name = madyan.20.a
+		custom_tooltip = madyan_banquet_assassination_tt
+		hidden_effect = {
+			current_ruler = {
+				death = { death_reason = death_assassinated }
+			}
+		}
+		add_country_modifier = {
+			name = madyan_banquet_of_cyaxares
+			duration = -1
+		}
+
+		custom_tooltip = madyan_banquet_undo_tt
+		hidden_effect = {
+			remove_country_modifier = madyan_median_court
+			remove_country_modifier = madyan_tribute_of_pharaoh
+			every_province = {
+				limit = { has_province_modifier = madyan_cowed_medes }
+				remove_province_modifier = madyan_cowed_medes
+			}
+			every_province = {
+				limit = { has_province_modifier = madyan_enaree_sanctuary }
+				remove_province_modifier = madyan_enaree_sanctuary
+			}
+			every_province = {
+				limit = { has_province_modifier = madyan_zagros_garrison }
+				remove_province_modifier = madyan_zagros_garrison
+			}
+			every_province = {
+				limit = { has_province_modifier = madyan_saka_settlement }
+				remove_province_modifier = madyan_saka_settlement
+				while = {
+					count = 2
+					limit = {
+						any_pops_in_province = {
+							OR = {
+						pop_culture_group = scythia
+						pop_culture_group = scythian_east
+					}
+						}
+					}
+					random_pops_in_province = {
+						limit = {
+							OR = {
+								pop_culture_group = scythia
+								pop_culture_group = scythian_east
+							}
+						}
+						kill_pop = yes
+					}
+				}
+			}
+			if = {
+				limit = { has_variable = madyan_pillar_nineveh }
+				p:862 = {
+					add_province_modifier = {
+						name = madyan_palace_looted
+						duration = -1
+					}
+				}
+			}
+			remove_variable = madyan_enarees_active
+			remove_variable = madyan_pillar_median
+			remove_variable = madyan_pillar_pharaoh
+			remove_variable = madyan_pillar_ascalon
+			remove_variable = madyan_pillar_nineveh
+			remove_variable = madyan_pillar_zagros
+			remove_variable = madyan_pillar_saka
+		}
+
+		custom_tooltip = madyan_median_revolt_tt
+		hidden_effect = {
+			if = {
+				limit = {
+					any_owned_province = {
+						OR = {
+							dominant_province_culture = median
+							AND = {
+								is_in_region = media_region
+								NOT = { dominant_province_culture = root.culture }
+							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						p:1595 = {
+							owner = root
+							dominant_province_culture = median
+						}
+					}
+					p:1595 = { save_scope_as = madyan_median_capital }
+				}
+				else = {
+					random_owned_province = {
+						limit = {
+							OR = {
+								dominant_province_culture = median
+								AND = {
+									is_in_region = media_region
+									NOT = { dominant_province_culture = root.culture }
+								}
+							}
+						}
+						save_scope_as = madyan_median_capital
+					}
+				}
+				scope:madyan_median_capital = {
+					create_country = {
+						name = {
+							name = "MADYAN_CYAXARES_NAME"
+							adjective = "MADYAN_CYAXARES_ADJ"
+						}
+						if = {
+							limit = { NOT = { primary_culture = median } }
+							set_primary_culture_cleanup_effect = {
+								NEW_PRIMARY_CULTURE = median
+								MAKE_OLD_CULTURE_INTEGRATED = yes
+							}
+						}
+						set_country_religion = zoroaster
+						change_government = despotic_monarchy
+						change_country_flag = MADYAN_CYAXARES_FLAG
+						change_country_color = madyan_cyaxares_color
+						set_as_ruler = scope:madyan_cyaxares
+						set_variable = madyan_rebel
+						save_scope_as = madyan_median_rebels
+					}
+				}
+				every_owned_province = {
+					limit = {
+						OR = {
+							dominant_province_culture = median
+							AND = {
+								is_in_region = media_region
+								NOT = { dominant_province_culture = root.culture }
+							}
+						}
+					}
+					set_owned_by = scope:madyan_median_rebels
+				}
+				scope:madyan_median_rebels = {
+					declare_war_with_wargoal = {
+						war_goal = independence_wargoal
+						province = root.capital_scope
+						target = root
+					}
+					add_manpower = 30
+					add_treasury = 500
+					create_unit = {
+						navy = no
+						location = capital_scope
+						while = {
+							count = 5
+							add_subunit = heavy_cavalry
+						}
+						while = {
+							count = 5
+							add_subunit = archers
+						}
+						while = {
+							count = 4
+							add_subunit = light_infantry
+						}
+						while = {
+							count = 1
+							add_subunit = horse_archers
+						}
+						while = {
+							count = 1
+							add_subunit = supply_train
+						}
+						add_morale = 2
+					}
+					create_unit = {
+						navy = no
+						location = capital_scope
+						while = {
+							count = 5
+							add_subunit = heavy_cavalry
+						}
+						while = {
+							count = 5
+							add_subunit = archers
+						}
+						while = {
+							count = 4
+							add_subunit = light_infantry
+						}
+						while = {
+							count = 1
+							add_subunit = horse_archers
+						}
+						while = {
+							count = 1
+							add_subunit = supply_train
+						}
+						add_morale = 2
+					}
+				}
+			}
+			set_variable = {
+				name = madyan_revolt_months
+				value = 0
+			}
+			trigger_event = {
+				id = madyan.21
+				days = 30
+			}
+		}
+	}
+}
+
+# The revolt: monthly check, spreads every year
+madyan.21 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		has_variable = madyan_banquet_active
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = {
+					any_country = {
+						has_variable = madyan_rebel
+					}
+				}
+			}
+			trigger_event = { id = madyan.22 }
+		}
+		else = {
+			change_variable = {
+				name = madyan_revolt_months
+				add = 1
+			}
+			if = {
+				limit = {
+					var:madyan_revolt_months >= 12
+				}
+				set_variable = {
+					name = madyan_revolt_months
+					value = 0
+				}
+				if = {
+					limit = {
+						NOT = { has_variable = madyan_revolt_armenia }
+						any_owned_province = {
+							is_in_region = armenia_region
+							NOT = { dominant_province_culture = root.culture }
+						}
+					}
+					set_variable = madyan_revolt_armenia
+					random_owned_province = {
+						limit = {
+							is_in_region = armenia_region
+							NOT = { dominant_province_culture = root.culture }
+						}
+						create_country = {
+							name = {
+								name = "MADYAN_REBELS_ARMENIA_NAME"
+								adjective = "MADYAN_REBELS_ARMENIA_ADJ"
+							}
+							change_country_flag = MADYAN_REBELS_FLAG
+							change_country_color = madyan_rebels_color
+							set_variable = madyan_rebel
+							save_scope_as = madyan_new_rebels
+						}
+					}
+					every_owned_province = {
+						limit = {
+							is_in_region = armenia_region
+							NOT = { dominant_province_culture = root.culture }
+						}
+						set_owned_by = scope:madyan_new_rebels
+					}
+					scope:madyan_new_rebels = {
+						declare_war_with_wargoal = {
+							war_goal = independence_wargoal
+							province = root.capital_scope
+							target = root
+						}
+						add_manpower = 10
+						add_treasury = 200
+						create_unit = {
+							navy = no
+							location = capital_scope
+							while = {
+								count = 2
+								add_subunit = heavy_cavalry
+							}
+							while = {
+								count = 4
+								add_subunit = archers
+							}
+							while = {
+								count = 3
+								add_subunit = light_infantry
+							}
+							while = {
+								count = 1
+								add_subunit = horse_archers
+							}
+							while = {
+								count = 1
+								add_subunit = supply_train
+							}
+							add_morale = 2
+						}
+					}
+					trigger_event = { id = madyan.24 }
+				}
+				else_if = {
+					limit = {
+						NOT = { has_variable = madyan_revolt_albania }
+						any_owned_province = {
+							is_in_region = albania_region
+							NOT = { dominant_province_culture = root.culture }
+						}
+					}
+					set_variable = madyan_revolt_albania
+					random_owned_province = {
+						limit = {
+							is_in_region = albania_region
+							NOT = { dominant_province_culture = root.culture }
+						}
+						create_country = {
+							name = {
+								name = "MADYAN_REBELS_ALBANIA_NAME"
+								adjective = "MADYAN_REBELS_ALBANIA_ADJ"
+							}
+							change_country_flag = MADYAN_REBELS_FLAG
+							change_country_color = madyan_rebels_color
+							set_variable = madyan_rebel
+							save_scope_as = madyan_new_rebels
+						}
+					}
+					every_owned_province = {
+						limit = {
+							is_in_region = albania_region
+							NOT = { dominant_province_culture = root.culture }
+						}
+						set_owned_by = scope:madyan_new_rebels
+					}
+					scope:madyan_new_rebels = {
+						declare_war_with_wargoal = {
+							war_goal = independence_wargoal
+							province = root.capital_scope
+							target = root
+						}
+						add_manpower = 10
+						add_treasury = 200
+						create_unit = {
+							navy = no
+							location = capital_scope
+							while = {
+								count = 2
+								add_subunit = heavy_cavalry
+							}
+							while = {
+								count = 4
+								add_subunit = archers
+							}
+							while = {
+								count = 3
+								add_subunit = light_infantry
+							}
+							while = {
+								count = 1
+								add_subunit = horse_archers
+							}
+							while = {
+								count = 1
+								add_subunit = supply_train
+							}
+							add_morale = 2
+						}
+					}
+					trigger_event = { id = madyan.24 }
+				}
+				else_if = {
+					limit = {
+						NOT = { has_variable = madyan_revolt_colchis }
+						any_owned_province = {
+							is_in_region = colchis_region
+							NOT = { dominant_province_culture = root.culture }
+						}
+					}
+					set_variable = madyan_revolt_colchis
+					random_owned_province = {
+						limit = {
+							is_in_region = colchis_region
+							NOT = { dominant_province_culture = root.culture }
+						}
+						create_country = {
+							name = {
+								name = "MADYAN_REBELS_COLCHIS_NAME"
+								adjective = "MADYAN_REBELS_COLCHIS_ADJ"
+							}
+							change_country_flag = MADYAN_REBELS_FLAG
+							change_country_color = madyan_rebels_color
+							set_variable = madyan_rebel
+							save_scope_as = madyan_new_rebels
+						}
+					}
+					every_owned_province = {
+						limit = {
+							is_in_region = colchis_region
+							NOT = { dominant_province_culture = root.culture }
+						}
+						set_owned_by = scope:madyan_new_rebels
+					}
+					scope:madyan_new_rebels = {
+						declare_war_with_wargoal = {
+							war_goal = independence_wargoal
+							province = root.capital_scope
+							target = root
+						}
+						add_manpower = 10
+						add_treasury = 200
+						create_unit = {
+							navy = no
+							location = capital_scope
+							while = {
+								count = 2
+								add_subunit = heavy_cavalry
+							}
+							while = {
+								count = 4
+								add_subunit = archers
+							}
+							while = {
+								count = 3
+								add_subunit = light_infantry
+							}
+							while = {
+								count = 1
+								add_subunit = horse_archers
+							}
+							while = {
+								count = 1
+								add_subunit = supply_train
+							}
+							add_morale = 2
+						}
+					}
+					trigger_event = { id = madyan.24 }
+				}
+				else_if = {
+					limit = {
+						NOT = { has_variable = madyan_revolt_cappadocia }
+						any_owned_province = {
+							is_in_region = cappadocia_region
+							NOT = { dominant_province_culture = root.culture }
+						}
+					}
+					set_variable = madyan_revolt_cappadocia
+					random_owned_province = {
+						limit = {
+							is_in_region = cappadocia_region
+							NOT = { dominant_province_culture = root.culture }
+						}
+						create_country = {
+							name = {
+								name = "MADYAN_REBELS_CAPPADOCIA_NAME"
+								adjective = "MADYAN_REBELS_CAPPADOCIA_ADJ"
+							}
+							change_country_flag = MADYAN_REBELS_FLAG
+							change_country_color = madyan_rebels_color
+							set_variable = madyan_rebel
+							save_scope_as = madyan_new_rebels
+						}
+					}
+					every_owned_province = {
+						limit = {
+							is_in_region = cappadocia_region
+							NOT = { dominant_province_culture = root.culture }
+						}
+						set_owned_by = scope:madyan_new_rebels
+					}
+					scope:madyan_new_rebels = {
+						declare_war_with_wargoal = {
+							war_goal = independence_wargoal
+							province = root.capital_scope
+							target = root
+						}
+						add_manpower = 10
+						add_treasury = 200
+						create_unit = {
+							navy = no
+							location = capital_scope
+							while = {
+								count = 2
+								add_subunit = heavy_cavalry
+							}
+							while = {
+								count = 4
+								add_subunit = archers
+							}
+							while = {
+								count = 3
+								add_subunit = light_infantry
+							}
+							while = {
+								count = 1
+								add_subunit = horse_archers
+							}
+							while = {
+								count = 1
+								add_subunit = supply_train
+							}
+							add_morale = 2
+						}
+					}
+					trigger_event = { id = madyan.24 }
+				}
+				else_if = {
+					limit = {
+						NOT = { has_variable = madyan_revolt_cappadocia_pontica }
+						any_owned_province = {
+							is_in_region = cappadocia_pontica_region
+							NOT = { dominant_province_culture = root.culture }
+						}
+					}
+					set_variable = madyan_revolt_cappadocia_pontica
+					random_owned_province = {
+						limit = {
+							is_in_region = cappadocia_pontica_region
+							NOT = { dominant_province_culture = root.culture }
+						}
+						create_country = {
+							name = {
+								name = "MADYAN_REBELS_PONTUS_NAME"
+								adjective = "MADYAN_REBELS_PONTUS_ADJ"
+							}
+							change_country_flag = MADYAN_REBELS_FLAG
+							change_country_color = madyan_rebels_color
+							set_variable = madyan_rebel
+							save_scope_as = madyan_new_rebels
+						}
+					}
+					every_owned_province = {
+						limit = {
+							is_in_region = cappadocia_pontica_region
+							NOT = { dominant_province_culture = root.culture }
+						}
+						set_owned_by = scope:madyan_new_rebels
+					}
+					scope:madyan_new_rebels = {
+						declare_war_with_wargoal = {
+							war_goal = independence_wargoal
+							province = root.capital_scope
+							target = root
+						}
+						add_manpower = 10
+						add_treasury = 200
+						create_unit = {
+							navy = no
+							location = capital_scope
+							while = {
+								count = 2
+								add_subunit = heavy_cavalry
+							}
+							while = {
+								count = 4
+								add_subunit = archers
+							}
+							while = {
+								count = 3
+								add_subunit = light_infantry
+							}
+							while = {
+								count = 1
+								add_subunit = horse_archers
+							}
+							while = {
+								count = 1
+								add_subunit = supply_train
+							}
+							add_morale = 2
+						}
+					}
+					trigger_event = { id = madyan.24 }
+				}
+				else_if = {
+					limit = {
+						NOT = { has_variable = madyan_revolt_assyria }
+						any_owned_province = {
+							is_in_region = assyria_region
+							NOT = { dominant_province_culture = root.culture }
+						}
+					}
+					set_variable = madyan_revolt_assyria
+					random_owned_province = {
+						limit = {
+							is_in_region = assyria_region
+							NOT = { dominant_province_culture = root.culture }
+						}
+						create_country = {
+							name = {
+								name = "MADYAN_REBELS_ASSYRIA_NAME"
+								adjective = "MADYAN_REBELS_ASSYRIA_ADJ"
+							}
+							change_country_flag = MADYAN_REBELS_FLAG
+							change_country_color = madyan_rebels_color
+							set_variable = madyan_rebel
+							save_scope_as = madyan_new_rebels
+						}
+					}
+					every_owned_province = {
+						limit = {
+							is_in_region = assyria_region
+							NOT = { dominant_province_culture = root.culture }
+						}
+						set_owned_by = scope:madyan_new_rebels
+					}
+					scope:madyan_new_rebels = {
+						declare_war_with_wargoal = {
+							war_goal = independence_wargoal
+							province = root.capital_scope
+							target = root
+						}
+						add_manpower = 10
+						add_treasury = 200
+						create_unit = {
+							navy = no
+							location = capital_scope
+							while = {
+								count = 2
+								add_subunit = heavy_cavalry
+							}
+							while = {
+								count = 4
+								add_subunit = archers
+							}
+							while = {
+								count = 3
+								add_subunit = light_infantry
+							}
+							while = {
+								count = 1
+								add_subunit = horse_archers
+							}
+							while = {
+								count = 1
+								add_subunit = supply_train
+							}
+							add_morale = 2
+						}
+					}
+					trigger_event = { id = madyan.24 }
+				}
+			}
+			trigger_event = {
+				id = madyan.21
+				days = 30
+			}
+		}
+	}
+}
+
+# The revolt is crushed
+madyan.22 = {
+	type = country_event
+	title = madyan.22.t
+	desc = madyan.22.desc
+	picture = steppe_cavalry
+
+	immediate = {
+		remove_variable = madyan_banquet_active
+		set_variable = madyan_banquet_survived
+	}
+
+	option = {
+		name = madyan.22.a
+		remove_country_modifier = madyan_banquet_of_cyaxares
+		add_country_modifier = {
+			name = madyan_dominion_by_the_sword
+			duration = -1
+		}
+		hidden_effect = {
+			every_province = {
+				limit = { has_province_modifier = madyan_palace_looted }
+				remove_province_modifier = madyan_palace_looted
+			}
+		}
+	}
+}
+
+# Another region joins the revolt
+madyan.24 = {
+	type = country_event
+	title = madyan.24.t
+	desc = madyan.24.desc
+	picture = council_country
+
+	option = {
+		name = madyan.24.a
+	}
+}

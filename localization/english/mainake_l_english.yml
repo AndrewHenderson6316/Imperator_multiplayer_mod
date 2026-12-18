@@ -1,0 +1,20 @@
+﻿l_english:
+ refound_mainake:0 "Refound Mainake"
+ refound_mainake_desc:0 "Far beyond the Pillars of Herakles lay Mainake, the westernmost city of the Greeks. Phokaian sailors founded it on the coast of Iberia, and Strabo wrote that in his day only its ruins remained, still showing the traces of a Greek city. Later writers believed the Carthaginians had destroyed it to keep the Greeks out of the far west. If we can hold this coast again, we can raise Mainake from its ruins and open the road to the silver of Tartessos to Greek ships once more."
+ mainake_reborn:0 "Mainake Reborn"
+ mainake_reborn_desc:0 "The westernmost city of the Greeks has risen again from its ruins. Settlers and merchants from across the Greek world are drawn to its harbour."
+
+ refound_mainake_city_choice_tt:0 "We will then choose what kind of city #Y Mainake#! will be."
+
+ mainake.1.t:0 "A City at the Edge of the World"
+ mainake.1.desc:0 "The ruins of Mainake have been cleared, and Greek settlers walk again where the Phokaians once built. Now the founders must decide what this city will be. Will it be a true colony that turns its neighbours Greek, a market for the silver and tin of the far west, or a garrison of soldiers holding the frontier against Carthage?"
+ mainake.1.a:0 "An Apoikia: a colony to spread Greek ways."
+ mainake.1.b:0 "An Emporion: a market for the riches of the west."
+ mainake.1.c:0 "A Klerouchia: soldier-settlers to hold the frontier."
+
+ mainake_apoikia:0 "Apoikia of Mainake"
+ mainake_apoikia_desc:0 "Mainake is a true Greek colony, drawing settlers from across the Greek world and teaching its neighbours Greek ways."
+ mainake_emporion:0 "Emporion of Mainake"
+ mainake_emporion_desc:0 "Mainake is a trading post where Greek merchants buy the silver and tin of the far west."
+ mainake_klerouchia:0 "Klerouchia of Mainake"
+ mainake_klerouchia_desc:0 "Soldier-settlers hold land around Mainake in return for service, guarding the frontier against Carthage."

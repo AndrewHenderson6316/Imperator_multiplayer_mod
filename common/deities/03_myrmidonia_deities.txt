@@ -1,0 +1,16 @@
+﻿# Myrmidonia: Achilles, hero of the Myrmidons
+deity_achilles = {
+	trigger = {
+		polytheistic_check_religion_trigger = yes
+		tag = MYR
+		has_variable = myrmidonia_temple_built
+	}
+	icon = deity_war
+	passive_modifier = { land_morale_modifier = deity_land_morale_modifier_svalue }
+	omen = { discipline = omen_discipline_svalue }
+	religion = roman_pantheon
+	deity_category = war
+	deification_trigger = {
+		can_deify_trigger = yes
+	}
+}

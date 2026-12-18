@@ -1,0 +1,26 @@
+﻿namespace = neustria
+
+# The Vase of Soissons
+neustria.1 = {
+	type = country_event
+	title = "neustria.1.t"
+	desc = "neustria.1.desc"
+	picture = event_large_armies_in_formation
+
+	option = {
+		name = "neustria.1.a"	# Yield to the warriors
+		current_ruler = {
+			add_popularity = 10
+		}
+		add_legitimacy = -5
+	}
+
+	option = {
+		name = "neustria.1.b"	# Remember the vase
+		add_tyranny = 10
+		add_country_modifier = {
+			name = neustria_vase_of_soissons
+			duration = 1825
+		}
+	}
+}

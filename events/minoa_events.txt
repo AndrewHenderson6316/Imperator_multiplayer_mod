@@ -1,0 +1,112 @@
+﻿namespace = minoa
+
+# Clear the Seas
+minoa.1 = {
+	type = country_event
+	title = minoa.1.t
+	desc = minoa.1.desc
+	picture = naval_battle
+
+	option = {
+		name = minoa.1.a
+		set_variable = minoa_hunted_pirates
+		if = {
+			limit = {
+				is_monarchy = yes
+				NOT = { has_law = antipiracy_edict }
+			}
+			change_law = antipiracy_edict
+		}
+		else_if = {
+			limit = {
+				is_republic = yes
+				NOT = { has_law = republican_mediterranean_4 }
+			}
+			change_law = republican_mediterranean_4
+		}
+		add_country_modifier = {
+			name = minoa_thalassocracy
+			duration = -1
+		}
+	}
+
+	option = {
+		name = minoa.1.b
+		set_variable = minoa_pirate_clients
+		custom_tooltip = minoa_pirate_havens_unlocked_tt
+		add_country_modifier = {
+			name = minoa_pirate_clients
+			duration = -1
+		}
+	}
+}
+
+# The Bull-Leaping Games
+minoa.2 = {
+	type = country_event
+	title = minoa.2.t
+	desc = minoa.2.desc
+	picture = great_work_celebration
+
+	immediate = {
+		hidden_effect = {
+			random_character = {
+				limit = {
+					is_alive = yes
+					is_ruler = no
+					has_same_family = root.current_ruler
+					age >= 16
+					age <= 40
+				}
+				save_scope_as = minoa_royal_leaper
+			}
+		}
+	}
+
+	option = {
+		name = minoa.2.a
+		add_stability = 5
+		add_country_modifier = {
+			name = minoa_bull_games
+			duration = 1460
+		}
+	}
+
+	option = {
+		name = minoa.2.b
+		trigger = {
+			exists = scope:minoa_royal_leaper
+		}
+		current_ruler = {
+			add_popularity = 10
+		}
+		add_country_modifier = {
+			name = minoa_royal_bull_games
+			duration = 1460
+		}
+		random_list = {
+			80 = {
+				custom_tooltip = minoa.2.b.triumph
+				scope:minoa_royal_leaper = {
+					add_popularity = 20
+					if = {
+						limit = { NOT = { has_trait = brave } }
+						add_trait = brave
+					}
+				}
+			}
+			15 = {
+				custom_tooltip = minoa.2.b.wounded
+				scope:minoa_royal_leaper = {
+					add_trait = wounded
+				}
+			}
+			5 = {
+				custom_tooltip = minoa.2.b.death
+				scope:minoa_royal_leaper = {
+					death = { death_reason = death_freak_accident }
+				}
+			}
+		}
+	}
+}

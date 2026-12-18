@@ -1,0 +1,248 @@
+﻿country_decisions = {
+
+	# The White Doe of Diana
+	osca_white_doe = {
+
+		potential = {
+			tag = OSC
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = osca_white_doe_cooldown_tt
+				NOT = { has_variable = osca_white_doe_cooldown }
+			}
+		}
+
+		effect = {
+			set_variable = {
+				name = osca_white_doe_cooldown
+				days = 3650
+			}
+			current_ruler = {
+				add_popularity = 20
+			}
+			add_country_modifier = {
+				name = osca_white_doe
+				duration = 3650
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# Convene the Senate of Three Hundred
+	osca_convene_senate = {
+
+		potential = {
+			tag = OSC
+			NOT = { has_variable = osca_senate_convened }
+		}
+
+		allow = {
+			political_influence >= 100
+		}
+
+		effect = {
+			set_variable = osca_senate_convened
+			add_political_influence = -100
+			custom_tooltip = osca_convene_senate_tt
+			hidden_effect = {
+				trigger_event = { id = osca.1 }
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# Elevate a Senator
+	osca_elevate_senator = {
+
+		potential = {
+			tag = OSC
+			OR = {
+				has_variable = osca_senate_roman
+				has_variable = osca_senate_iberian
+			}
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = osca_elevate_senator_cooldown_tt
+				NOT = { has_variable = osca_elevate_senator_cooldown }
+			}
+			political_influence >= 25
+		}
+
+		effect = {
+			add_political_influence = -25
+			set_variable = {
+				name = osca_elevate_senator_cooldown
+				days = 3650
+			}
+			custom_tooltip = osca_elevate_senator_tt
+			hidden_effect = {
+				if = {
+					limit = { has_variable = osca_senate_iberian }
+					random_country_culture = {
+						limit = { is_integrated = yes }
+						save_scope_as = osca_senator_culture
+					}
+					create_character = {
+						culture = scope:osca_senator_culture.culture
+						religion = root.religion
+						female = no
+						age = 38
+						save_scope_as = osca_senator
+					}
+				}
+				else = {
+					create_character = {
+						culture = root.culture
+						religion = root.religion
+						female = no
+						age = 38
+						save_scope_as = osca_senator
+					}
+				}
+				scope:osca_senator = {
+					while = {
+						limit = { charisma < 7 }
+						add_charisma = 1
+					}
+					while = {
+						limit = { finesse < 6 }
+						add_finesse = 1
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# Found the School at Osca
+	osca_found_school = {
+
+		potential = {
+			tag = OSC
+			NOT = { has_variable = osca_school_founded }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 1014
+			}
+		}
+
+		allow = {
+			owns = 1014
+			treasury >= 300
+			political_influence >= 50
+		}
+
+		effect = {
+			set_variable = osca_school_founded
+			add_treasury = -300
+			add_political_influence = -50
+			p:1014 = {
+				add_building_level = academy_building
+				add_civilization_value = 10
+			}
+			add_country_modifier = {
+				name = osca_school
+				duration = 3650
+			}
+			custom_tooltip = osca_school_unlocks_tt
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# Graduate the Students
+	osca_graduate_students = {
+
+		potential = {
+			tag = OSC
+			has_variable = osca_school_founded
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = osca_graduate_cooldown_tt
+				NOT = { has_variable = osca_graduate_cooldown }
+			}
+			political_influence >= 25
+		}
+
+		effect = {
+			add_political_influence = -25
+			set_variable = {
+				name = osca_graduate_cooldown
+				days = 1460
+			}
+			custom_tooltip = osca_graduate_students_tt
+			hidden_effect = {
+				random_country_culture = {
+					limit = { is_integrated = yes }
+					save_scope_as = osca_student_culture
+				}
+				create_character = {
+					culture = scope:osca_student_culture.culture
+					religion = root.religion
+					female = no
+					age = 20
+					save_scope_as = osca_student
+				}
+				scope:osca_student = {
+					random_list = {
+						25 = { add_finesse = 4 }
+						25 = { add_martial = 4 }
+						25 = { add_charisma = 4 }
+						25 = { add_zeal = 4 }
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# Roman Discipline for Iberian Warriors
+	osca_roman_discipline = {
+
+		potential = {
+			tag = OSC
+			NOT = { has_variable = osca_roman_discipline }
+		}
+
+		allow = {
+			military_experience >= 75
+			treasury >= 200
+		}
+
+		effect = {
+			set_variable = osca_roman_discipline
+			add_military_experience = -75
+			add_treasury = -200
+			add_country_modifier = {
+				name = osca_roman_discipline
+				duration = -1
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

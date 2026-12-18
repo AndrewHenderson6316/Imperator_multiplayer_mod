@@ -1,0 +1,155 @@
+﻿country_decisions = {
+
+	# Form Carteia (tier 1, Sacrani)
+	form_carteia = {
+
+		potential = {
+			num_of_cities >= 1
+			tag = SCR
+		}
+
+		highlight = {
+			scope:province = {
+				OR = {
+					province_id = 1348
+					province_id = 1347
+					province_id = 1350
+					province_id = 1364
+				}
+			}
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = formable_not_carteia_exists
+				NOT = {
+					any_country = {
+						tag = CTA
+					}
+				}
+			}
+			can_form_nation_trigger = yes
+			latin_left_italy_trigger = yes
+			owns_or_subject_owns = 1348
+			owns_or_subject_owns = 1347
+			owns_or_subject_owns = 1350
+			owns_or_subject_owns = 1364
+		}
+
+		effect = {
+			custom_tooltip = "tier_1_formable_tooltip"
+			change_country_name = "CARTEIA_NAME"
+			hidden_effect = {
+				change_country_adjective = "CARTEIA_ADJECTIVE"
+				change_country_color = "carteia_color"
+				change_country_flag = CARTEIA_FLAG
+				change_country_tag = CTA
+			}
+			custom_tooltip = helvetia_peregrina_heritage_kept_tt
+			libyan_settle_government_effect = yes
+			custom_tooltip = carteia_capital_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { capital_scope = { province_id = 1348 } } }
+					set_capital = 1348
+				}
+			}
+			p:1348 = {
+				capital_formable_medium_effect = yes
+				formable_capital_modifier_normal_effect = yes
+			}
+			add_2_free_province_investments = yes
+
+			custom_tooltip = "form_carteia_claims_tooltip"
+			hidden_effect = {
+				area:gaditanus_area = { formable_area_province_effect = yes }
+			}
+			custom_tooltip = carteia_two_peoples_tt
+			hidden_effect = {
+				trigger_event = {
+					id = carteia.1
+					days = 1
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The Rock of Calpe
+	carteia_rock_of_calpe = {
+
+		potential = {
+			tag = CTA
+			NOT = { has_variable = carteia_calpe_done }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 1348
+			}
+		}
+
+		allow = {
+			owns = 1348
+			treasury >= 200
+		}
+
+		effect = {
+			set_variable = carteia_calpe_done
+			add_treasury = -200
+			p:1348 = {
+				add_building_level = fortress_building
+			}
+			add_country_modifier = {
+				name = carteia_rock_of_calpe_mod
+				duration = -1
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The Purple of Carteia
+	carteia_purple_of_carteia = {
+
+		potential = {
+			tag = CTA
+			NOT = { has_variable = carteia_purple_done }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 1348
+			}
+		}
+
+		allow = {
+			owns = 1348
+			treasury >= 150
+		}
+
+		effect = {
+			set_variable = carteia_purple_done
+			add_treasury = -150
+			custom_tooltip = carteia_purple_tt
+			hidden_effect = {
+				p:1348 = {
+					set_trade_goods = dye
+				}
+			}
+			add_country_modifier = {
+				name = carteia_purple_dyers
+				duration = -1
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

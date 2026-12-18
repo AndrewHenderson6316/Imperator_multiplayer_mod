@@ -1,0 +1,76 @@
+﻿namespace = osca
+
+# Convene the Senate of Three Hundred
+osca.1 = {
+	type = country_event
+	title = osca.1.t
+	desc = osca.1.desc
+	picture = interesting_histories_greek_debate
+
+	option = {
+		name = osca.1.a
+		set_variable = osca_senate_roman
+		random_country_culture = {
+			limit = { this.culture = root.culture }
+			add_country_culture_modifier = {
+				name = osca_true_senate
+				duration = -1
+			}
+		}
+		custom_tooltip = osca_roman_claims_tt
+		hidden_effect = {
+			every_province = {
+				limit = {
+					owner = { tag = ROM }
+					OR = {
+					is_in_region = tarraconensis_region
+					is_in_region = contestania_region
+					is_in_region = baetica_region
+					is_in_region = lusitania_region
+					is_in_region = gallaecia_region
+				}
+				}
+				add_claim = root
+			}
+		}
+	}
+
+	option = {
+		name = osca.1.b
+		set_variable = osca_senate_iberian
+		add_stability = -10
+		add_country_modifier = {
+			name = osca_iberian_senators
+			duration = -1
+		}
+		custom_tooltip = osca_iberian_citizens_tt
+		hidden_effect = {
+			while = {
+				count = 10
+				limit = {
+					any_owned_province = {
+						any_pops_in_province = {
+							pop_type = freemen
+							NOT = { pop_culture = root.culture }
+						}
+					}
+				}
+				random_owned_province = {
+					limit = {
+						any_pops_in_province = {
+							pop_type = freemen
+							NOT = { pop_culture = root.culture }
+						}
+					}
+					random_pops_in_province = {
+						limit = {
+							pop_type = freemen
+							NOT = { pop_culture = root.culture }
+						}
+						set_pop_type = citizen
+					}
+				}
+			}
+		}
+	}
+}

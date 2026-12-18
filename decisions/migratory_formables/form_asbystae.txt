@@ -1,0 +1,87 @@
+﻿country_decisions = {
+
+	# Form the Asbystae (migration, untiered)
+	form_asbystae = {
+
+		potential = {
+			num_of_cities >= 1
+			country_culture_group = fezzani
+			is_tribal = yes
+			NOT = { tag = ASB }
+			capital_scope = {
+				OR = {
+					is_in_region = fezzan_region
+					is_in_region = cyrenaica_region
+					is_in_region = africa_region
+				}
+			}
+			NOR = {
+				is_tier_1_formable_trigger = yes
+				is_tier_2_formable_trigger = yes
+				is_endgame_tag_trigger = yes
+			}
+		}
+
+		highlight = {
+			scope:province = {
+				has_owner = yes
+				area = {
+					any_area_province = {
+						is_capital = yes
+						owner = root
+					}
+				}
+			}
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = formable_not_asbystae_exists
+				NOT = {
+					any_country = {
+						tag = ASB
+					}
+				}
+			}
+			can_form_nation_trigger = yes
+			custom_tooltip = {
+				text = skenitai_own_capital_area_tt
+				capital_scope = {
+					area = {
+						NOT = {
+							any_area_province = {
+								has_owner = yes
+								NOT = { owner = root }
+							}
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			custom_tooltip = "migration_formable_tooltip"
+			change_country_name = "ASBYSTAE_NAME"
+			hidden_effect = {
+				change_country_adjective = "ASBYSTAE_ADJECTIVE"
+				change_country_color = "asbystae_color"
+				change_country_flag = ASBYSTAE_FLAG
+				change_country_tag = ASB
+			}
+			custom_tooltip = helvetia_peregrina_heritage_kept_tt
+			if = {
+				limit = { NOT = { government = tribal_chiefdom } }
+				change_government = tribal_chiefdom
+				switch_government_type_event_clearup_effect = yes
+			}
+			add_country_modifier = {
+				name = asbystae_chariots_harnessed
+				duration = 3650
+			}
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+}

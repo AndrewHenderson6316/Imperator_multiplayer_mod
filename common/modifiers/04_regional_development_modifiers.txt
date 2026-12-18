@@ -1,0 +1,46 @@
+﻿# Regional development decisions (province modifiers)
+
+# Open the Salt Mountain of Iuvavum
+iuvavum_salt_mountain = {
+	base_resources = 1
+}
+
+# The Fisheries of Maeotis
+maeotis_fisheries = {
+	base_resources = 1
+}
+
+# The Fish-Salting Works of Baelo
+baelo_fish_salting = {
+	base_resources = 1
+}
+
+# The Hemp of the Scythians
+scythian_hemp_fields = {
+	base_resources = 1
+}
+
+# The Asturcones
+asturcones_studs = {
+	base_resources = 1
+}
+
+# The Furs of the Budini
+budini_fur_trade = {
+	base_resources = 1
+}
+
+# Noric Steel
+noric_steel_forges = {
+	base_resources = 1
+}
+
+# Expand the Gold of Dolaucothi
+dolaucothi_gold_works = {
+	base_resources = 1
+}
+
+# The Tin Road to Ictis
+tin_road_to_ictis = {
+	base_resources = 1
+}

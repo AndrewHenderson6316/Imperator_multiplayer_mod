@@ -1,0 +1,96 @@
+﻿country_decisions = {
+
+	# Form Qart Hadasht (tier 1)
+	form_qart_hadasht = {
+
+		potential = {
+			num_of_cities >= 1
+			NOR = {
+				tag = QHD
+				tag = CAR
+			}
+			OR = {
+				primary_culture = carthaginian
+				primary_culture = phoenician
+			}
+			NOR = {
+				is_tier_1_formable_trigger = yes
+				is_tier_2_formable_trigger = yes
+				is_endgame_tag_trigger = yes
+			}
+			any_owned_province = {
+				is_in_area = mastiania_area
+			}
+		}
+
+		highlight = {
+			scope:province = {
+				is_in_area = mastiania_area
+			}
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = formable_not_qart_hadasht_exists
+				NOT = {
+					any_country = {
+						tag = QHD
+					}
+				}
+			}
+			can_form_nation_trigger = yes
+			owns_or_subject_owns_area = mastiania_area
+			custom_tooltip = {
+				text = qart_hadasht_capital_tt
+				capital_scope = { province_id = 1036 }
+			}
+		}
+
+		effect = {
+			custom_tooltip = "tier_1_formable_tooltip"
+			change_country_name = "QART_HADASHT_NAME"
+			if = {
+				limit = { is_tribal = yes }
+				add_country_modifier = {
+					name = civilized_tribe
+					duration = 5475
+				}
+				change_government = tribal_federation
+				switch_government_type_event_clearup_effect = yes
+			}
+			hidden_effect = {
+				change_country_adjective = "QART_HADASHT_ADJECTIVE"
+				change_country_color = "qart_hadasht_color"
+				change_country_flag = QART_HADASHT_FLAG
+				change_country_tag = QHD
+			}
+			set_country_heritage = qart_hadasht_heritage
+			p:1036 = {
+				change_province_name = "Qart Hadasht"
+			}
+			capital_scope = {
+				establish_city_effect = yes
+				if = {
+					limit = { root = { is_tribal = yes } }
+					capital_formable_tribal_effect = yes
+					formable_capital_modifier_tribal_effect = yes
+				}
+				else = {
+					capital_formable_small_effect = yes
+					formable_capital_modifier_normal_effect = yes
+				}
+			}
+			add_2_free_province_investments = yes
+
+			custom_tooltip = "form_qart_hadasht_claims_tooltip"
+			hidden_effect = {
+				area:contestania_meridionalis_area = { formable_area_province_effect = yes }
+				area:oretania_area = { formable_area_province_effect = yes }
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

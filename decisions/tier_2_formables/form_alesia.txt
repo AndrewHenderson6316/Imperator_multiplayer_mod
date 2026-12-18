@@ -1,0 +1,108 @@
+﻿country_decisions = {
+
+	# Form Alesia (tier 2)
+	form_alesia = {
+
+		potential = {
+			num_of_cities >= 1
+			NOT = { tag = ALS }
+			country_culture_group = gallic
+			NOR = {
+				is_tier_1_formable_trigger = yes
+				is_tier_2_formable_trigger = yes
+				is_endgame_tag_trigger = yes
+			}
+		}
+
+		highlight = {
+			scope:province = {
+				OR = {
+				province_id = 2350
+				province_id = 2347
+				province_id = 2284
+				province_id = 2440
+				}
+			}
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = formable_not_alesia_exists
+				NOT = {
+					any_country = {
+						tag = ALS
+					}
+				}
+			}
+			can_form_nation_trigger = yes
+			owns_or_subject_owns = 2350
+			owns_or_subject_owns = 2347
+			owns_or_subject_owns = 2284
+			owns_or_subject_owns = 2440
+		}
+
+		effect = {
+			custom_tooltip = "tier_2_formable_tooltip"
+			change_country_name = "ALESIA_NAME"
+			hidden_effect = {
+				change_country_adjective = "ALESIA_ADJECTIVE"
+				change_country_color = "alesia_color"
+				change_country_flag = ALESIA_FLAG
+				change_country_tag = ALS
+			}
+			set_country_heritage = alesia_heritage
+			if = {
+				limit = { NOT = { government = tribal_federation } }
+				custom_tooltip = alesia_federation_tt
+				hidden_effect = {
+					change_government = tribal_federation
+					switch_government_type_event_clearup_effect = yes
+				}
+			}
+			else = {
+				add_political_influence = 150
+			}
+			custom_tooltip = alesia_capital_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { owns = 2440 } }
+					p:2440 = { set_owned_by = root }
+				}
+				if = {
+					limit = { NOT = { capital_scope = { province_id = 2440 } } }
+					set_capital = 2440
+				}
+				p:2440.state = {
+					set_state_capital = 2440
+				}
+			}
+			p:2440 = {
+				capital_formable_medium_effect = yes
+				if = {
+					limit = { has_city_status = no }
+					set_city_status = city
+				}
+				else = {
+					formable_capital_modifier_normal_effect = yes
+				}
+			}
+			add_3_free_province_investments = yes
+
+			custom_tooltip = "form_alesia_claims_tooltip"
+			hidden_effect = {
+				area:carnutia_area = { formable_area_province_effect = yes }
+				area:bituriga_orientalis_area = { formable_area_province_effect = yes }
+				area:central_massif_area = { formable_area_province_effect = yes }
+				area:lingonia_area = { formable_area_province_effect = yes }
+				area:senonia_area = { formable_area_province_effect = yes }
+			}
+
+			custom_tooltip = alesia_vercingetorix_tt
+			trigger_event = alesia.1
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

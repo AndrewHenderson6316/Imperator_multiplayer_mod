@@ -1,0 +1,3 @@
+﻿# Moved into the formable file. This file can be deleted.
+country_decisions = {
+}

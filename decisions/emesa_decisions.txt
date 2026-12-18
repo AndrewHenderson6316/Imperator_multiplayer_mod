@@ -1,0 +1,57 @@
+﻿country_decisions = {
+
+	# Build the Temple of Elagabal
+	emesa_temple_of_elagabal = {
+
+		potential = {
+			OR = {
+				tag = EMS
+				tag = SHM
+			}
+			NOT = { has_variable = temple_of_elagabal_built }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 774
+			}
+		}
+
+		allow = {
+			treasury >= 1000
+			political_influence >= 250
+			custom_tooltip = {
+				text = emesa_elagabal_pantheon_tt
+				has_deity_in_pantheon = deity:omen_elagabal
+			}
+			p:774 = {
+				owner = root
+				has_building = temple_building
+				great_work_locator_is_free = primary_great_work
+			}
+		}
+
+		effect = {
+			set_variable = temple_of_elagabal_built
+			add_treasury = -1000
+			add_political_influence = -250
+			p:774 = {
+				begin_great_work_construction = {
+					great_work = "temple_of_elagabal"
+					locator = primary_great_work
+					is_ancient = yes
+				}
+			}
+			hidden_effect = {
+				trigger_event = {
+					id = emesa.2
+					days = 1
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

@@ -1,0 +1,49 @@
+﻿country_decisions = {
+
+	# Seek the Hoard of the Nibelungs
+	seek_nibelung_hoard = {
+
+		potential = {
+			country_culture_group = germanic
+			NOT = { has_global_variable = nibelung_hoard_found }
+			any_owned_province = {
+				province_id = 3056
+			}
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 3056
+			}
+		}
+
+		allow = {
+			owns = 3056
+			treasury >= 100
+			custom_tooltip = {
+				text = nibelung_hoard_cooldown_tt
+				NOT = { has_variable = nibelung_hoard_searched }
+			}
+		}
+
+		effect = {
+			add_treasury = -100
+			set_variable = {
+				name = nibelung_hoard_searched
+				days = 1825
+			}
+			custom_tooltip = nibelung_hoard_outcomes_tt
+			hidden_effect = {
+				random_list = {
+					50 = { trigger_event = nibelung.1 }
+					35 = { trigger_event = nibelung.2 }
+					15 = { trigger_event = nibelung.3 }
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+}

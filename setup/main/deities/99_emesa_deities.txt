@@ -1,0 +1,23 @@
+deity_manager = {
+	deities_database = {
+		# Emesa
+		98000 = {
+			key = omen_elagabal
+			deity = deity_elagabal
+		}
+		98001 = {
+			key = omen_sol_invictus_elagabal
+			deity = deity_sol_invictus_elagabal
+		}
+		# Madyan Empire
+		98002 = {
+			key = omen_artimpasa
+			deity = deity_artimpasa
+		}
+		# Myrmidonia
+		98003 = {
+			key = omen_achilles
+			deity = deity_achilles
+		}
+	}
+}

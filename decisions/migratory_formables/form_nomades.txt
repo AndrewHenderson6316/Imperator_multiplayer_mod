@@ -1,0 +1,64 @@
+﻿country_decisions = {
+
+	# Form the Nomades (migration, untiered)
+	form_nomades = {
+
+		potential = {
+			num_of_cities >= 1
+			country_culture_group = numidian
+			is_tribal = yes
+			NOT = { tag = NMD }
+			capital_scope = {
+				OR = {
+					is_in_region = africa_region
+					is_in_region = numidia_region
+					is_in_region = mauretainia_region
+					is_in_region = atlas_region
+				}
+			}
+			NOR = {
+				is_tier_1_formable_trigger = yes
+				is_tier_2_formable_trigger = yes
+				is_endgame_tag_trigger = yes
+			}
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = formable_not_nomades_exists
+				NOT = {
+					any_country = {
+						tag = NMD
+					}
+				}
+			}
+			can_form_nation_trigger = yes
+			num_of_cities >= 15
+		}
+
+		effect = {
+			custom_tooltip = "migration_formable_tooltip"
+			change_country_name = "NOMADES_NAME"
+			hidden_effect = {
+				change_country_adjective = "NOMADES_ADJECTIVE"
+				change_country_color = "nomades_color"
+				change_country_flag = NOMADES_FLAG
+				change_country_tag = NMD
+			}
+			custom_tooltip = helvetia_peregrina_heritage_kept_tt
+			if = {
+				limit = { NOT = { government = tribal_chiefdom } }
+				change_government = tribal_chiefdom
+				switch_government_type_event_clearup_effect = yes
+			}
+			add_country_modifier = {
+				name = nomades_herds_loosed
+				duration = 3650
+			}
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+}

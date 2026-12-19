@@ -1,0 +1,159 @@
+﻿country_decisions = {
+
+	# Form Brygia (tier 1, Autariatae)
+	form_brygia = {
+
+		potential = {
+			num_of_cities >= 1
+			tag = AUR
+		}
+
+		highlight = {
+			scope:province = {
+				OR = {
+					province_id = 189
+					province_id = 175
+					province_id = 192
+					province_id = 228
+				}
+			}
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = formable_not_brygia_exists
+				NOT = {
+					any_country = {
+						tag = BYA
+					}
+				}
+			}
+			can_form_nation_trigger = yes
+			illyrian_left_illyria_trigger = yes
+			owns_or_subject_owns = 189
+			owns_or_subject_owns = 175
+			owns_or_subject_owns = 192
+			owns_or_subject_owns = 228
+		}
+
+		effect = {
+			custom_tooltip = "tier_1_formable_tooltip"
+			change_country_name = "BRYGIA_NAME"
+			hidden_effect = {
+				change_country_adjective = "BRYGIA_ADJECTIVE"
+				change_country_color = "brygia_color"
+				change_country_flag = BRYGIA_FLAG
+				change_country_tag = BYA
+			}
+			custom_tooltip = helvetia_peregrina_heritage_kept_tt
+			libyan_become_kingdom_effect = yes
+			custom_tooltip = brygia_capital_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { capital_scope = { province_id = 189 } } }
+					set_capital = 189
+				}
+			}
+			p:189 = {
+				capital_formable_medium_effect = yes
+				formable_capital_modifier_normal_effect = yes
+			}
+			add_2_free_province_investments = yes
+
+			custom_tooltip = "form_brygia_claims_tooltip"
+			hidden_effect = {
+				area:galatia_area = { formable_area_province_effect = yes }
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The Gold of Midas
+	brygia_gold_of_midas = {
+
+		potential = {
+			tag = BYA
+			NOT = { has_variable = brygia_gold_of_midas_done }
+		}
+
+		allow = {
+			political_influence >= 50
+		}
+
+		effect = {
+			set_variable = brygia_gold_of_midas_done
+			add_political_influence = -50
+			add_country_modifier = {
+				name = brygia_gold_of_midas_mod
+				duration = -1
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The Roses of Bermion
+	brygia_roses_of_bermion = {
+
+		potential = {
+			tag = BYA
+			NOT = { has_variable = brygia_roses_of_bermion_done }
+		}
+
+		allow = {
+			treasury >= 100
+		}
+
+		effect = {
+			set_variable = brygia_roses_of_bermion_done
+			add_treasury = -100
+			add_country_modifier = {
+				name = brygia_roses_of_bermion_mod
+				duration = -1
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The Mother of the Mountain
+	brygia_mother_of_the_mountain = {
+
+		potential = {
+			tag = BYA
+			NOT = { has_variable = brygia_mother_of_the_mountain_done }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 188
+			}
+		}
+
+		allow = {
+			owns = 188
+			treasury >= 150
+		}
+
+		effect = {
+			set_variable = brygia_mother_of_the_mountain_done
+			add_treasury = -150
+			add_stability = 5
+			add_country_modifier = {
+				name = brygia_mother_of_the_mountain_mod
+				duration = 3650
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

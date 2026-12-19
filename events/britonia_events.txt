@@ -1,0 +1,99 @@
+﻿namespace = britonia
+
+# The founding hero
+britonia.1 = {
+	type = country_event
+	title = "britonia.1.t"
+	desc = "britonia.1.desc"
+	picture = celtic_village
+
+	option = {
+		name = "britonia.1.a"
+		custom_tooltip = britonia.1.a.tt
+		hidden_effect = {
+				create_character = {
+					first_name = "Breogan"
+					female = no
+					age = 45
+					culture = root.culture
+					religion = root.religion
+					no_traits = yes
+					save_scope_as = britonia_hero
+				}
+				scope:britonia_hero = {
+					add_finesse = 6
+					add_charisma = 3
+					add_trait = founder
+					add_trait = wise
+					add_trait = proud
+				}
+				create_family = scope:britonia_hero
+				set_as_ruler = scope:britonia_hero
+		}
+	}
+
+	option = {
+		name = "britonia.1.b"
+		custom_tooltip = britonia.1.b.tt
+		hidden_effect = {
+				create_character = {
+					first_name = "Breogan"
+					female = no
+					age = 45
+					culture = root.culture
+					religion = root.religion
+					no_traits = yes
+					save_scope_as = britonia_hero
+				}
+				scope:britonia_hero = {
+					add_finesse = 6
+					add_charisma = 3
+					add_trait = founder
+					add_trait = wise
+					add_trait = proud
+				}
+				current_ruler = {
+					add_friend = scope:britonia_hero
+				}
+		}
+	}
+}
+
+# Finish the Tower of Breogan
+britonia.2 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		p:1130 = {
+			finish_great_work_construction = {
+				great_work = "tower_of_breogan"
+				locator = primary_great_work
+			}
+		}
+	}
+}
+
+# Ith's Sight
+britonia.3 = {
+	type = country_event
+	title = "britonia.3.t"
+	desc = "britonia.3.desc"
+	picture = celtic_village
+
+	option = {
+		name = "britonia.3.a"
+		add_country_modifier = {
+			name = britonia_eyes_on_eriu
+			duration = -1
+		}
+	}
+
+	option = {
+		name = "britonia.3.b"
+		custom_tooltip = britonia_turn_to_iberia_tt
+		hidden_effect = {
+			region:gallaecia_region = { formable_region_province_effect = yes }
+		}
+	}
+}

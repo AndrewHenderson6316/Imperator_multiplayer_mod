@@ -1,0 +1,90 @@
+﻿namespace = scotia
+
+# The founding hero
+scotia.1 = {
+	type = country_event
+	title = "scotia.1.t"
+	desc = "scotia.1.desc"
+	picture = celtic_village
+
+	option = {
+		name = "scotia.1.a"
+		custom_tooltip = scotia.1.a.tt
+		hidden_effect = {
+				set_gender_equality = yes
+				create_character = {
+					first_name = "Scota"
+					female = yes
+					age = 30
+					culture = root.culture
+					religion = root.religion
+					no_traits = yes
+					save_scope_as = scotia_hero
+				}
+				scope:scotia_hero = {
+					add_charisma = 6
+					add_zeal = 3
+					add_trait = proud
+					add_trait = pious
+					add_trait = shrewd
+				}
+				create_family = scope:scotia_hero
+				set_as_ruler = scope:scotia_hero
+		}
+	}
+
+	option = {
+		name = "scotia.1.b"
+		custom_tooltip = scotia.1.b.tt
+		hidden_effect = {
+				create_character = {
+					first_name = "Scota"
+					female = yes
+					age = 30
+					culture = root.culture
+					religion = root.religion
+					no_traits = yes
+					save_scope_as = scotia_hero
+				}
+				scope:scotia_hero = {
+					add_charisma = 6
+					add_zeal = 3
+					add_trait = proud
+					add_trait = pious
+					add_trait = shrewd
+				}
+				current_ruler = {
+					add_friend = scope:scotia_hero
+				}
+		}
+	}
+}
+
+# Pharaoh's Daughter
+scotia.2 = {
+	type = country_event
+	title = "scotia.2.t"
+	desc = "scotia.2.desc"
+	picture = celtic_village
+
+	option = {
+		name = "scotia.2.a"
+		custom_tooltip = scotia_crown_of_egypt_tt
+		hidden_effect = {
+			region:lower_egypt_region = { formable_region_province_effect = yes }
+		}
+		add_country_modifier = {
+			name = scotia_blood_of_pharaoh
+			duration = -1
+		}
+	}
+
+	option = {
+		name = "scotia.2.b"
+		add_stability = 10
+		add_country_modifier = {
+			name = scotia_gods_of_the_gael
+			duration = -1
+		}
+	}
+}

@@ -1,0 +1,154 @@
+﻿country_decisions = {
+
+	# Form Britonia (tier 1, Scoti)
+	form_britonia = {
+
+		potential = {
+			num_of_cities >= 1
+			tag = SCX
+		}
+
+		highlight = {
+			scope:province = {
+				OR = {
+					province_id = 1130
+					province_id = 1137
+					province_id = 1136
+					province_id = 1139
+				}
+			}
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = formable_not_britonia_exists
+				NOT = {
+					any_country = {
+						tag = BRX
+					}
+				}
+			}
+			can_form_nation_trigger = yes
+			insular_left_isles_trigger = yes
+			owns_or_subject_owns = 1130
+			owns_or_subject_owns = 1137
+			owns_or_subject_owns = 1136
+			owns_or_subject_owns = 1139
+		}
+
+		effect = {
+			custom_tooltip = "tier_1_formable_tooltip"
+			change_country_name = "BRITONIA_NAME"
+			hidden_effect = {
+				change_country_adjective = "BRITONIA_ADJECTIVE"
+				change_country_color = "britonia_color"
+				change_country_flag = BRITONIA_FLAG
+				change_country_tag = BRX
+			}
+			custom_tooltip = helvetia_peregrina_heritage_kept_tt
+			libyan_settle_government_effect = yes
+			custom_tooltip = britonia_capital_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { capital_scope = { province_id = 1130 } } }
+					set_capital = 1130
+				}
+			}
+			p:1130 = {
+				capital_formable_medium_effect = yes
+				formable_capital_modifier_normal_effect = yes
+			}
+			add_2_free_province_investments = yes
+
+			custom_tooltip = "form_britonia_claims_tooltip"
+			hidden_effect = {
+				area:callaecia_septentrionalis_area = { formable_area_province_effect = yes }
+			}
+
+			custom_tooltip = britonia_hero_tt
+			trigger_event = britonia.1
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# Light the Tower of Breogan
+	britonia_tower_of_breogan = {
+
+		potential = {
+			tag = BRX
+			NOT = { has_variable = britonia_tower_begun }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 1130
+			}
+		}
+
+		allow = {
+			treasury >= 500
+			p:1130 = {
+				owner = root
+				great_work_locator_is_free = primary_great_work
+			}
+		}
+
+		effect = {
+			set_variable = britonia_tower_begun
+			add_treasury = -500
+			p:1130 = {
+				begin_great_work_construction = {
+					great_work = "tower_of_breogan"
+					locator = primary_great_work
+					is_ancient = yes
+				}
+			}
+			custom_tooltip = britonia_tower_tt
+			hidden_effect = {
+				trigger_event = {
+					id = britonia.2
+					days = 3650
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# Ith's Sight
+	britonia_iths_sight = {
+
+		potential = {
+			tag = BRX
+			has_variable = britonia_tower_begun
+			NOT = { has_variable = britonia_iths_sight_done }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 1130
+			}
+		}
+
+		allow = {
+			owns = 1130
+		}
+
+		effect = {
+			set_variable = britonia_iths_sight_done
+			custom_tooltip = britonia_ith_tt
+			hidden_effect = {
+				trigger_event = { id = britonia.3 }
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

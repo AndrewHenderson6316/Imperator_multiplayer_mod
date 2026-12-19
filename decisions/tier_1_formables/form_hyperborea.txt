@@ -9,6 +9,7 @@
 			OR = {
 				primary_culture = androphagian
 				primary_culture = fennic
+				country_culture_group = thrace_group
 			}
 			NOR = {
 				is_tier_1_formable_trigger = yes

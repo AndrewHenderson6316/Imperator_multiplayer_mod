@@ -1,0 +1,304 @@
+﻿namespace = moeris
+
+# The Treres offer their spears
+moeris.1 = {
+	type = country_event
+	title = "moeris.1.t"
+	desc = "moeris.1.desc"
+	picture = hellenistic_army
+
+	option = {
+		name = "moeris.1.a"
+		custom_tooltip = moeris_accept_tt
+		hidden_effect = {
+			p:539 = { set_owned_by = root.var:moeris_suitor }
+			p:540 = { set_owned_by = root.var:moeris_suitor }
+			p:541 = { set_owned_by = root.var:moeris_suitor }
+			p:5547 = { set_owned_by = root.var:moeris_suitor }
+			area:parva_area = {
+				every_area_province = {
+					limit = { owner = root }
+					set_owned_by = root.var:moeris_suitor
+				}
+			}
+			make_subject = {
+				target = var:moeris_suitor
+				type = feudatory
+			}
+			var:moeris_suitor = {
+				trigger_event = { id = moeris.2 }
+			}
+		}
+		ai_chance = {
+			base = 100
+		}
+	}
+
+	option = {
+		name = "moeris.1.b"
+		hidden_effect = {
+			var:moeris_suitor = {
+				trigger_event = { id = moeris.3 }
+			}
+		}
+		ai_chance = {
+			base = 0
+		}
+	}
+}
+
+# Moeris is founded
+moeris.2 = {
+	type = country_event
+	title = "moeris.2.t"
+	desc = "moeris.2.desc"
+	picture = farming
+
+	immediate = {
+		change_country_name = "MOERIS_NAME"
+		change_country_adjective = "MOERIS_ADJECTIVE"
+		change_country_color = "moeris_color"
+		change_country_flag = MOERIS_FLAG
+		change_country_tag = MRI
+		libyan_settle_government_effect = yes
+		if = {
+			limit = { NOT = { capital_scope = { province_id = 539 } } }
+			set_capital = 539
+		}
+		p:539 = {
+			capital_formable_medium_effect = yes
+			formable_capital_modifier_normal_effect = yes
+		}
+	}
+
+	option = {
+		name = "moeris.2.a"
+		custom_tooltip = moeris_founded_tt
+		add_2_free_province_investments = yes
+		hidden_effect = {
+			trigger_event = { id = moeris.4 }
+		}
+	}
+}
+
+# Pharaoh refuses
+moeris.3 = {
+	type = country_event
+	title = "moeris.3.t"
+	desc = "moeris.3.desc"
+	picture = council_country
+
+	option = {
+		name = "moeris.3.a"
+	}
+}
+
+# The Cleruchs Arrive
+moeris.4 = {
+	type = country_event
+	title = "moeris.4.t"
+	desc = "moeris.4.desc"
+	picture = greeks_marching
+
+	option = {
+		name = "moeris.4.a"
+		custom_tooltip = moeris_cleruchs_tt
+		custom_tooltip = moeris_remnant_tt
+		hidden_effect = {
+			set_variable = {
+				name = moeris_pop_step
+				value = 0
+			}
+			every_owned_province = {
+				limit = {
+					NOR = {
+						province_id = 539
+						province_id = 540
+						province_id = 541
+						province_id = 5547
+						is_in_area = parva_area
+					}
+				}
+				every_pops_in_province = {
+					limit = {
+						pop_culture = root.culture
+					}
+					root = {
+						change_variable = {
+							name = moeris_pop_step
+							add = 1
+						}
+						if = {
+							limit = { var:moeris_pop_step > 30 }
+							set_variable = {
+								name = moeris_pop_step
+								value = 1
+							}
+						}
+					}
+					if = {
+						limit = { root = { var:moeris_pop_step = 1 } }
+						move_pop = p:5546
+					}
+					else_if = {
+						limit = { root = { var:moeris_pop_step = 2 } }
+						move_pop = p:5532
+					}
+					else_if = {
+						limit = { root = { var:moeris_pop_step = 3 } }
+						move_pop = p:5548
+					}
+					else_if = {
+						limit = { root = { var:moeris_pop_step = 4 } }
+						move_pop = p:5535
+					}
+					else_if = {
+						limit = { root = { var:moeris_pop_step = 5 } }
+						move_pop = p:5533
+					}
+					else_if = {
+						limit = { root = { var:moeris_pop_step = 6 } }
+						move_pop = p:5541
+					}
+					else_if = {
+						limit = { root = { var:moeris_pop_step = 7 } }
+						move_pop = p:5531
+					}
+					else_if = {
+						limit = { root = { var:moeris_pop_step = 8 } }
+						move_pop = p:5534
+					}
+					else_if = {
+						limit = { root = { var:moeris_pop_step = 9 } }
+						move_pop = p:5542
+					}
+					else_if = {
+						limit = { root = { var:moeris_pop_step = 10 } }
+						move_pop = p:5543
+					}
+					else_if = {
+						limit = { root = { var:moeris_pop_step = 11 } }
+						move_pop = p:5544
+					}
+					else_if = {
+						limit = { root = { var:moeris_pop_step = 12 } }
+						move_pop = p:5546
+					}
+					else_if = {
+						limit = { root = { var:moeris_pop_step = 13 } }
+						move_pop = p:5532
+					}
+					else_if = {
+						limit = { root = { var:moeris_pop_step = 14 } }
+						move_pop = p:5548
+					}
+					else_if = {
+						limit = { root = { var:moeris_pop_step = 15 } }
+						move_pop = p:5535
+					}
+					else_if = {
+						limit = { root = { var:moeris_pop_step = 16 } }
+						move_pop = p:5547
+					}
+					else_if = {
+						limit = { root = { var:moeris_pop_step = 17 } }
+						move_pop = p:5533
+					}
+					else_if = {
+						limit = { root = { var:moeris_pop_step = 18 } }
+						move_pop = p:5542
+					}
+				}
+			}
+			remove_variable = moeris_pop_step
+			if = {
+				limit = {
+					any_owned_province = {
+						NOR = {
+								province_id = 539
+								province_id = 540
+								province_id = 541
+								province_id = 5547
+								is_in_area = parva_area
+							}
+					}
+				}
+				ordered_owned_province = {
+					limit = {
+						NOR = {
+								province_id = 539
+								province_id = 540
+								province_id = 541
+								province_id = 5547
+								is_in_area = parva_area
+							}
+					}
+					order_by = total_population
+					create_country = {
+						set_primary_culture = root.culture
+						set_country_religion = root.religion
+						change_government = tribal_chiefdom
+						add_treasury = 50
+						save_scope_as = moeris_remnant
+					}
+				}
+				every_owned_province = {
+					limit = {
+						NOR = {
+								province_id = 539
+								province_id = 540
+								province_id = 541
+								province_id = 5547
+								is_in_area = parva_area
+							}
+					}
+					set_owned_by = scope:moeris_remnant
+				}
+			}
+		}
+	}
+}
+
+# The Mysteries of the Lake
+moeris.5 = {
+	type = country_event
+	title = "moeris.5.t"
+	desc = "moeris.5.desc"
+	picture = religious_rite
+
+	option = {
+		name = "moeris.5.a"
+		custom_tooltip = moeris_zalmoxian_tt
+		hidden_effect = {
+			if = {
+				limit = { NOT = { religion = shamanism } }
+				set_country_religion = shamanism
+			}
+			add_deity_to_pantheon = {
+				deity = deity:omen_bassareus
+			}
+		}
+		add_country_modifier = {
+			name = moeris_thracian_dionysus
+			duration = -1
+		}
+	}
+
+	option = {
+		name = "moeris.5.b"
+		custom_tooltip = moeris_osiris_tt
+		hidden_effect = {
+			if = {
+				limit = { NOT = { religion = egyptian_pantheon } }
+				set_country_religion = egyptian_pantheon
+			}
+			add_deity_to_pantheon = {
+				deity = deity:omen_osiris
+			}
+		}
+		add_country_modifier = {
+			name = moeris_dionysus_osiris
+			duration = -1
+		}
+	}
+}

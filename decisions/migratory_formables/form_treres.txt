@@ -1,0 +1,183 @@
+﻿country_decisions = {
+
+	# Form the Treres (migration, untiered)
+	form_treres = {
+
+		potential = {
+			num_of_cities >= 1
+			NOT = { tag = TRR }
+			country_culture_group = thrace_group
+			NOR = {
+				is_tier_1_formable_trigger = yes
+				is_tier_2_formable_trigger = yes
+				is_endgame_tag_trigger = yes
+			}
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = formable_not_treres_exists
+				NOT = {
+					any_country = {
+						tag = TRR
+					}
+				}
+			}
+			can_form_nation_trigger = yes
+			trigger_if = {
+				limit = { primary_culture = triballoi }
+				custom_tooltip = {
+					text = treres_culture_triballoi_tt
+					any_owned_province = {
+						count >= 17
+						dominant_province_culture = triballoi
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = { primary_culture = odrysi }
+				custom_tooltip = {
+					text = treres_culture_odrysi_tt
+					any_owned_province = {
+						count >= 14
+						dominant_province_culture = odrysi
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = { primary_culture = moesi }
+				custom_tooltip = {
+					text = treres_culture_moesi_tt
+					any_owned_province = {
+						count >= 10
+						dominant_province_culture = moesi
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = { primary_culture = mariandynian }
+				custom_tooltip = {
+					text = treres_culture_mariandynian_tt
+					any_owned_province = {
+						count >= 5
+						dominant_province_culture = mariandynian
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = { primary_culture = bithynian }
+				custom_tooltip = {
+					text = treres_culture_bithynian_tt
+					any_owned_province = {
+						count >= 3
+						dominant_province_culture = bithynian
+					}
+				}
+			}
+			trigger_else = {
+				custom_tooltip = {
+					text = treres_culture_other_tt
+					any_owned_province = {
+						count >= 3
+						dominant_province_culture = root.culture
+					}
+				}
+			}
+		}
+
+		effect = {
+			custom_tooltip = migration_formable_tooltip
+			change_country_name = "TRERES_NAME"
+			hidden_effect = {
+				change_country_adjective = "TRERES_ADJECTIVE"
+				change_country_color = "treres_color"
+				change_country_flag = TRERES_FLAG
+				change_country_tag = TRR
+			}
+			custom_tooltip = helvetia_peregrina_heritage_kept_tt
+			if = {
+				limit = { NOT = { government = tribal_chiefdom } }
+				change_government = tribal_chiefdom
+				switch_government_type_event_clearup_effect = yes
+			}
+			add_country_modifier = {
+				name = treres_riders_of_the_storm
+				duration = 3650
+			}
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+
+	# Offer Our Spears to Pharaoh
+	treres_offer_spears_to_pharaoh = {
+
+		potential = {
+			tag = TRR
+			NOT = {
+				any_country = {
+					tag = MRI
+				}
+			}
+		}
+
+		highlight = {
+			scope:province = {
+				OR = {
+					province_id = 539
+					province_id = 540
+					province_id = 541
+					province_id = 5547
+				}
+			}
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = treres_offer_cooldown_tt
+				NOT = { has_variable = treres_offer_cooldown }
+			}
+			custom_tooltip = {
+				text = treres_fayum_owner_tt
+				p:539 = {
+					has_owner = yes
+					owner = {
+						NOT = { this = root }
+						is_subject = no
+					}
+				}
+					p:540 = { owner = p:539.owner }
+					p:541 = { owner = p:539.owner }
+					p:5547 = { owner = p:539.owner }
+			}
+			custom_tooltip = {
+				text = treres_fayum_no_war_tt
+				NOT = { war_with = p:539.owner }
+			}
+		}
+
+		effect = {
+			set_variable = {
+				name = treres_offer_cooldown
+				days = 1825
+			}
+			custom_tooltip = treres_offer_tt
+			hidden_effect = {
+				p:539.owner = {
+					set_variable = {
+						name = moeris_suitor
+						value = root
+						days = 60
+					}
+					trigger_event = { id = moeris.1 }
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+}

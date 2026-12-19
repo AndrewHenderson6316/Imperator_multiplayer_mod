@@ -1,0 +1,16 @@
+﻿namespace = nysa
+
+# The Temple of Dionysus is finished
+nysa.1 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		p:6628 = {
+			finish_great_work_construction = {
+				great_work = "temple_of_dionysus_nysa"
+				locator = primary_great_work
+			}
+		}
+	}
+}

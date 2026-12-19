@@ -1,0 +1,200 @@
+﻿country_decisions = {
+
+	# Form Nysa (tier 1, Treres)
+	form_nysa = {
+
+		potential = {
+			num_of_cities >= 1
+			tag = TRR
+		}
+
+		highlight = {
+			scope:province = {
+				OR = {
+					province_id = 6628
+					province_id = 6631
+					province_id = 6638
+					province_id = 6642
+				}
+			}
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = formable_not_nysa_exists
+				NOT = {
+					any_country = {
+						tag = NYS
+					}
+				}
+			}
+			can_form_nation_trigger = yes
+			thracian_left_thrace_trigger = yes
+			owns_or_subject_owns = 6628
+			owns_or_subject_owns = 6631
+			owns_or_subject_owns = 6638
+			owns_or_subject_owns = 6642
+			custom_tooltip = {
+				text = nysa_dionysus_tt
+				OR = {
+					has_deity_in_pantheon = deity:omen_dionysus
+					has_deity_in_pantheon = deity:omen_dionysos_indikos
+					has_deity_in_pantheon = deity:omen_dionysos_kathegemon
+					has_deity_in_pantheon = deity:omen_bacchus
+					has_deity_in_pantheon = deity:omen_bassareus
+				}
+			}
+		}
+
+		effect = {
+			custom_tooltip = "tier_1_formable_tooltip"
+			change_country_name = "NYSA_NAME"
+			hidden_effect = {
+				change_country_adjective = "NYSA_ADJECTIVE"
+				change_country_color = "nysa_color"
+				change_country_flag = NYSA_FLAG
+				change_country_tag = NYS
+			}
+			custom_tooltip = helvetia_peregrina_heritage_kept_tt
+			if = {
+				limit = { NOT = { government = theocratic_monarchy } }
+				custom_tooltip = nysa_theocracy_tt
+				hidden_effect = {
+					change_government = theocratic_monarchy
+					switch_government_type_event_clearup_effect = yes
+				}
+			}
+			else = {
+				add_political_influence = 150
+			}
+			custom_tooltip = nysa_capital_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { capital_scope = { province_id = 6628 } } }
+					set_capital = 6628
+				}
+			}
+			p:6628 = {
+				capital_formable_medium_effect = yes
+				formable_capital_modifier_normal_effect = yes
+			}
+			add_2_free_province_investments = yes
+
+			custom_tooltip = "form_nysa_claims_tooltip"
+			hidden_effect = {
+				area:bamyan_area = { formable_area_province_effect = yes }
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The Ivy of Mount Meros
+	nysa_ivy_of_mount_meros = {
+
+		potential = {
+			tag = NYS
+			NOT = { has_variable = nysa_ivy_of_mount_meros_done }
+		}
+
+		allow = {
+			treasury >= 100
+		}
+
+		effect = {
+			set_variable = nysa_ivy_of_mount_meros_done
+			add_treasury = -100
+			add_stability = 5
+			add_country_modifier = {
+				name = nysa_ivy_mod
+				duration = 3650
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The Thiasos
+	nysa_the_thiasos = {
+
+		potential = {
+			tag = NYS
+			has_variable = nysa_ivy_of_mount_meros_done
+			NOT = { has_variable = nysa_the_thiasos_done }
+		}
+
+		allow = {
+			political_influence >= 50
+		}
+
+		effect = {
+			set_variable = nysa_the_thiasos_done
+			add_political_influence = -50
+			add_country_modifier = {
+				name = nysa_thiasos_mod
+				duration = -1
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The Temple City of Nysa
+	nysa_temple_city = {
+
+		potential = {
+			tag = NYS
+			has_variable = nysa_the_thiasos_done
+			NOT = { has_variable = nysa_temple_city_done }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 6628
+			}
+		}
+
+		allow = {
+			treasury >= 750
+			political_influence >= 150
+			p:6628 = {
+				owner = root
+				great_work_locator_is_free = primary_great_work
+			}
+		}
+
+		effect = {
+			set_variable = nysa_temple_city_done
+			add_treasury = -750
+			add_political_influence = -150
+			custom_tooltip = nysa_temple_city_tt
+			p:6628 = {
+				add_permanent_province_modifier = {
+					name = nysa_temple_city_mod
+					duration = -1
+				}
+				begin_great_work_construction = {
+					great_work = "temple_of_dionysus_nysa"
+					locator = primary_great_work
+					is_ancient = yes
+				}
+			}
+			hidden_effect = {
+				trigger_event = {
+					id = nysa.1
+					days = 3650
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

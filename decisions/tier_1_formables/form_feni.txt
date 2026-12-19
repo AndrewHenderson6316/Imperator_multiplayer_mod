@@ -1,0 +1,168 @@
+﻿country_decisions = {
+
+	# Form the Feni (tier 1, Scoti)
+	form_feni = {
+
+		potential = {
+			num_of_cities >= 1
+			tag = SCX
+		}
+
+		highlight = {
+			scope:province = {
+				OR = {
+					province_id = 7299
+					province_id = 8419
+					province_id = 8424
+					province_id = 8426
+					province_id = 8420
+				}
+			}
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = formable_not_feni_exists
+				NOT = {
+					any_country = {
+						tag = FEN
+					}
+				}
+			}
+			can_form_nation_trigger = yes
+			insular_left_isles_trigger = yes
+			owns_or_subject_owns = 7299
+			owns_or_subject_owns = 8419
+			owns_or_subject_owns = 8424
+			owns_or_subject_owns = 8426
+			owns_or_subject_owns = 8420
+		}
+
+		effect = {
+			custom_tooltip = "tier_1_formable_tooltip"
+			change_country_name = "FENI_NAME"
+			hidden_effect = {
+				change_country_adjective = "FENI_ADJECTIVE"
+				change_country_color = "feni_color"
+				change_country_flag = FENI_FLAG
+				change_country_tag = FEN
+			}
+			custom_tooltip = helvetia_peregrina_heritage_kept_tt
+			libyan_settle_government_effect = yes
+			custom_tooltip = feni_capital_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { capital_scope = { province_id = 7299 } } }
+					set_capital = 7299
+				}
+			}
+			p:7299 = {
+				capital_formable_medium_effect = yes
+				formable_capital_modifier_normal_effect = yes
+			}
+			add_2_free_province_investments = yes
+
+			custom_tooltip = "form_feni_claims_tooltip"
+			hidden_effect = {
+				area:dnieper_area = { formable_area_province_effect = yes }
+				area:budinia_area = { formable_area_province_effect = yes }
+				area:gelonia_area = { formable_area_province_effect = yes }
+			}
+
+			custom_tooltip = feni_hero_tt
+			trigger_event = feni.1
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The School of Fenius
+	feni_school_of_fenius = {
+
+		potential = {
+			tag = FEN
+			NOT = { has_variable = feni_school_done }
+		}
+
+		allow = {
+			treasury >= 200
+			political_influence >= 50
+		}
+
+		effect = {
+			set_variable = feni_school_done
+			add_treasury = -200
+			add_political_influence = -50
+			add_country_modifier = {
+				name = feni_school_mod
+				duration = -1
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The Healing of Goidel
+	feni_healing_of_goidel = {
+
+		potential = {
+			tag = FEN
+			NOT = { has_variable = feni_healing_done }
+		}
+
+		allow = {
+			treasury >= 100
+		}
+
+		effect = {
+			set_variable = feni_healing_done
+			add_treasury = -100
+			add_stability = 5
+			add_country_modifier = {
+				name = feni_green_mark
+				duration = -1
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The Horse Fairs of the Borysthenes
+	feni_horse_fairs = {
+
+		potential = {
+			tag = FEN
+			NOT = { has_variable = feni_horse_fairs_done }
+		}
+
+		allow = {
+			treasury >= 150
+		}
+
+		effect = {
+			set_variable = feni_horse_fairs_done
+			add_treasury = -150
+			add_country_modifier = {
+				name = feni_horse_fairs_mod
+				duration = -1
+			}
+			capital_scope = {
+				set_trade_goods = steppe_horses
+				add_permanent_province_modifier = {
+					name = feni_horse_fair_province
+					duration = -1
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

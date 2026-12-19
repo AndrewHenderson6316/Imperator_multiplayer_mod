@@ -1,0 +1,10 @@
+﻿l_english:
+# TEST KIT DISABLED: remove the leading '# ' on each line below to turn the test decisions back on.
+#  pirate_raid_test_unlock:0 "TEST: Unlock Pirate Slave Raid"
+#  pirate_raid_test_unlock_desc:0 "Lets our fleets use the Pirate Slave Raid and hides the old Slave Raid button."
+#  pirate_raid_test_lock:0 "TEST: Lock Pirate Slave Raid"
+#  pirate_raid_test_lock_desc:0 "Removes the Pirate Slave Raid and brings back the old Slave Raid button."
+#  pirate_raid_test_fleet:0 "TEST: Spawn 10-Ship Fleet"
+#  pirate_raid_test_fleet_desc:0 "Spawns a fleet of 10 liburnians in one of our ports."
+#  pirate_raid_test_advance:0 "TEST: Advance Raids 10 Days"
+#  pirate_raid_test_advance_desc:0 "Moves every raid our fleets are running forward by 10 days."

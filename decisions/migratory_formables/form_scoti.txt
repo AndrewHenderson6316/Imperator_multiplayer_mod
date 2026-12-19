@@ -1,0 +1,305 @@
+﻿country_decisions = {
+
+	# Form the Scoti (migration, untiered)
+	form_scoti = {
+
+		potential = {
+			num_of_cities >= 1
+			NOT = { tag = SCX }
+			OR = {
+				country_culture_group = britannic
+				country_culture_group = gaelic
+			}
+			NOR = {
+				is_tier_1_formable_trigger = yes
+				is_tier_2_formable_trigger = yes
+				is_endgame_tag_trigger = yes
+			}
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = formable_not_scoti_exists
+				NOT = {
+					any_country = {
+						tag = SCX
+					}
+				}
+			}
+			can_form_nation_trigger = yes
+			trigger_if = {
+				limit = { primary_culture = caledonian }
+				custom_tooltip = {
+					text = scoti_culture_caledonian_tt
+					any_owned_province = {
+						count >= 6
+						dominant_province_culture = caledonian
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = { primary_culture = iceni }
+				custom_tooltip = {
+					text = scoti_culture_iceni_tt
+					any_owned_province = {
+						count >= 4
+						dominant_province_culture = iceni
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = { primary_culture = trinovantian }
+				custom_tooltip = {
+					text = scoti_culture_trinovantian_tt
+					any_owned_province = {
+						count >= 4
+						dominant_province_culture = trinovantian
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = { primary_culture = cantian }
+				custom_tooltip = {
+					text = scoti_culture_cantian_tt
+					any_owned_province = {
+						count >= 3
+						dominant_province_culture = cantian
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = { primary_culture = durotrigan }
+				custom_tooltip = {
+					text = scoti_culture_durotrigan_tt
+					any_owned_province = {
+						count >= 4
+						dominant_province_culture = durotrigan
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = { primary_culture = dumnonian }
+				custom_tooltip = {
+					text = scoti_culture_dumnonian_tt
+					any_owned_province = {
+						count >= 4
+						dominant_province_culture = dumnonian
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = { primary_culture = dobunnian }
+				custom_tooltip = {
+					text = scoti_culture_dobunnian_tt
+					any_owned_province = {
+						count >= 7
+						dominant_province_culture = dobunnian
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = { primary_culture = demetian }
+				custom_tooltip = {
+					text = scoti_culture_demetian_tt
+					any_owned_province = {
+						count >= 5
+						dominant_province_culture = demetian
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = { primary_culture = ordovitian }
+				custom_tooltip = {
+					text = scoti_culture_ordovitian_tt
+					any_owned_province = {
+						count >= 5
+						dominant_province_culture = ordovitian
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = { primary_culture = coritani }
+				custom_tooltip = {
+					text = scoti_culture_coritani_tt
+					any_owned_province = {
+						count >= 7
+						dominant_province_culture = coritani
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = { primary_culture = cornovian }
+				custom_tooltip = {
+					text = scoti_culture_cornovian_tt
+					any_owned_province = {
+						count >= 4
+						dominant_province_culture = cornovian
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = { primary_culture = brigantic }
+				custom_tooltip = {
+					text = scoti_culture_brigantic_tt
+					any_owned_province = {
+						count >= 10
+						dominant_province_culture = brigantic
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = { primary_culture = votadinian }
+				custom_tooltip = {
+					text = scoti_culture_votadinian_tt
+					any_owned_province = {
+						count >= 3
+						dominant_province_culture = votadinian
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = { primary_culture = damnonian }
+				custom_tooltip = {
+					text = scoti_culture_damnonian_tt
+					any_owned_province = {
+						count >= 4
+						dominant_province_culture = damnonian
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = { primary_culture = taexalian }
+				custom_tooltip = {
+					text = scoti_culture_taexalian_tt
+					any_owned_province = {
+						count >= 3
+						dominant_province_culture = taexalian
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = { primary_culture = parisian }
+				custom_tooltip = {
+					text = scoti_culture_parisian_tt
+					any_owned_province = {
+						count >= 2
+						dominant_province_culture = parisian
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = { primary_culture = monapian }
+				custom_tooltip = {
+					text = scoti_culture_monapian_tt
+					any_owned_province = {
+						count >= 1
+						dominant_province_culture = monapian
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = { primary_culture = ivernian }
+				custom_tooltip = {
+					text = scoti_culture_ivernian_tt
+					any_owned_province = {
+						count >= 8
+						dominant_province_culture = ivernian
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = { primary_culture = voluntian }
+				custom_tooltip = {
+					text = scoti_culture_voluntian_tt
+					any_owned_province = {
+						count >= 16
+						dominant_province_culture = voluntian
+					}
+				}
+			}
+			trigger_else = {
+				custom_tooltip = {
+					text = scoti_culture_other_tt
+					any_owned_province = {
+						count >= 3
+						dominant_province_culture = root.culture
+					}
+				}
+			}
+		}
+
+		effect = {
+			custom_tooltip = migration_formable_tooltip
+			change_country_name = "SCOTI_NAME"
+			hidden_effect = {
+				change_country_adjective = "SCOTI_ADJECTIVE"
+				change_country_color = "scoti_color"
+				change_country_flag = SCOTI_FLAG
+				change_country_tag = SCX
+			}
+			custom_tooltip = helvetia_peregrina_heritage_kept_tt
+			if = {
+				limit = { NOT = { government = tribal_chiefdom } }
+				change_government = tribal_chiefdom
+				switch_government_type_event_clearup_effect = yes
+			}
+			add_country_modifier = {
+				name = scoti_road_of_the_sea
+				duration = 3650
+			}
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+
+	# Ready the Currachs
+	scoti_ready_the_currachs = {
+
+		potential = {
+			tag = SCX
+			NOT = { has_variable = scoti_currachs_built }
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = scoti_has_port_tt
+				any_owned_province = { is_port = yes }
+			}
+		}
+
+		effect = {
+			set_variable = scoti_currachs_built
+			custom_tooltip = scoti_currachs_tt
+			hidden_effect = {
+				if = {
+					limit = { capital_scope = { is_port = yes } }
+					capital_scope = { save_scope_as = scoti_port }
+				}
+				else = {
+					random_owned_province = {
+						limit = { is_port = yes }
+						save_scope_as = scoti_port
+					}
+				}
+				create_unit = {
+					navy = yes
+					location = scope:scoti_port
+					sub_unit = liburnian
+					save_scope_as = scoti_fleet
+				}
+				scope:scoti_fleet = {
+					while = {
+						count = 14
+						add_subunit = liburnian
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+}

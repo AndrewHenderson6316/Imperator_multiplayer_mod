@@ -1,0 +1,23 @@
+﻿kogaionon_heritage = {
+	modifier = {
+		#good
+		omen_power = 0.1
+		stability_monthly_change = 0.01
+
+		#bad
+		global_commerce_modifier = -0.1
+	}
+	trigger = { always = no }
+}
+
+dacian_parthia_heritage = {
+	modifier = {
+		#good
+		horse_archers_offensive = 0.1
+		fort_limit = 1
+
+		#bad
+		loyalty_gain_chance_modifier = 0.05
+	}
+	trigger = { always = no }
+}

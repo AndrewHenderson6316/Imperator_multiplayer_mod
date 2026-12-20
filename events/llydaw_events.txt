@@ -1,0 +1,88 @@
+﻿namespace = llydaw
+
+# The founding hero
+llydaw.1 = {
+	type = country_event
+	title = "llydaw.1.t"
+	desc = "llydaw.1.desc"
+	picture = celtic_village
+
+	option = {
+		name = "llydaw.1.a"
+		custom_tooltip = llydaw.1.a.tt
+		hidden_effect = {
+				create_character = {
+					first_name = "Cynan"
+					female = no
+					age = 35
+					culture = root.culture
+					religion = root.religion
+					no_traits = yes
+					save_scope_as = llydaw_hero
+				}
+				scope:llydaw_hero = {
+					add_martial = 6
+					add_charisma = 3
+					add_trait = brave
+					add_trait = ambitious
+					add_trait = tactician
+				}
+				create_family = scope:llydaw_hero
+				set_as_ruler = scope:llydaw_hero
+		}
+	}
+
+	option = {
+		name = "llydaw.1.b"
+		custom_tooltip = llydaw.1.b.tt
+		hidden_effect = {
+				create_character = {
+					first_name = "Cynan"
+					female = no
+					age = 35
+					culture = root.culture
+					religion = root.religion
+					no_traits = yes
+					save_scope_as = llydaw_hero
+				}
+				scope:llydaw_hero = {
+					add_martial = 6
+					add_charisma = 3
+					add_trait = brave
+					add_trait = ambitious
+					add_trait = tactician
+				}
+				current_ruler = {
+					add_friend = scope:llydaw_hero
+				}
+		}
+	}
+}
+
+# The Dream of Macsen
+llydaw.2 = {
+	type = country_event
+	title = "llydaw.2.t"
+	desc = "llydaw.2.desc"
+	picture = celtic_village
+
+	option = {
+		name = "llydaw.2.a"
+		add_country_modifier = {
+			name = llydaw_macsens_veterans
+			duration = -1
+		}
+	}
+
+	option = {
+		name = "llydaw.2.b"
+		custom_tooltip = llydaw_marry_tt
+		hidden_effect = {
+			ordered_country_culture = {
+				limit = { is_integrated = no }
+				order_by = country_culture_pop_count
+				root = { integrate_country_culture = prev }
+			}
+		}
+	}
+}

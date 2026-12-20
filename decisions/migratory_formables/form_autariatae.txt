@@ -1,0 +1,212 @@
+﻿country_decisions = {
+
+	# Form the Autariatae (migration, untiered)
+	form_autariatae = {
+
+		potential = {
+			num_of_cities >= 1
+			NOT = { tag = AUR }
+			country_culture_group = illyrian_group
+			NOR = {
+				is_tier_1_formable_trigger = yes
+				is_tier_2_formable_trigger = yes
+				is_endgame_tag_trigger = yes
+			}
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = formable_not_autariatae_exists
+				NOT = {
+					any_country = {
+						tag = AUR
+					}
+				}
+			}
+			can_form_nation_trigger = yes
+			trigger_if = {
+				limit = { primary_culture = taulantian }
+				custom_tooltip = {
+					text = autariatae_culture_taulantian_tt
+					any_owned_province = {
+						count >= 7
+						dominant_province_culture = taulantian
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = { primary_culture = dardanian }
+				custom_tooltip = {
+					text = autariatae_culture_dardanian_tt
+					any_owned_province = {
+						count >= 8
+						dominant_province_culture = dardanian
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = { primary_culture = greco_illyrian }
+				custom_tooltip = {
+					text = autariatae_culture_greco_illyrian_tt
+					any_owned_province = {
+						count >= 11
+						dominant_province_culture = greco_illyrian
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = { primary_culture = liburnian_culture }
+				custom_tooltip = {
+					text = autariatae_culture_liburnian_culture_tt
+					any_owned_province = {
+						count >= 4
+						dominant_province_culture = liburnian_culture
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = { primary_culture = catari }
+				custom_tooltip = {
+					text = autariatae_culture_catari_tt
+					any_owned_province = {
+						count >= 7
+						dominant_province_culture = catari
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = { primary_culture = deraemestian }
+				custom_tooltip = {
+					text = autariatae_culture_deraemestian_tt
+					any_owned_province = {
+						count >= 4
+						dominant_province_culture = deraemestian
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = { primary_culture = messapian }
+				custom_tooltip = {
+					text = autariatae_culture_messapian_tt
+					any_owned_province = {
+						count >= 8
+						dominant_province_culture = messapian
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = { primary_culture = paeonian }
+				custom_tooltip = {
+					text = autariatae_culture_paeonian_tt
+					any_owned_province = {
+						count >= 7
+						dominant_province_culture = paeonian
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = { primary_culture = pannonian }
+				custom_tooltip = {
+					text = autariatae_culture_pannonian_tt
+					any_owned_province = {
+						count >= 13
+						dominant_province_culture = pannonian
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = { primary_culture = iapodian }
+				custom_tooltip = {
+					text = autariatae_culture_iapodian_tt
+					any_owned_province = {
+						count >= 3
+						dominant_province_culture = iapodian
+					}
+				}
+			}
+			trigger_else = {
+				custom_tooltip = {
+					text = autariatae_culture_other_tt
+					any_owned_province = {
+						count >= 3
+						dominant_province_culture = root.culture
+					}
+				}
+			}
+		}
+
+		effect = {
+			custom_tooltip = migration_formable_tooltip
+			change_country_name = "AUTARIATAE_NAME"
+			hidden_effect = {
+				change_country_adjective = "AUTARIATAE_ADJECTIVE"
+				change_country_color = "autariatae_color"
+				change_country_flag = AUTARIATAE_FLAG
+				change_country_tag = AUR
+			}
+			custom_tooltip = helvetia_peregrina_heritage_kept_tt
+			if = {
+				limit = { NOT = { government = tribal_chiefdom } }
+				change_government = tribal_chiefdom
+				switch_government_type_event_clearup_effect = yes
+			}
+			add_country_modifier = {
+				name = autariatae_frogs_and_mice
+				duration = 3650
+			}
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+
+	# Launch the Lemboi
+	autariatae_launch_the_lemboi = {
+
+		potential = {
+			tag = AUR
+			NOT = { has_variable = autariatae_lemboi_built }
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = autariatae_has_port_tt
+				any_owned_province = { is_port = yes }
+			}
+		}
+
+		effect = {
+			set_variable = autariatae_lemboi_built
+			custom_tooltip = autariatae_lemboi_tt
+			hidden_effect = {
+				if = {
+					limit = { capital_scope = { is_port = yes } }
+					capital_scope = { save_scope_as = autariatae_port }
+				}
+				else = {
+					random_owned_province = {
+						limit = { is_port = yes }
+						save_scope_as = autariatae_port
+					}
+				}
+				create_unit = {
+					navy = yes
+					location = scope:autariatae_port
+					sub_unit = liburnian
+					save_scope_as = autariatae_fleet
+				}
+				scope:autariatae_fleet = {
+					while = {
+						count = 14
+						add_subunit = liburnian
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+}

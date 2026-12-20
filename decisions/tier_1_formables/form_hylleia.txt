@@ -1,0 +1,178 @@
+﻿country_decisions = {
+
+	# Form Hylleia (tier 1, Autariatae)
+	form_hylleia = {
+
+		potential = {
+			num_of_cities >= 1
+			tag = AUR
+		}
+
+		highlight = {
+			scope:province = {
+				OR = {
+					province_id = 1009
+					province_id = 1063
+					province_id = 1012
+					province_id = 1239
+				}
+			}
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = formable_not_hylleia_exists
+				NOT = {
+					any_country = {
+						tag = HYL
+					}
+				}
+			}
+			can_form_nation_trigger = yes
+			illyrian_left_illyria_trigger = yes
+			owns_or_subject_owns = 1009
+			owns_or_subject_owns = 1063
+			owns_or_subject_owns = 1012
+			owns_or_subject_owns = 1239
+		}
+
+		effect = {
+			custom_tooltip = "tier_1_formable_tooltip"
+			change_country_name = "HYLLEIA_NAME"
+			hidden_effect = {
+				change_country_adjective = "HYLLEIA_ADJECTIVE"
+				change_country_color = "hylleia_color"
+				change_country_flag = HYLLEIA_FLAG
+				change_country_tag = HYL
+			}
+			custom_tooltip = helvetia_peregrina_heritage_kept_tt
+			libyan_settle_government_effect = yes
+			custom_tooltip = hylleia_capital_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { capital_scope = { province_id = 1012 } } }
+					set_capital = 1012
+				}
+			}
+			p:1012 = {
+				capital_formable_medium_effect = yes
+				formable_capital_modifier_normal_effect = yes
+			}
+			add_2_free_province_investments = yes
+
+			custom_tooltip = "form_hylleia_claims_tooltip"
+			hidden_effect = {
+				area:cessetania_area = { formable_area_province_effect = yes }
+				area:ilercavonia_area = { formable_area_province_effect = yes }
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The Heraclean Way
+	hylleia_heraclean_way = {
+
+		potential = {
+			tag = HYL
+			NOT = { has_variable = hylleia_heraclean_way_done }
+		}
+
+		highlight = {
+			scope:province = {
+				OR = {
+					province_id = 1239
+					province_id = 1012
+					province_id = 1063
+					province_id = 1009
+				}
+			}
+		}
+
+		allow = {
+			treasury >= 200
+			owns = 1239
+			owns = 1012
+			owns = 1063
+			owns = 1009
+		}
+
+		effect = {
+			set_variable = hylleia_heraclean_way_done
+			add_treasury = -200
+			custom_tooltip = hylleia_heraclean_road_tt
+			hidden_effect = {
+				p:1239 = { add_road_towards = p:1012 }
+				p:1012 = { add_road_towards = p:1063 }
+				p:1063 = { add_road_towards = p:1009 }
+			}
+			add_country_modifier = {
+				name = hylleia_heraclean_way_mod
+				duration = -1
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The Tomb of Pyrene
+	hylleia_tomb_of_pyrene = {
+
+		potential = {
+			tag = HYL
+			NOT = { has_variable = hylleia_tomb_of_pyrene_done }
+		}
+
+		allow = {
+			treasury >= 100
+			custom_tooltip = {
+				text = hylleia_owns_mountain_tt
+				any_owned_province = { terrain = mountain }
+			}
+		}
+
+		effect = {
+			set_variable = hylleia_tomb_of_pyrene_done
+			add_treasury = -100
+			add_stability = 5
+			add_country_modifier = {
+				name = hylleia_tomb_of_pyrene_mod
+				duration = 3650
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The Urns of the Fathers
+	hylleia_urns_of_the_fathers = {
+
+		potential = {
+			tag = HYL
+			NOT = { has_variable = hylleia_urns_of_the_fathers_done }
+		}
+
+		allow = {
+			political_influence >= 50
+		}
+
+		effect = {
+			set_variable = hylleia_urns_of_the_fathers_done
+			add_political_influence = -50
+			add_country_modifier = {
+				name = hylleia_urns_of_the_fathers_mod
+				duration = -1
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

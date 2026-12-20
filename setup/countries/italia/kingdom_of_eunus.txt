@@ -1,0 +1,5 @@
+﻿color = rgb { 105 35 90 }
+
+ship_names = {
+	Antiochis Apameia Atargatis Demeter Eleutheria Henna Kore Syria
+}

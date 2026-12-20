@@ -1,0 +1,459 @@
+﻿country_decisions = {
+
+	# Pillar: The Median Question
+	madyan_median_question = {
+
+		potential = {
+			tag = MDE
+			has_variable = madyan_dominion_active
+			NOT = { has_variable = madyan_pillar_median }
+		}
+
+		allow = {
+			political_influence >= 150
+		}
+
+		effect = {
+			add_political_influence = -150
+			custom_tooltip = madyan_median_question_tt
+			hidden_effect = {
+				trigger_event = { id = madyan.10 }
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# Pillar: The Gold of Pharaoh
+	madyan_gold_of_pharaoh = {
+
+		potential = {
+			tag = MDE
+			has_variable = madyan_dominion_active
+			NOT = { has_variable = madyan_pillar_pharaoh }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 516
+			}
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = madyan_alexandria_controlled_tt
+				p:516 = {
+					controller = root
+				}
+			}
+		}
+
+		effect = {
+			set_variable = madyan_pillar_pharaoh
+			add_treasury = 750
+			if = {
+				limit = {
+					p:516 = {
+						NOT = { owner = root }
+					}
+				}
+				p:516.owner = {
+					add_treasury = -300
+				}
+			}
+			add_country_modifier = {
+				name = madyan_tribute_of_pharaoh
+				duration = -1
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# Pillar: Plunder the Temple at Ascalon
+	madyan_plunder_ascalon = {
+
+		potential = {
+			tag = MDE
+			has_variable = madyan_dominion_active
+			NOT = { has_variable = madyan_pillar_ascalon }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 660
+			}
+		}
+
+		allow = {
+			owns = 660
+		}
+
+		effect = {
+			set_variable = madyan_pillar_ascalon
+			set_variable = madyan_enarees_active
+			set_variable = madyan_curse_of_artimpasa
+			add_treasury = 500
+			p:660 = {
+				if = {
+					limit = { is_holy_site = yes }
+					remove_province_deity = yes
+					add_city_fire_effect = yes
+				}
+				add_province_modifier = {
+					name = madyan_enaree_sanctuary
+					duration = -1
+				}
+			}
+			custom_tooltip = madyan_enarees_tt
+			if = {
+				limit = { religion = indo_iranian_religion }
+				custom_tooltip = madyan_artimpasa_added_tt
+				hidden_effect = {
+					add_deity_to_pantheon = {
+						deity = deity:omen_artimpasa
+					}
+				}
+			}
+			custom_tooltip = madyan_curse_tt
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# Pillar: Lord of Nineveh
+	madyan_lord_of_nineveh = {
+
+		potential = {
+			tag = MDE
+			has_variable = madyan_dominion_active
+			NOT = { has_variable = madyan_palace_begun }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 862
+			}
+		}
+
+		allow = {
+			treasury >= 1000
+			political_influence >= 200
+			p:862 = {
+				owner = root
+				great_work_locator_is_free = primary_great_work
+			}
+		}
+
+		effect = {
+			set_variable = madyan_palace_begun
+			add_treasury = -1000
+			add_political_influence = -200
+			p:862 = {
+				begin_great_work_construction = {
+					great_work = "palace_of_madyes"
+					locator = primary_great_work
+					is_ancient = yes
+				}
+			}
+			custom_tooltip = madyan_palace_tt
+			hidden_effect = {
+				trigger_event = {
+					id = madyan.11
+					days = 1095
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# Pillar: Garrison the Zagros
+	madyan_garrison_zagros = {
+
+		potential = {
+			tag = MDE
+			has_variable = madyan_dominion_active
+			NOT = { has_variable = madyan_pillar_zagros }
+		}
+
+		highlight = {
+			scope:province = {
+				is_in_region = media_region
+				owner = root
+				area = {
+					NOT = {
+						any_area_province = {
+							owner = root
+							has_building = fortress_building
+						}
+					}
+				}
+			}
+		}
+
+		allow = {
+			treasury >= 400
+			area:aspadana_area = {
+				any_area_province = {
+					owner = root
+					has_building = fortress_building
+				}
+			}
+			area:rhagai_area = {
+				any_area_province = {
+					owner = root
+					has_building = fortress_building
+				}
+			}
+			area:media_area = {
+				any_area_province = {
+					owner = root
+					has_building = fortress_building
+				}
+			}
+			area:media_atropatene_area = {
+				any_area_province = {
+					owner = root
+					has_building = fortress_building
+				}
+			}
+			area:media_choromithrene = {
+				any_area_province = {
+					owner = root
+					has_building = fortress_building
+				}
+			}
+			area:ecbatana_area = {
+				any_area_province = {
+					owner = root
+					has_building = fortress_building
+				}
+			}
+			area:kossioi_area = {
+				any_area_province = {
+					owner = root
+					has_building = fortress_building
+				}
+			}
+			area:amardioi_area = {
+				any_area_province = {
+					owner = root
+					has_building = fortress_building
+				}
+			}
+			area:kadousioi_area = {
+				any_area_province = {
+					owner = root
+					has_building = fortress_building
+				}
+			}
+		}
+
+		effect = {
+			set_variable = madyan_pillar_zagros
+			add_treasury = -400
+			custom_tooltip = madyan_zagros_tt
+			hidden_effect = {
+				every_owned_province = {
+					limit = { is_in_region = media_region }
+					add_province_modifier = {
+						name = madyan_zagros_garrison
+						duration = -1
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# Pillar: Settle the Saka
+	madyan_settle_the_saka = {
+
+		potential = {
+			tag = MDE
+			has_variable = madyan_dominion_active
+			NOT = { has_variable = madyan_pillar_saka }
+		}
+
+		highlight = {
+			scope:province = {
+				is_in_region = media_region
+			}
+		}
+
+		allow = {
+			treasury >= 300
+			political_influence >= 100
+			custom_tooltip = {
+				text = madyan_saka_pops_tt
+				any_owned_province = {
+					NOT = { is_in_region = media_region }
+					any_pops_in_province = {
+						OR = {
+							pop_culture_group = scythia
+							pop_culture_group = scythian_east
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			set_variable = madyan_pillar_saka
+			add_treasury = -300
+			add_political_influence = -100
+			custom_tooltip = madyan_settle_saka_tt
+			hidden_effect = {
+				while = {
+					count = 20
+					limit = {
+						any_owned_province = {
+							NOT = { is_in_region = media_region }
+							any_pops_in_province = {
+								OR = {
+									pop_culture_group = scythia
+									pop_culture_group = scythian_east
+								}
+							}
+						}
+					}
+					random_owned_province = {
+						limit = { is_in_region = media_region }
+						save_scope_as = madyan_saka_destination
+						add_province_modifier = {
+							name = madyan_saka_settlement
+							duration = -1
+						}
+					}
+					random_owned_province = {
+						limit = {
+							NOT = { is_in_region = media_region }
+							any_pops_in_province = {
+								OR = {
+									pop_culture_group = scythia
+									pop_culture_group = scythian_east
+								}
+							}
+						}
+						random_pops_in_province = {
+							limit = {
+								OR = {
+									pop_culture_group = scythia
+									pop_culture_group = scythian_east
+								}
+							}
+							move_pop = scope:madyan_saka_destination
+						}
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# Consult the Enarees
+	madyan_consult_enarees = {
+
+		potential = {
+			tag = MDE
+			has_variable = madyan_enarees_active
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 660
+			}
+		}
+
+		allow = {
+			owns = 660
+			treasury >= 100
+			custom_tooltip = {
+				text = madyan_consult_cooldown_tt
+				NOT = { has_variable = madyan_consult_cooldown }
+			}
+		}
+
+		effect = {
+			add_treasury = -100
+			set_variable = {
+				name = madyan_consult_cooldown
+				days = 1825
+			}
+			save_scope_as = madyan_oracle_host
+			custom_tooltip = madyan_hemp_odds_tt
+			madyan_enaree_prophecy_effect = yes
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# Consult the Oracle of the Steppe (foreign rulers)
+	madyan_consult_oracle_of_the_steppe = {
+
+		potential = {
+			NOT = { tag = MDE }
+			any_country = {
+				tag = MDE
+				has_variable = madyan_enarees_active
+				owns = 660
+			}
+		}
+
+		allow = {
+			treasury >= 150
+			custom_tooltip = {
+				text = madyan_oracle_not_at_war_tt
+				NOT = {
+					any_country = {
+						tag = MDE
+						war_with = root
+					}
+				}
+			}
+			custom_tooltip = {
+				text = madyan_consult_cooldown_tt
+				NOT = { has_variable = madyan_consult_cooldown }
+			}
+		}
+
+		effect = {
+			add_treasury = -150
+			set_variable = {
+				name = madyan_consult_cooldown
+				days = 1825
+			}
+			random_country = {
+				limit = { tag = MDE }
+				save_scope_as = madyan_oracle_host
+				custom_tooltip = madyan_oracle_payment_tt
+				hidden_effect = {
+					add_treasury = 150
+				}
+			}
+			custom_tooltip = madyan_hemp_odds_foreign_tt
+			madyan_enaree_prophecy_effect = yes
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+}

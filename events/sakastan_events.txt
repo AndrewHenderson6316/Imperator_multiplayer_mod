@@ -1,0 +1,98 @@
+﻿namespace = sakastan
+
+# Form Sakastan: the House of Suren
+sakastan.1 = {
+	type = country_event
+	title = "sakastan.1.t"
+	desc = "sakastan.1.desc"
+	picture = throneroom
+
+	option = {
+		name = "sakastan.1.a"
+		add_country_modifier = {
+			name = sakastan_saka_chieftains
+			duration = -1
+		}
+	}
+
+	option = {
+		name = "sakastan.1.b"
+		set_variable = sakastan_house_of_suren
+		add_country_modifier = {
+			name = sakastan_house_of_suren
+			duration = -1
+		}
+		if = {
+			limit = { is_monarchy = no }
+			custom_tooltip = sakastan.1.b.tt
+			hidden_effect = {
+				change_government = despotic_monarchy
+				switch_government_type_event_clearup_effect = yes
+			}
+		}
+		else = {
+			add_political_influence = 150
+		}
+	}
+}
+
+# Parthia: the Surens offer fealty
+sakastan.2 = {
+	type = country_event
+	title = "sakastan.2.t"
+	desc = "sakastan.2.desc"
+	picture = throneroom
+
+	option = {
+		name = "sakastan.2.a"
+		make_subject = {
+			target = scope:sakastan_scope
+			type = march
+		}
+		scope:sakastan_scope = {
+			set_variable = sakastan_parthia_stance
+			trigger_event = sakastan.4
+		}
+		ai_chance = {
+			base = 80
+		}
+	}
+
+	option = {
+		name = "sakastan.2.b"
+		scope:sakastan_scope = {
+			set_variable = {
+				name = sakastan_fealty_refused
+				days = 1825
+			}
+			trigger_event = sakastan.3
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+# Sakastan: Parthia refuses
+sakastan.3 = {
+	type = country_event
+	title = "sakastan.3.t"
+	desc = "sakastan.3.desc"
+	picture = throneroom
+
+	option = {
+		name = "sakastan.3.a"
+	}
+}
+
+# Sakastan: Parthia accepts
+sakastan.4 = {
+	type = country_event
+	title = "sakastan.4.t"
+	desc = "sakastan.4.desc"
+	picture = throneroom
+
+	option = {
+		name = "sakastan.4.a"
+	}
+}

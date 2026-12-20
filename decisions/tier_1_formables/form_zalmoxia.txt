@@ -1,0 +1,133 @@
+﻿country_decisions = {
+
+	# Form Zalmoxia (tier 1, Costoboci)
+	form_zalmoxia = {
+
+		potential = {
+			num_of_cities >= 1
+			tag = CSB
+		}
+
+		highlight = {
+			scope:province = {
+				OR = {
+					province_id = 2441
+					province_id = 2350
+					province_id = 2457
+					province_id = 2478
+				}
+			}
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = formable_not_zalmoxia_exists
+				NOT = {
+					any_country = {
+						tag = ZLM
+					}
+				}
+			}
+			can_form_nation_trigger = yes
+			dacian_left_dacia_trigger = yes
+			owns_or_subject_owns = 2441
+			owns_or_subject_owns = 2350
+			owns_or_subject_owns = 2457
+			owns_or_subject_owns = 2478
+		}
+
+		effect = {
+			custom_tooltip = "tier_1_formable_tooltip"
+			change_country_name = "ZALMOXIA_NAME"
+			hidden_effect = {
+				change_country_adjective = "ZALMOXIA_ADJECTIVE"
+				change_country_color = "zalmoxia_color"
+				change_country_flag = ZALMOXIA_FLAG
+				change_country_tag = ZLM
+			}
+			custom_tooltip = helvetia_peregrina_heritage_kept_tt
+			libyan_settle_government_effect = yes
+			custom_tooltip = zalmoxia_capital_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { capital_scope = { province_id = 2441 } } }
+					set_capital = 2441
+				}
+			}
+			p:2441 = {
+				capital_formable_medium_effect = yes
+				formable_capital_modifier_normal_effect = yes
+			}
+			add_2_free_province_investments = yes
+
+			custom_tooltip = "form_zalmoxia_claims_tooltip"
+			hidden_effect = {
+				area:carnutia_area = { formable_area_province_effect = yes }
+			}
+			custom_tooltip = zalmoxia_immortal_soul_tt
+			current_ruler = {
+				add_trait = zalmoxia_immortal_soul
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# Teach the Druids
+	zalmoxia_teach_the_druids = {
+
+		potential = {
+			tag = ZLM
+			NOT = { has_variable = zalmoxia_teach_the_druids_done }
+		}
+
+		allow = {
+			political_influence >= 75
+		}
+
+		effect = {
+			set_variable = zalmoxia_teach_the_druids_done
+			add_political_influence = -75
+			add_country_modifier = {
+				name = zalmoxia_teachers_of_the_druids
+				duration = -1
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The Assembly of the Carnutes
+	zalmoxia_assembly_of_the_carnutes = {
+
+		potential = {
+			tag = ZLM
+		}
+
+		allow = {
+			treasury >= 100
+			custom_tooltip = {
+				text = zalmoxia_assembly_cooldown_tt
+				NOT = { has_variable = zalmoxia_assembly_held }
+			}
+		}
+
+		effect = {
+			add_treasury = -100
+			set_variable = {
+				name = zalmoxia_assembly_held
+				days = 1825
+			}
+			add_stability = 5
+			add_political_influence = 50
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

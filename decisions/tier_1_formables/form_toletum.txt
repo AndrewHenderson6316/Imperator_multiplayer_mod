@@ -1,0 +1,113 @@
+﻿country_decisions = {
+
+	# Form Toletum
+	form_toletum = {
+
+		potential = {
+			num_of_cities >= 1
+			NOT = { tag = TLD }
+			primary_culture = gothonic
+			NOR = {
+				is_tier_1_formable_trigger = yes
+				is_tier_2_formable_trigger = yes
+				is_endgame_tag_trigger = yes
+			}
+			OR = {
+				is_ai = no
+				num_of_cities >= 15
+			}
+		}
+
+		highlight = {
+			scope:province = {
+				OR = {
+					is_in_area = carpetania_area
+					is_in_area = lobetania_area
+				}
+			}
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = formable_not_toletum_exists
+				NOT = {
+					any_country = {
+						tag = TLD
+					}
+				}
+			}
+			can_form_nation_trigger = yes
+			owns_or_subject_owns_area = carpetania_area
+			owns_or_subject_owns_area = lobetania_area
+			custom_tooltip = {
+				text = toletum_capital_tt
+				capital_scope = { province_id = 1024 }
+			}
+			custom_tooltip = {
+				text = toletum_ruler_popularity_tt
+				OR = {
+					is_ai = yes
+					current_ruler = { popularity >= 50 }
+				}
+			}
+		}
+
+		effect = {
+			custom_tooltip = "tier_1_formable_tooltip"
+			change_country_name = "TOLETUM_NAME"
+			if = {
+				limit = { is_tribal = yes }
+				add_country_modifier = {
+					name = civilized_tribe
+					duration = 5475
+				}
+				change_government = tribal_federation
+				switch_government_type_event_clearup_effect = yes
+			}
+			hidden_effect = {
+				change_country_adjective = "TOLETUM_ADJECTIVE"
+				change_country_color = "toletum_color"
+				change_country_flag = TOLETUM_FLAG
+				change_country_tag = TLD
+			}
+			set_country_heritage = toletum_heritage
+			capital_scope = {
+				establish_city_effect = yes
+				if = {
+					limit = { root = { is_tribal = yes } }
+					capital_formable_tribal_effect = yes
+					formable_capital_modifier_tribal_effect = yes
+				}
+				else = {
+					capital_formable_small_effect = yes
+					formable_capital_modifier_normal_effect = yes
+				}
+			}
+			add_2_free_province_investments = yes
+
+			add_country_modifier = {
+				name = toletum_laws_of_the_assembly
+				duration = 7300
+			}
+
+			custom_tooltip = "toletum_council_tt"
+			hidden_effect = {
+				capital_scope = {
+					every_pops_in_province = {
+						limit = { NOT = { pop_religion = root.religion } }
+						set_pop_religion = root.religion
+					}
+				}
+			}
+
+			custom_tooltip = "form_toletum_claims_tooltip"
+			hidden_effect = {
+				region:contestania_region = { formable_region_province_effect = yes }
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

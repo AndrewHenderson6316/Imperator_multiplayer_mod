@@ -1,0 +1,37 @@
+﻿namespace = gallaecia_sueva
+
+# The Correction of the Rustics
+gallaecia_sueva.1 = {
+	type = country_event
+	title = "gallaecia_sueva.1.t"
+	desc = "gallaecia_sueva.1.desc"
+	picture = event_forest_night_moonlight
+
+	option = {
+		name = "gallaecia_sueva.1.a"	# Correct the rustics
+		add_country_modifier = {
+			name = gsv_correcting_the_rustics
+			duration = 7300
+		}
+	}
+
+	option = {
+		name = "gallaecia_sueva.1.b"	# Take up the Iberic faith
+		trigger = { NOT = { religion = animism } }
+		set_country_religion = animism
+		add_country_modifier = {
+			name = gsv_iberic_faith
+			duration = 7300
+		}
+	}
+
+	option = {
+		name = "gallaecia_sueva.1.c"	# Take up the Marite faith
+		trigger = { NOT = { religion = pre_indo_european_religion } }
+		set_country_religion = pre_indo_european_religion
+		add_country_modifier = {
+			name = gsv_marite_faith
+			duration = 7300
+		}
+	}
+}

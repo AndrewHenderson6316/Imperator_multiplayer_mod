@@ -1,0 +1,142 @@
+﻿country_decisions = {
+
+	# Form Barcino
+	form_barcino = {
+
+		potential = {
+			num_of_cities >= 1
+			NOT = { tag = BCN }
+			primary_culture = gothonic
+			NOR = {
+				is_tier_1_formable_trigger = yes
+				is_tier_2_formable_trigger = yes
+				is_endgame_tag_trigger = yes
+			}
+			OR = {
+				is_ai = no
+				num_of_cities >= 15
+			}
+		}
+
+		highlight = {
+			scope:province = {
+				OR = {
+					is_in_area = cessetania_area
+					is_in_area = indiketia_area
+				}
+			}
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = formable_not_barcino_exists
+				NOT = {
+					any_country = {
+						tag = BCN
+					}
+				}
+			}
+			can_form_nation_trigger = yes
+			owns_or_subject_owns_area = cessetania_area
+			owns_or_subject_owns_area = indiketia_area
+			custom_tooltip = {
+				text = barcino_capital_tt
+				capital_scope = { province_id = 1006 }
+			}
+			custom_tooltip = {
+				text = barcino_unmarried_ruler_tt
+				OR = {
+					is_ai = yes
+					current_ruler = {
+						is_adult = yes
+						is_married = no
+					}
+				}
+			}
+		}
+
+		effect = {
+			custom_tooltip = "tier_1_formable_tooltip"
+			change_country_name = "BARCINO_NAME"
+			if = {
+				limit = { is_tribal = yes }
+				add_country_modifier = {
+					name = civilized_tribe
+					duration = 5475
+				}
+				change_government = tribal_federation
+				switch_government_type_event_clearup_effect = yes
+			}
+			hidden_effect = {
+				change_country_adjective = "BARCINO_ADJECTIVE"
+				change_country_color = "barcino_color"
+				change_country_flag = BARCINO_FLAG
+				change_country_tag = BCN
+			}
+			set_country_heritage = barcino_heritage
+			capital_scope = {
+				change_province_name = "Barcino"
+				establish_city_effect = yes
+				if = {
+					limit = { root = { is_tribal = yes } }
+					capital_formable_tribal_effect = yes
+					formable_capital_modifier_tribal_effect = yes
+				}
+				else = {
+					capital_formable_small_effect = yes
+					formable_capital_modifier_normal_effect = yes
+				}
+			}
+			add_2_free_province_investments = yes
+
+			add_country_modifier = {
+				name = barcino_bridal_compact
+				duration = 7300
+			}
+			custom_tooltip = "barcino_royal_marriage_tt"
+			hidden_effect = {
+				if = {
+					limit = { current_ruler = { is_married = no } }
+					if = {
+						limit = { capital_scope = { province_dominant_culture_group = iberia } }
+						capital_scope = { dominant_province_culture = { save_scope_as = barcino_bride_culture } }
+					}
+					else = {
+						culture:indiketian = { save_scope_as = barcino_bride_culture }
+					}
+					current_ruler = { save_scope_as = barcino_king }
+					if = {
+						limit = { scope:barcino_king = { is_male = yes } }
+						create_character = {
+							age = 20
+							female = yes
+							culture = scope:barcino_bride_culture
+							religion = root.capital_scope.dominant_province_religion
+							save_scope_as = barcino_spouse
+						}
+					}
+					else = {
+						create_character = {
+							age = 22
+							female = no
+							culture = scope:barcino_bride_culture
+							religion = root.capital_scope.dominant_province_religion
+							save_scope_as = barcino_spouse
+						}
+					}
+					scope:barcino_king = { marry_character = scope:barcino_spouse }
+				}
+			}
+			custom_tooltip = "form_barcino_claims_tooltip"
+			hidden_effect = {
+				area:ilergetia_area = { formable_area_province_effect = yes }
+				area:ilercavonia_area = { formable_area_province_effect = yes }
+				area:narbonensis_occidentalis_area = { formable_area_province_effect = yes }
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

@@ -1,0 +1,60 @@
+﻿country_decisions = {
+
+	# Build the Temple of Ephesian Artemis
+	artemision_temple_of_ephesian_artemis = {
+
+		potential = {
+			tag = ATM
+			NOT = { has_variable = temple_of_ephesian_artemis_built }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 1031
+			}
+		}
+
+		allow = {
+			treasury >= 1000
+			political_influence >= 250
+			custom_tooltip = {
+				text = artemision_artemis_pantheon_tt
+				OR = {
+					has_deity_in_pantheon = deity:omen_artemis
+					has_deity_in_pantheon = deity:omen_artemis_orthia
+					has_deity_in_pantheon = deity:omen_artemis_alphaea
+					has_deity_in_pantheon = deity:omen_artemis_tauropolos
+					has_deity_in_pantheon = deity:omen_artemis_reitia
+				}
+			}
+			p:1031 = {
+				owner = root
+				has_building = temple_building
+				great_work_locator_is_free = primary_great_work
+			}
+		}
+
+		effect = {
+			set_variable = temple_of_ephesian_artemis_built
+			add_treasury = -1000
+			add_political_influence = -250
+			p:1031 = {
+				begin_great_work_construction = {
+					great_work = "temple_of_ephesian_artemis"
+					locator = primary_great_work
+					is_ancient = yes
+				}
+			}
+			hidden_effect = {
+				trigger_event = {
+					id = artemision.1
+					days = 1
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

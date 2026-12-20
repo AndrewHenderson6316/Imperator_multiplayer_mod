@@ -1,0 +1,70 @@
+﻿namespace = eunus
+
+# Judgement of the Masters
+eunus.1 = {
+	type = country_event
+	title = "eunus.1.t"
+	desc = "eunus.1.desc"
+	picture = throneroom
+
+	option = {
+		name = "eunus.1.a"
+		add_tyranny = 10
+		add_treasury = 150
+		add_country_modifier = {
+			name = eunus_vengeance
+			duration = 1825
+		}
+	}
+
+	option = {
+		name = "eunus.1.b"
+		add_stability = 5
+		add_country_modifier = {
+			name = eunus_mercy
+			duration = 1825
+		}
+	}
+}
+
+# Kingdom of Eunus released: choose who to play
+eunus.2 = {
+	type = country_event
+	title = "eunus.2.t"
+	desc = "eunus.2.desc"
+	picture = throneroom
+
+	option = {
+		name = "eunus.2.a"
+		trigger = {
+			is_ai = no
+		}
+		set_player_country = scope:eunus_country
+	}
+
+	option = {
+		name = "eunus.2.b"
+	}
+}
+
+# Kingdom of Eunus: remove generated relatives of Eunus
+eunus.3 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		every_character = {
+			limit = {
+				is_ruler = no
+				OR = {
+					has_same_family = root.current_ruler
+					is_parent_of = root.current_ruler
+					is_child_of = root.current_ruler
+				}
+			}
+			death = {
+				death_reason = death_obscurity
+			}
+		}
+	}
+}

@@ -1,0 +1,40 @@
+﻿# A migrating people settles down: Migratory Tribe becomes Settled Tribe
+libyan_settle_government_effect = {
+	if = {
+		limit = { government = tribal_chiefdom }
+		change_government = tribal_kingdom
+		switch_government_type_event_clearup_effect = yes
+	}
+}
+
+# A migrating people becomes a kingdom
+libyan_become_kingdom_effect = {
+	if = {
+		limit = { NOT = { government = aristocratic_monarchy } }
+		if = {
+			limit = { is_tribal = yes }
+			add_country_modifier = {
+				name = civilized_tribe
+				duration = 5475
+			}
+		}
+		change_government = aristocratic_monarchy
+		switch_government_type_event_clearup_effect = yes
+	}
+}
+
+# A migrating people becomes a republic
+libyan_become_republic_effect = {
+	if = {
+		limit = { NOT = { government = aristocratic_republic } }
+		if = {
+			limit = { is_tribal = yes }
+			add_country_modifier = {
+				name = civilized_tribe
+				duration = 5475
+			}
+		}
+		change_government = aristocratic_republic
+		switch_government_type_event_clearup_effect = yes
+	}
+}

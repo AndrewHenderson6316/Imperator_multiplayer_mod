@@ -1,0 +1,212 @@
+﻿namespace = ichnussa
+
+# The Gods of the Island
+ichnussa.1 = {
+	type = country_event
+	title = ichnussa.1.t
+	desc = ichnussa.1.desc
+	picture = religious_rite
+
+	option = {
+		name = ichnussa.1.a
+		set_variable = ichnussa_nuragic_path
+		if = {
+			limit = { NOT = { religion = nuragic_pantheon } }
+			set_country_religion = nuragic_pantheon
+		}
+		custom_tooltip = ichnussa_nuragic_path_tt
+	}
+
+	option = {
+		name = ichnussa.1.b
+		set_variable = ichnussa_amazigh_path
+		custom_tooltip = ichnussa_amazigh_path_tt
+	}
+}
+
+# Finish the Temple of Sardus Pater
+ichnussa.2 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		p:3481 = {
+			finish_great_work_construction = {
+				great_work = "temple_of_sardus_pater"
+				locator = primary_great_work
+			}
+		}
+	}
+}
+
+# Sleep Beside the Heroes
+ichnussa.10 = {
+	type = country_event
+	title = ichnussa.10.t
+	desc = ichnussa.10.desc
+	picture = religious_rite
+
+	immediate = {
+		random_list = {
+			40 = { set_variable = { name = ichnussa_dream_outcome value = 1 } }
+			40 = { set_variable = { name = ichnussa_dream_outcome value = 2 } }
+			20 = { set_variable = { name = ichnussa_dream_outcome value = 3 } }
+		}
+	}
+
+	option = {
+		name = ichnussa.10.a
+		trigger = { var:ichnussa_dream_outcome = 1 }
+		add_country_modifier = {
+			name = ichnussa_heroes_vision
+			duration = 1825
+		}
+		remove_variable = ichnussa_dream_outcome
+	}
+
+	option = {
+		name = ichnussa.10.b
+		trigger = { var:ichnussa_dream_outcome = 2 }
+		custom_tooltip = ichnussa_no_dream_tt
+		remove_variable = ichnussa_dream_outcome
+	}
+
+	option = {
+		name = ichnussa.10.c
+		trigger = { var:ichnussa_dream_outcome = 3 }
+		add_country_modifier = {
+			name = ichnussa_heroes_wrath
+			duration = 1825
+		}
+		remove_variable = ichnussa_dream_outcome
+	}
+}
+
+# Sleep on the Ancestors' Graves
+ichnussa.11 = {
+	type = country_event
+	title = ichnussa.11.t
+	desc = ichnussa.11.desc
+	picture = religious_rite
+
+	immediate = {
+		random_list = {
+			40 = { set_variable = { name = ichnussa_dream_outcome value = 1 } }
+			40 = { set_variable = { name = ichnussa_dream_outcome value = 2 } }
+			20 = { set_variable = { name = ichnussa_dream_outcome value = 3 } }
+		}
+	}
+
+	option = {
+		name = ichnussa.11.a
+		trigger = { var:ichnussa_dream_outcome = 1 }
+		add_country_modifier = {
+			name = ichnussa_ancestors_vision
+			duration = 1825
+		}
+		remove_variable = ichnussa_dream_outcome
+	}
+
+	option = {
+		name = ichnussa.11.b
+		trigger = { var:ichnussa_dream_outcome = 2 }
+		custom_tooltip = ichnussa_no_dream_tt
+		remove_variable = ichnussa_dream_outcome
+	}
+
+	option = {
+		name = ichnussa.11.c
+		trigger = { var:ichnussa_dream_outcome = 3 }
+		add_stability = -5
+		add_country_modifier = {
+			name = ichnussa_ancestors_wrath
+			duration = 1825
+		}
+		remove_variable = ichnussa_dream_outcome
+	}
+}
+
+# The Libyans offer gold for the Sardinian coast (sent to the owner of Sulcis)
+ichnussa.20 = {
+	type = country_event
+	title = ichnussa.20.t
+	desc = ichnussa.20.desc
+	picture = interesting_histories_punic_town
+
+	option = {
+		name = ichnussa.20.a
+		custom_tooltip = ichnussa_sell_coast_tt
+		hidden_effect = {
+			if = {
+				limit = { has_variable = ichnussa_coast_buyer }
+				var:ichnussa_coast_buyer = {
+					add_treasury = -600
+				}
+				add_treasury = 600
+				every_owned_province = {
+					limit = {
+						is_capital = no
+						OR = {
+							province_id = 3481
+							province_id = 3493
+							province_id = 3492
+							province_id = 3485
+						}
+					}
+					set_owned_by = root.var:ichnussa_coast_buyer
+				}
+				var:ichnussa_coast_buyer = {
+					set_variable = libyan_purchase_made
+					trigger_event = { id = ichnussa.21 }
+				}
+				remove_variable = ichnussa_coast_buyer
+			}
+		}
+		ai_chance = {
+			factor = 100
+		}
+	}
+
+	option = {
+		name = ichnussa.20.b
+		custom_tooltip = ichnussa_refuse_coast_tt
+		hidden_effect = {
+			if = {
+				limit = { has_variable = ichnussa_coast_buyer }
+				var:ichnussa_coast_buyer = {
+					trigger_event = { id = ichnussa.22 }
+				}
+				remove_variable = ichnussa_coast_buyer
+			}
+		}
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+# The coast is ours
+ichnussa.21 = {
+	type = country_event
+	title = ichnussa.21.t
+	desc = ichnussa.21.desc
+	picture = trade_port
+
+	option = {
+		name = ichnussa.21.a
+		remove_variable = ichnussa_coast_offer_pending
+	}
+}
+
+# The offer is refused
+ichnussa.22 = {
+	type = country_event
+	title = ichnussa.22.t
+	desc = ichnussa.22.desc
+	picture = council_country
+
+	option = {
+		name = ichnussa.22.a
+		remove_variable = ichnussa_coast_offer_pending
+	}
+}

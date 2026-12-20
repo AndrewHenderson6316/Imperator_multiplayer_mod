@@ -1,0 +1,10 @@
+﻿# Kshaharata: the rising houses
+kshaharata_rival_house_l = {
+	value = -30
+	months = 9999
+}
+
+kshaharata_pushed_aside_l = {
+	value = -20
+	months = 120
+}

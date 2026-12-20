@@ -1,0 +1,411 @@
+﻿namespace = kshaharata
+
+# The Junagadh Inscription
+kshaharata.1 = {
+	type = country_event
+	title = kshaharata.1.t
+	desc = kshaharata.1.desc
+	picture = great_work_celebration
+
+	option = {
+		name = kshaharata.1.a
+		set_variable = kshaharata_sanskrit
+		add_stability = -5
+		add_country_modifier = {
+			name = kshaharata_sanskrit_patrons
+			duration = -1
+		}
+	}
+
+	option = {
+		name = kshaharata.1.b
+		set_variable = kshaharata_saka_ways
+		add_country_modifier = {
+			name = kshaharata_saka_ways
+			duration = -1
+		}
+	}
+}
+
+# A new house rises: dispatcher
+kshaharata.10 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		tag = KHR
+		NOT = { has_variable = kshaharata_council }
+	}
+
+	immediate = {
+		if = {
+			limit = { var:kshaharata_house_count = 1 }
+			trigger_event = { id = kshaharata.11 }
+		}
+		else_if = {
+			limit = { var:kshaharata_house_count = 2 }
+			trigger_event = { id = kshaharata.12 }
+		}
+	}
+}
+
+# A new house rises: kardamaka
+kshaharata.11 = {
+	type = country_event
+	title = kshaharata.11.t
+	desc = kshaharata.11.desc
+	picture = throneroom
+
+	left_portrait = current_ruler
+	right_portrait = scope:kshaharata_new_head
+
+	immediate = {
+		current_ruler = { save_scope_as = kshaharata_old_ruler }
+		hidden_effect = {
+			create_character = {
+				first_name = "Chastana"
+				family_name = "Kardamaka"
+				culture = root.culture
+				religion = root.religion
+				female = no
+				age = 40
+				no_traits = yes
+				add_martial = 6
+				add_finesse = 6
+				add_charisma = 6
+				add_zeal = 4
+				add_trait = ambitious
+				save_scope_as = kshaharata_new_head
+			}
+			create_family = scope:kshaharata_new_head
+			scope:kshaharata_new_head.family = {
+				add_prestige = {
+					value = scope:kshaharata_old_ruler.family.prestige
+				}
+			}
+			while = {
+				count = 2
+				create_character = {
+					culture = root.culture
+					religion = root.religion
+					female = no
+					age = { 16 24 }
+					save_scope_as = kshaharata_new_kin
+				}
+				scope:kshaharata_new_kin = {
+					set_family = scope:kshaharata_new_head.family
+					adapt_family_name = yes
+				}
+			}
+			scope:kshaharata_new_head = {
+				grant_bloodline_to_descendants_effect = { BLOODLINE = kshaharata_house_kardamaka }
+			}
+			every_character = {
+				limit = {
+					has_same_family = scope:kshaharata_new_head
+				}
+				force_add_trait = kshaharata_house_kardamaka
+			}
+			change_variable = {
+				name = kshaharata_house_count
+				add = 1
+			}
+		}
+	}
+
+	option = {
+		name = kshaharata.11.a
+		custom_tooltip = kshaharata_new_house_rules_tt
+		hidden_effect = {
+			every_character = {
+				limit = {
+					has_same_family = scope:kshaharata_old_ruler
+				}
+				add_loyalty = kshaharata_pushed_aside_l
+			}
+		}
+		custom_tooltip = kshaharata_old_house_pushed_tt
+		remove_country_modifier = kshaharata_rule_kshaharata
+		remove_variable = kshaharata_ruling_kshaharata
+		remove_country_modifier = kshaharata_rule_kardamaka
+		remove_variable = kshaharata_ruling_kardamaka
+		remove_country_modifier = kshaharata_rule_rudrasimha
+		remove_variable = kshaharata_ruling_rudrasimha
+		set_variable = kshaharata_ruling_kardamaka
+		add_country_modifier = {
+			name = kshaharata_rule_kardamaka
+			duration = -1
+		}
+		set_as_ruler = scope:kshaharata_new_head
+		kshaharata_schedule_next_house_effect = yes
+	}
+
+	option = {
+		name = kshaharata.11.b
+		add_stability = -10
+		custom_tooltip = kshaharata_rival_house_tt
+		hidden_effect = {
+			every_character = {
+				limit = {
+					has_same_family = scope:kshaharata_new_head
+				}
+				add_loyalty = kshaharata_rival_house_l
+			}
+		}
+		add_country_modifier = {
+			name = kshaharata_rival_house
+			duration = -1
+		}
+		set_variable = kshaharata_rival_active
+		hidden_effect = {
+			trigger_event = {
+				id = kshaharata.21
+				days = 30
+			}
+		}
+		kshaharata_schedule_next_house_effect = yes
+	}
+}
+
+# A new house rises: rudrasimha
+kshaharata.12 = {
+	type = country_event
+	title = kshaharata.12.t
+	desc = kshaharata.12.desc
+	picture = throneroom
+
+	left_portrait = current_ruler
+	right_portrait = scope:kshaharata_new_head
+
+	immediate = {
+		current_ruler = { save_scope_as = kshaharata_old_ruler }
+		hidden_effect = {
+			create_character = {
+				first_name = "Rudrasimha"
+				family_name = "Rudrasimha"
+				culture = root.culture
+				religion = root.religion
+				female = no
+				age = 38
+				no_traits = yes
+				add_martial = 6
+				add_finesse = 6
+				add_charisma = 6
+				add_zeal = 4
+				add_trait = ambitious
+				save_scope_as = kshaharata_new_head
+			}
+			create_family = scope:kshaharata_new_head
+			scope:kshaharata_new_head.family = {
+				add_prestige = {
+					value = scope:kshaharata_old_ruler.family.prestige
+				}
+			}
+			while = {
+				count = 2
+				create_character = {
+					culture = root.culture
+					religion = root.religion
+					female = no
+					age = { 16 24 }
+					save_scope_as = kshaharata_new_kin
+				}
+				scope:kshaharata_new_kin = {
+					set_family = scope:kshaharata_new_head.family
+					adapt_family_name = yes
+				}
+			}
+			scope:kshaharata_new_head = {
+				grant_bloodline_to_descendants_effect = { BLOODLINE = kshaharata_house_rudrasimha }
+			}
+			every_character = {
+				limit = {
+					has_same_family = scope:kshaharata_new_head
+				}
+				force_add_trait = kshaharata_house_rudrasimha
+			}
+			change_variable = {
+				name = kshaharata_house_count
+				add = 1
+			}
+		}
+	}
+
+	option = {
+		name = kshaharata.12.a
+		custom_tooltip = kshaharata_new_house_rules_tt
+		hidden_effect = {
+			every_character = {
+				limit = {
+					has_same_family = scope:kshaharata_old_ruler
+				}
+				add_loyalty = kshaharata_pushed_aside_l
+			}
+		}
+		custom_tooltip = kshaharata_old_house_pushed_tt
+		remove_country_modifier = kshaharata_rule_kshaharata
+		remove_variable = kshaharata_ruling_kshaharata
+		remove_country_modifier = kshaharata_rule_kardamaka
+		remove_variable = kshaharata_ruling_kardamaka
+		remove_country_modifier = kshaharata_rule_rudrasimha
+		remove_variable = kshaharata_ruling_rudrasimha
+		set_variable = kshaharata_ruling_rudrasimha
+		add_country_modifier = {
+			name = kshaharata_rule_rudrasimha
+			duration = -1
+		}
+		set_as_ruler = scope:kshaharata_new_head
+		kshaharata_schedule_next_house_effect = yes
+	}
+
+	option = {
+		name = kshaharata.12.b
+		add_stability = -10
+		custom_tooltip = kshaharata_rival_house_tt
+		hidden_effect = {
+			every_character = {
+				limit = {
+					has_same_family = scope:kshaharata_new_head
+				}
+				add_loyalty = kshaharata_rival_house_l
+			}
+		}
+		add_country_modifier = {
+			name = kshaharata_rival_house
+			duration = -1
+		}
+		set_variable = kshaharata_rival_active
+		hidden_effect = {
+			trigger_event = {
+				id = kshaharata.21
+				days = 30
+			}
+		}
+		kshaharata_schedule_next_house_effect = yes
+	}
+}
+
+# The ruler changes: does the ruling house still hold the throne?
+kshaharata.20 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		tag = KHR
+		NOT = { has_variable = kshaharata_council }
+	}
+
+	immediate = {
+		if = {
+			limit = { has_variable = kshaharata_ruling_kshaharata }
+			if = {
+				limit = {
+					current_ruler = { has_trait = kshaharata_house_kshaharata }
+				}
+				if = {
+					limit = { NOT = { has_country_modifier = kshaharata_rule_kshaharata } }
+					add_country_modifier = {
+						name = kshaharata_rule_kshaharata
+						duration = -1
+					}
+					trigger_event = { id = kshaharata.22 }
+				}
+			}
+			else_if = {
+				limit = { has_country_modifier = kshaharata_rule_kshaharata }
+				remove_country_modifier = kshaharata_rule_kshaharata
+				trigger_event = { id = kshaharata.23 }
+			}
+		}
+		if = {
+			limit = { has_variable = kshaharata_ruling_kardamaka }
+			if = {
+				limit = {
+					current_ruler = { has_trait = kshaharata_house_kardamaka }
+				}
+				if = {
+					limit = { NOT = { has_country_modifier = kshaharata_rule_kardamaka } }
+					add_country_modifier = {
+						name = kshaharata_rule_kardamaka
+						duration = -1
+					}
+					trigger_event = { id = kshaharata.22 }
+				}
+			}
+			else_if = {
+				limit = { has_country_modifier = kshaharata_rule_kardamaka }
+				remove_country_modifier = kshaharata_rule_kardamaka
+				trigger_event = { id = kshaharata.23 }
+			}
+		}
+		if = {
+			limit = { has_variable = kshaharata_ruling_rudrasimha }
+			if = {
+				limit = {
+					current_ruler = { has_trait = kshaharata_house_rudrasimha }
+				}
+				if = {
+					limit = { NOT = { has_country_modifier = kshaharata_rule_rudrasimha } }
+					add_country_modifier = {
+						name = kshaharata_rule_rudrasimha
+						duration = -1
+					}
+					trigger_event = { id = kshaharata.22 }
+				}
+			}
+			else_if = {
+				limit = { has_country_modifier = kshaharata_rule_rudrasimha }
+				remove_country_modifier = kshaharata_rule_rudrasimha
+				trigger_event = { id = kshaharata.23 }
+			}
+		}
+	}
+}
+
+# The rival house: monthly check for civil war
+kshaharata.21 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		has_variable = kshaharata_rival_active
+	}
+
+	immediate = {
+		if = {
+			limit = { has_civil_war = yes }
+			remove_country_modifier = kshaharata_rival_house
+			remove_variable = kshaharata_rival_active
+		}
+		else = {
+			trigger_event = {
+				id = kshaharata.21
+				days = 30
+			}
+		}
+	}
+}
+
+# The ruling house returns to the throne
+kshaharata.22 = {
+	type = country_event
+	title = kshaharata.22.t
+	desc = kshaharata.22.desc
+	picture = throneroom
+
+	option = {
+		name = kshaharata.22.a
+	}
+}
+
+# The throne passes out of the ruling house
+kshaharata.23 = {
+	type = country_event
+	title = kshaharata.23.t
+	desc = kshaharata.23.desc
+	picture = throneroom
+
+	option = {
+		name = kshaharata.23.a
+	}
+}

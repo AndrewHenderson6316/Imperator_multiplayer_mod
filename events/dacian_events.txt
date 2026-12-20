@@ -1,0 +1,85 @@
+﻿namespace = dacian
+
+# Banna: the Draco
+dacian.1 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		tag = BNA
+	}
+
+	immediate = {
+		if = {
+			limit = { war = yes }
+			if = {
+				limit = { NOT = { has_country_modifier = banna_draco_howls } }
+				add_country_modifier = {
+					name = banna_draco_howls
+					duration = -1
+				}
+			}
+			if = {
+				limit = { has_country_modifier = banna_restless_host }
+				remove_country_modifier = banna_restless_host
+			}
+		}
+		else = {
+			if = {
+				limit = { NOT = { has_country_modifier = banna_restless_host } }
+				add_country_modifier = {
+					name = banna_restless_host
+					duration = -1
+				}
+			}
+			if = {
+				limit = { has_country_modifier = banna_draco_howls }
+				remove_country_modifier = banna_draco_howls
+			}
+		}
+		trigger_event = { id = dacian.1 days = 30 }
+	}
+}
+
+# Zalmoxia: every new ruler has the Immortal Soul
+dacian.2 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		tag = ZLM
+		current_ruler = {
+			NOT = { has_trait = zalmoxia_immortal_soul }
+		}
+	}
+
+	immediate = {
+		current_ruler = {
+			add_trait = zalmoxia_immortal_soul
+		}
+	}
+}
+
+# Pythagoreia: the Brotherhood or the City
+dacian.3 = {
+	type = country_event
+	title = "dacian.3.t"
+	desc = "dacian.3.desc"
+	picture = greek_philosophers
+
+	option = {
+		name = "dacian.3.a"
+		add_country_modifier = {
+			name = pythagoreia_brotherhood
+			duration = -1
+		}
+	}
+
+	option = {
+		name = "dacian.3.b"
+		add_country_modifier = {
+			name = pythagoreia_open_teachings
+			duration = -1
+		}
+	}
+}

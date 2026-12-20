@@ -1,0 +1,105 @@
+﻿country_decisions = {
+
+	# Form Emesa (tier 1)
+	form_emesa = {
+
+		potential = {
+			num_of_cities >= 1
+			NOT = { tag = EMS }
+			country_culture_group = south_levantine
+			NOR = {
+				is_tier_1_formable_trigger = yes
+				is_tier_2_formable_trigger = yes
+				is_endgame_tag_trigger = yes
+			}
+			OR = {
+				tag = SKN
+				any_owned_province = {
+					is_in_area = apamene_area
+				}
+			}
+		}
+
+		highlight = {
+			scope:province = {
+				is_in_area = apamene_area
+			}
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = formable_not_emesa_exists
+				NOT = {
+					any_country = {
+						tag = EMS
+					}
+				}
+			}
+			can_form_nation_trigger = yes
+			owns = 774
+			owns_or_subject_owns_area = apamene_area
+		}
+
+		effect = {
+			custom_tooltip = "tier_1_formable_tooltip"
+			change_country_name = "EMESA_NAME"
+			hidden_effect = {
+				change_country_adjective = "EMESA_ADJECTIVE"
+				change_country_color = "emesa_color"
+				change_country_flag = EMESA_FLAG
+				change_country_tag = EMS
+			}
+			set_country_heritage = emesa_heritage
+			if = {
+				limit = { NOT = { government = theocratic_monarchy } }
+				custom_tooltip = emesa_theocracy_tt
+				hidden_effect = {
+					change_government = theocratic_monarchy
+					switch_government_type_event_clearup_effect = yes
+				}
+			}
+			else = {
+				add_political_influence = 150
+			}
+			custom_tooltip = emesa_capital_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { capital_scope = { province_id = 774 } } }
+					set_capital = 774
+				}
+				p:774.state = {
+					set_state_capital = 774
+				}
+			}
+			p:774 = {
+				establish_city_effect = yes
+				if = {
+					limit = { root = { is_tribal = yes } }
+					capital_formable_tribal_effect = yes
+					formable_capital_modifier_tribal_effect = yes
+				}
+				else = {
+					capital_formable_small_effect = yes
+					formable_capital_modifier_normal_effect = yes
+				}
+			}
+			add_2_free_province_investments = yes
+			current_ruler = {
+				add_trait = emesa_priest_king
+			}
+			add_deity_to_pantheon = {
+				deity = deity:omen_elagabal
+			}
+
+			custom_tooltip = "form_emesa_claims_tooltip"
+			hidden_effect = {
+				area:palmyra_area = { formable_area_province_effect = yes }
+				area:syria_coele_area = { formable_area_province_effect = yes }
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

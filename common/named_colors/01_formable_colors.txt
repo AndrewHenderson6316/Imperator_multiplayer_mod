@@ -1,0 +1,84 @@
+﻿colors = {
+	portucale_color = rgb { 32 96 150 }
+
+	saka_madyes_color = rgb { 140 45 35 }
+
+	barcino_color = rgb { 50 70 120 }
+
+	toletum_color = rgb { 55 105 70 }
+
+	tolosa_color = rgb { 180 140 55 }
+
+	lesbian_league_color = rgb { 120 80 160 }
+
+	celtica_color = rgb { 95 110 60 }
+
+	corineia_color = rgb { 80 120 160 }
+
+	troia_nova_color = rgb { 140 35 55 }
+
+	cymru_color = rgb { 30 95 55 }
+
+	hyperborea_color = rgb { 35 55 85 }
+
+	qart_hadasht_color = rgb { 105 68 40 }
+
+	gallaecia_sueva_color = rgb { 40 70 130 }
+
+	avar_khaganate_color = rgb { 120 30 35 }
+
+	hesperides_color = rgb { 20 95 85 }
+
+	themiscyra_color = rgb { 45 40 85 }
+
+	amazonia_color = rgb { 110 30 60 }
+
+	neustria_color = rgb { 150 120 40 }
+
+	austrasia_color = rgb { 150 30 30 }
+
+	burgundia_color = rgb { 170 30 40 }
+
+	kingdom_of_worms_color = rgb { 30 60 70 }
+
+	xiao_yuezhi_color = rgb { 70 90 140 }
+
+	alesia_color = rgb { 35 85 55 }
+
+	artemision_color = rgb { 40 175 55 }
+
+	sakastan_color = rgb { 40 105 115 }
+
+	eunus_color = rgb { 105 35 90 }
+
+	aquitaine_color = rgb { 65 115 180 }
+
+	mediolania_color = rgb { 70 110 50 }
+
+	emesa_color = rgb { 200 125 35 }
+
+	shamsighiram_color = rgb { 240 200 50 }
+	minoa_color = rgb { 120 25 35 }
+	osca_color = rgb { 30 105 100 }
+	madyan_empire_color = rgb { 115 8 12 }
+	madyan_cyaxares_color = rgb { 110 60 140 }
+	madyan_rebels_color = rgb { 95 95 90 }
+	myrmidonia_color = rgb { 70 55 40 }
+	kshaharata_color = rgb { 185 188 195 }
+	helvetia_peregrina_color = rgb { 140 45 35 }
+	noviodunon_color = rgb { 45 90 130 }
+	skenitai_color = rgb { 190 160 105 }
+	nomades_color = rgb { 140 62 32 }
+	asbystae_color = rgb { 38 44 82 }
+	ichnussa_color = rgb { 50 62 110 }
+	calliste_color = rgb { 95 30 25 }
+	danaoi_color = rgb { 45 75 140 }
+	myrina_color = rgb { 150 30 60 }
+	sacrani_color = rgb { 150 35 35 }
+	enetike_color = rgb { 200 185 150 }
+	brutia_color = rgb { 95 35 100 }
+	carteia_color = rgb { 175 55 45 }
+	nova_roma_color = rgb { 120 40 110 }
+	imperium_romaniae_color = rgb { 140 25 45 }
+	taprobane_color = rgb { 205 155 60 }
+}

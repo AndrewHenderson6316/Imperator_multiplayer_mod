@@ -1,0 +1,68 @@
+﻿namespace = venedia
+
+# Fire once the country has a culture from outside the Illyrian group
+venedia.1 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		tag = VDA
+		NOT = { has_variable = venedia_choice_made }
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				any_country_culture = {
+					NOT = { this.culture.culture_group = root.culture.culture_group }
+				}
+			}
+			trigger_event = { id = venedia.2 }
+		}
+		else = {
+			trigger_event = { id = venedia.1 days = 90 }
+		}
+	}
+}
+
+# Neither German nor Sarmatian
+venedia.2 = {
+	type = country_event
+	title = "venedia.2.t"
+	desc = "venedia.2.desc"
+	picture = council_country
+
+	immediate = {
+		set_variable = venedia_choice_made
+		ordered_country_culture = {
+			limit = {
+				NOT = { this.culture.culture_group = root.culture.culture_group }
+			}
+			order_by = country_culture_pop_count
+			save_scope_as = venedia_largest_culture
+		}
+	}
+
+	option = {
+		name = "venedia.2.a"
+		custom_tooltip = venedia_switch_tt
+		hidden_effect = {
+			scope:venedia_largest_culture = {
+				set_country_culture_right = nobles
+			}
+		}
+		set_primary_culture_cleanup_effect = {
+			NEW_PRIMARY_CULTURE = scope:venedia_largest_culture.culture
+			MAKE_OLD_CULTURE_INTEGRATED = yes
+		}
+		current_ruler = {
+			set_culture = scope:venedia_largest_culture.culture
+		}
+		add_stability = 5
+	}
+
+	option = {
+		name = "venedia.2.b"
+		add_stability = 5
+	}
+}

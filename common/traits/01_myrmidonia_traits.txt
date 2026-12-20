@@ -1,0 +1,9 @@
+﻿# Myrmidonia: the bloodline of Aiakos, Peleus and Achilles
+blood_of_aiakos = {
+	type = status
+	prominence = 10
+	unit = {
+		heavy_infantry_offensive = 0.1
+		heavy_infantry_morale = 0.1
+	}
+}

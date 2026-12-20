@@ -1,0 +1,29 @@
+﻿country_decisions = {
+
+	# Burn the Granaries
+	alesia_burn_the_granaries = {
+
+		potential = {
+			tag = ALS
+		}
+
+		allow = {
+			war = yes
+			custom_tooltip = {
+				text = alesia_granaries_active_tt
+				NOT = { has_country_modifier = alesia_burned_granaries }
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = alesia_burned_granaries
+				duration = 1825
+			}
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+}

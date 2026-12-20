@@ -1,0 +1,90 @@
+﻿country_decisions = {
+
+	# Form the Madyan Empire (endgame)
+	form_madyan_empire = {
+
+		potential = {
+			tag = MDY
+		}
+
+		highlight = {
+			scope:province = {
+				OR = {
+					is_in_region = albania_region
+					is_in_region = armenia_region
+					is_in_region = colchis_region
+					is_in_region = media_region
+					is_in_region = cappadocia_pontica_region
+					is_in_region = cappadocia_region
+				}
+			}
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = formable_not_madyan_empire_exists
+				NOT = {
+					any_country = {
+						tag = MDE
+					}
+				}
+			}
+			can_form_nation_trigger = yes
+			owns_or_subject_owns_region = albania_region
+			owns_or_subject_owns_region = armenia_region
+			owns_or_subject_owns_region = colchis_region
+			owns_or_subject_owns_region = media_region
+			owns_or_subject_owns_region = cappadocia_pontica_region
+			owns_or_subject_owns_region = cappadocia_region
+		}
+
+		effect = {
+			custom_tooltip = "tier_3_formable_tooltip"
+			change_country_name = "MADYAN_EMPIRE_NAME"
+			hidden_effect = {
+				change_country_adjective = "MADYAN_EMPIRE_ADJECTIVE"
+				change_country_color = "madyan_empire_color"
+				change_country_flag = MADYAN_EMPIRE_FLAG
+				change_country_tag = MDE
+			}
+			capital_scope = {
+				establish_city_effect = yes
+				capital_formable_large_effect = yes
+				formable_capital_modifier_large_effect = yes
+			}
+			add_country_modifier = {
+				name = formable_country_huge_modifier
+				duration = 7300
+			}
+			add_5_free_province_investments = yes
+
+			set_variable = madyan_dominion_active
+			add_country_modifier = {
+				name = madyan_twenty_eight_years
+				duration = 10220
+			}
+			custom_tooltip = madyan_pillars_tt
+
+			custom_tooltip = "form_madyan_empire_claims_tooltip"
+			hidden_effect = {
+				region:assyria_region = { formable_region_province_effect = yes }
+				region:mesopotamia_region = { formable_region_province_effect = yes }
+				region:syria_region = { formable_region_province_effect = yes }
+				region:palestine_region = { formable_region_province_effect = yes }
+				region:lower_egypt_region = { formable_region_province_effect = yes }
+			}
+
+			custom_tooltip = madyan_government_choice_tt
+			hidden_effect = {
+				trigger_event = { id = madyan.5 }
+				trigger_event = { id = madyan.2 days = 9125 }
+				trigger_event = { id = madyan.3 days = 9855 }
+				trigger_event = { id = madyan.4 days = 10220 }
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

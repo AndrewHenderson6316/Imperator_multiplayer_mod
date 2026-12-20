@@ -1,0 +1,133 @@
+﻿country_decisions = {
+
+	# Form the Costoboci (migration, untiered)
+	form_costoboci = {
+
+		potential = {
+			num_of_cities >= 1
+			NOT = { tag = CSB }
+			country_culture_group = dacia_group
+			NOR = {
+				is_tier_1_formable_trigger = yes
+				is_tier_2_formable_trigger = yes
+				is_endgame_tag_trigger = yes
+			}
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = formable_not_costoboci_exists
+				NOT = {
+					any_country = {
+						tag = CSB
+					}
+				}
+			}
+			can_form_nation_trigger = yes
+			trigger_if = {
+				limit = { primary_culture = getian }
+				custom_tooltip = {
+					text = costoboci_culture_getian_tt
+					any_owned_province = {
+						count >= 16
+						dominant_province_culture = getian
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = { primary_culture = buridavensi }
+				custom_tooltip = {
+					text = costoboci_culture_buridavensi_tt
+					any_owned_province = {
+						count >= 10
+						dominant_province_culture = buridavensi
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = { primary_culture = caucoensi }
+				custom_tooltip = {
+					text = costoboci_culture_caucoensi_tt
+					any_owned_province = {
+						count >= 9
+						dominant_province_culture = caucoensi
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = { primary_culture = biephi }
+				custom_tooltip = {
+					text = costoboci_culture_biephi_tt
+					any_owned_province = {
+						count >= 8
+						dominant_province_culture = biephi
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = { primary_culture = costoboci }
+				custom_tooltip = {
+					text = costoboci_culture_costoboci_tt
+					any_owned_province = {
+						count >= 6
+						dominant_province_culture = costoboci
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = { primary_culture = dacian }
+				custom_tooltip = {
+					text = costoboci_culture_dacian_tt
+					any_owned_province = {
+						count >= 5
+						dominant_province_culture = dacian
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = { primary_culture = ratacensi }
+				custom_tooltip = {
+					text = costoboci_culture_ratacensi_tt
+					any_owned_province = {
+						count >= 4
+						dominant_province_culture = ratacensi
+					}
+				}
+			}
+			trigger_else = {
+				custom_tooltip = {
+					text = costoboci_culture_other_tt
+					any_owned_province = {
+						count >= 3
+						dominant_province_culture = root.culture
+					}
+				}
+			}
+		}
+
+		effect = {
+			custom_tooltip = migration_formable_tooltip
+			change_country_name = "COSTOBOCI_NAME"
+			hidden_effect = {
+				change_country_adjective = "COSTOBOCI_ADJECTIVE"
+				change_country_color = "costoboci_color"
+				change_country_flag = COSTOBOCI_FLAG
+				change_country_tag = CSB
+			}
+			custom_tooltip = helvetia_peregrina_heritage_kept_tt
+			if = {
+				limit = { NOT = { government = tribal_chiefdom } }
+				change_government = tribal_chiefdom
+				switch_government_type_event_clearup_effect = yes
+			}
+			add_country_modifier = {
+				name = costoboci_road_to_eleusis
+				duration = 3650
+			}
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+}

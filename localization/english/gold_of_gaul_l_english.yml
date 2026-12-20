@@ -1,0 +1,24 @@
+﻿l_english:
+ # The Pits of Carasa
+ carasa_gold_pits_decision:0 "Open the Pits of Carasa"
+ carasa_gold_pits_decision_desc:0 "The Tarbelli held the richest gold workings in all the lands between the Garumna and the Pyrenees. Their miners did not need deep shafts: in pits dug barely below the surface they found lumps of gold large enough to fill a man's fist, so pure they needed almost no refining. The rest came up as gold dust and small nuggets. Whoever holds Carasa can put these pits to proper work."
+ carasa_gold_pits_mine_tt:0 "#Y Carasa#! has a #Y Mine#!."
+ carasa_gold_pits_slaves_tt:0 "Up to #Y 2#! slaves are sent from our capital to work the pits of #Y Carasa#!."
+ carasa_fist_sized_gold:0 "Gold the Size of a Fist"
+ carasa_fist_sized_gold_desc:0 "In the shallow pits around Carasa, miners still turn up lumps of gold as large as a closed hand."
+
+ # The Sacred Lakes of Tolosa
+ plunder_sacred_lakes_of_tolosa:0 "Drag the Sacred Lakes of Tolosa"
+ plunder_sacred_lakes_of_tolosa_desc:0 "For generations the Volcae Tectosages have given their gold and silver to the gods, laying it in sacred enclosures and sinking it in the lakes around Tolosa, where no one dares to touch it. Some say part of it was taken from Delphi itself. The treasure is said to be worth fifteen thousand talents. It could be ours, if we are willing to take what was given to the gods.\n\nThe Romans have a saying for wealth that destroys whoever holds it: #Y Aurum Tolosanum#!, the gold of Tolosa."
+ aurum_tolosanum_arausio_tt:0 "#R The Shadow of Arausio:#! for the next #Y 20#! years, our armies fight under the curse. #R -15% Land Morale#! for every army we field, until the curse ends."
+ aurum_tolosanum_caravan_tt:0 "#R Within a few months, part of the gold will vanish on the road from Tolosa.#!"
+ aurum_tolosanum_curse:0 "Aurum Tolosanum"
+ aurum_tolosanum_curse_desc:0 "We have dragged the gods' gold from the lakes of Tolosa. The priests say the gods do not forget, and our soldiers whisper of the armies that will be destroyed for it."
+ tolosa_desecrated_lakes:0 "The Drained Lakes"
+ tolosa_desecrated_lakes_desc:0 "The sacred lakes of Tolosa have been dragged and emptied. The people here will not forgive it soon."
+
+ # Events
+ gold_of_gaul.1.t:0 "The Caravan Vanishes"
+ gold_of_gaul.1.desc:0 "The gold of Tolosa never arrived whole. Somewhere on the road, a large part of the treasure disappeared, along with the men guarding it. Some blame bandits, some blame our own officers, and some say quietly that the gods have simply taken back what was theirs. Whatever the truth, the people are already asking who profits."
+ gold_of_gaul.1.a:0 "Write it off. The gods have taken their share."
+ gold_of_gaul.1.b:0 "Hunt down the thieves, whatever it costs."

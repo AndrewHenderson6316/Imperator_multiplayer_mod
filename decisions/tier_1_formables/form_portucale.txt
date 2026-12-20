@@ -1,0 +1,145 @@
+﻿country_decisions = {
+
+	# Form Portucale
+	form_portucale = {
+
+		potential = {
+			num_of_cities >= 1
+			NOT = { tag = PCL }
+			capital_scope = {
+				OR = {
+					is_in_region = lusitania_region
+					is_in_area = couneia_area
+					is_in_area = callaecia_meridionalis_area
+				}
+			}
+			# The AI only sees it once it is big enough to plausibly qualify
+			OR = {
+				is_ai = no
+				num_of_cities >= 15
+			}
+			NOR = {
+				is_tier_1_formable_trigger = yes
+				is_tier_2_formable_trigger = yes
+				is_endgame_tag_trigger = yes
+			}
+		}
+
+		highlight = {
+			scope:province = {
+				OR = {
+					province_id = 1051	# Bracara Augusta
+					province_id = 1289	# Tongobriga
+					province_id = 1291	# Langobriga
+					province_id = 1293	# Aeminium
+					province_id = 1294	# Conimbriga
+					province_id = 1297	# Collippo
+					province_id = 1316	# Eburobrittium
+					province_id = 1319	# Olisipo
+					province_id = 1318	# Barbarion
+					province_id = 1321	# Caetobriga
+					province_id = 1322	# Salacia
+					province_id = 1324	# Mirobriga Couneia
+					province_id = 1330	# Patulus Portus
+					province_id = 1336	# Mirobigensia
+					province_id = 1333	# Portus Cibilis
+				}
+			}
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = formable_not_portucale_exists
+				NOT = {
+					any_country = {
+						tag = PCL
+					}
+				}
+			}
+			can_form_nation_trigger = yes
+			owns_or_subject_owns = 1051
+			owns_or_subject_owns = 1289
+			owns_or_subject_owns = 1291
+			owns_or_subject_owns = 1293
+			owns_or_subject_owns = 1294
+			owns_or_subject_owns = 1297
+			owns_or_subject_owns = 1316
+			owns_or_subject_owns = 1319
+			owns_or_subject_owns = 1318
+			owns_or_subject_owns = 1321
+			owns_or_subject_owns = 1322
+			owns_or_subject_owns = 1324
+			owns_or_subject_owns = 1330
+			owns_or_subject_owns = 1336
+			owns_or_subject_owns = 1333
+			custom_tooltip = {
+				text = portucale_capital_on_coast_tt
+				capital_scope = {
+					OR = {
+						province_id = 1051
+						province_id = 1289
+						province_id = 1291
+						province_id = 1293
+						province_id = 1294
+						province_id = 1297
+						province_id = 1316
+						province_id = 1319
+						province_id = 1318
+						province_id = 1321
+						province_id = 1322
+						province_id = 1324
+						province_id = 1330
+						province_id = 1336
+						province_id = 1333
+					}
+				}
+			}
+		}
+
+		effect = {
+			custom_tooltip = "tier_1_formable_tooltip"
+			change_country_name = "PORTUCALE_NAME"
+			if = {
+				limit = { is_tribal = yes }
+				add_country_modifier = {
+					name = civilized_tribe
+					duration = 5475
+				}
+				change_government = tribal_federation
+				switch_government_type_event_clearup_effect = yes
+			}
+			hidden_effect = {
+				change_country_adjective = "PORTUCALE_ADJECTIVE"
+				change_country_color = "portucale_color"
+				change_country_flag = PORTUCALE_FLAG
+				change_country_tag = PCL
+			}
+			set_country_heritage = portucale_heritage
+			capital_scope = {
+				establish_city_effect = yes
+				if = {
+					limit = { root = { is_tribal = yes } }
+					capital_formable_tribal_effect = yes
+					formable_capital_modifier_tribal_effect = yes
+				}
+				else = {
+					capital_formable_small_effect = yes
+					formable_capital_modifier_normal_effect = yes
+				}
+			}
+			add_2_free_province_investments = yes
+			custom_tooltip = "form_portucale_claims_tooltip"
+			hidden_effect = {
+				area:celticia_minoris_area = { formable_area_province_effect = yes }
+				area:celticia_maoioris_area = { formable_area_province_effect = yes }
+				area:lusitania_meridionalis_area = { formable_area_province_effect = yes }
+				area:lusitania_septentrionalis_area = { formable_area_province_effect = yes }
+				area:aebocosia_area = { formable_area_province_effect = yes }
+			}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+}

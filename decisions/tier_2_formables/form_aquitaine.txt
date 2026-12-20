@@ -1,0 +1,118 @@
+﻿country_decisions = {
+
+	# Form Aquitaine (tier 2)
+	form_aquitaine = {
+
+		potential = {
+			num_of_cities >= 1
+			NOT = { tag = AQT }
+			OR = {
+				tag = FRA
+				country_culture_group = germanic
+			}
+			OR = {
+				tag = FRA
+				is_tier_1_formable_trigger = no
+			}
+			OR = {
+				tag = FRA
+				is_tier_2_formable_trigger = no
+			}
+			is_endgame_tag_trigger = no
+			any_owned_province = {
+				OR = {
+					is_in_area = aquitania_occidentalis_area
+					is_in_area = sentonia_maioris_area
+					is_in_area = pictonia_meridionalis_area
+					is_in_area = lemovicia_area
+				}
+			}
+		}
+
+		highlight = {
+			scope:province = {
+				OR = {
+					is_in_area = aquitania_occidentalis_area
+					is_in_area = sentonia_maioris_area
+					is_in_area = pictonia_meridionalis_area
+					is_in_area = lemovicia_area
+				}
+			}
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = formable_not_aquitaine_exists
+				NOT = {
+					any_country = {
+						tag = AQT
+					}
+				}
+			}
+			can_form_nation_trigger = yes
+			owns_or_subject_owns_area = aquitania_occidentalis_area
+			owns_or_subject_owns_area = sentonia_maioris_area
+			owns_or_subject_owns_area = pictonia_meridionalis_area
+			owns_or_subject_owns_area = lemovicia_area
+		}
+
+		effect = {
+			custom_tooltip = "tier_2_formable_tooltip"
+			change_country_name = "AQUITAINE_NAME"
+			hidden_effect = {
+				change_country_adjective = "AQUITAINE_ADJECTIVE"
+				change_country_color = "aquitaine_color"
+				change_country_flag = AQUITAINE_FLAG
+				change_country_tag = AQT
+			}
+			set_country_heritage = aquitaine_heritage
+			if = {
+				limit = { is_monarchy = no }
+				custom_tooltip = aquitaine_monarchy_tt
+				hidden_effect = {
+					change_government = despotic_monarchy
+					switch_government_type_event_clearup_effect = yes
+				}
+			}
+			else = {
+				add_political_influence = 150
+			}
+			custom_tooltip = aquitaine_capital_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { owns = 2236 } }
+					p:2236 = { set_owned_by = root }
+				}
+				if = {
+					limit = { NOT = { capital_scope = { province_id = 2236 } } }
+					set_capital = 2236
+				}
+				p:2236.state = {
+					set_state_capital = 2236
+				}
+			}
+			p:2236 = {
+				capital_formable_medium_effect = yes
+				if = {
+					limit = { has_city_status = no }
+					set_city_status = city
+				}
+				else = {
+					formable_capital_modifier_normal_effect = yes
+				}
+			}
+			add_3_free_province_investments = yes
+
+			custom_tooltip = "form_aquitaine_claims_tooltip"
+			hidden_effect = {
+				region:aquitaine_region = { formable_region_province_effect = yes }
+				area:bituriga_orientalis_area = { formable_area_province_effect = yes }
+				area:bituriga_occidentalis_area = { formable_area_province_effect = yes }
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

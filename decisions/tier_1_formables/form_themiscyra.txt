@@ -1,0 +1,101 @@
+﻿country_decisions = {
+
+	# Form Themiscyra (tier 1)
+	form_themiscyra = {
+
+		potential = {
+			num_of_cities >= 1
+			NOT = { tag = THM }
+			OR = {
+				primary_culture = sarmatian
+				primary_culture = siraci
+			}
+			NOR = {
+				is_tier_1_formable_trigger = yes
+				is_tier_2_formable_trigger = yes
+				is_endgame_tag_trigger = yes
+			}
+			any_owned_province = {
+				is_in_area = paphlagonia_inferior_area
+			}
+		}
+
+		highlight = {
+			scope:province = {
+				is_in_area = paphlagonia_inferior_area
+			}
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = formable_not_themiscyra_exists
+				NOT = {
+					any_country = {
+						tag = THM
+					}
+				}
+			}
+			can_form_nation_trigger = yes
+			owns_or_subject_owns_area = paphlagonia_inferior_area
+		}
+
+		effect = {
+			custom_tooltip = "tier_1_formable_tooltip"
+			change_country_name = "THEMISCYRA_NAME"
+			if = {
+				limit = { is_tribal = yes }
+				add_country_modifier = {
+					name = civilized_tribe
+					duration = 5475
+				}
+				change_government = tribal_federation
+				switch_government_type_event_clearup_effect = yes
+			}
+			hidden_effect = {
+				change_country_adjective = "THEMISCYRA_ADJECTIVE"
+				change_country_color = "themiscyra_color"
+				change_country_flag = THEMISCYRA_FLAG
+				change_country_tag = THM
+			}
+			set_country_heritage = themiscyra_heritage
+			set_gender_equality = yes
+			custom_tooltip = themiscyra_capital_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { owns = 1806 } }
+					p:1806 = { set_owned_by = root }
+				}
+				if = {
+					limit = { NOT = { capital_scope = { province_id = 1806 } } }
+					set_capital = 1806
+				}
+				p:1806.state = {
+					set_state_capital = 1806
+				}
+			}
+			p:1806 = {
+				establish_city_effect = yes
+				if = {
+					limit = { root = { is_tribal = yes } }
+					capital_formable_tribal_effect = yes
+					formable_capital_modifier_tribal_effect = yes
+				}
+				else = {
+					capital_formable_small_effect = yes
+					formable_capital_modifier_normal_effect = yes
+				}
+			}
+			add_2_free_province_investments = yes
+
+			custom_tooltip = "form_themiscyra_claims_tooltip"
+			hidden_effect = {
+				area:pontus_area = { formable_area_province_effect = yes }
+				area:pontus_colopene_area = { formable_area_province_effect = yes }
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

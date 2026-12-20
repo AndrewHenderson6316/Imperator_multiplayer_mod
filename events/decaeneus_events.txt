@@ -1,0 +1,167 @@
+﻿namespace = decaeneus
+
+# The High Priest's Kingdom
+decaeneus.1 = {
+	type = country_event
+	title = "decaeneus.1.t"
+	desc = "decaeneus.1.desc"
+	picture = religious_rite
+
+	immediate = {
+		if = {
+			limit = { NOT = { has_variable = decaeneus_char } }
+			create_character = {
+				first_name = "Decaeneus"
+				female = no
+				age = 50
+				culture = root.culture
+				religion = root.religion
+				no_traits = yes
+				save_scope_as = decaeneus_scope
+			}
+			scope:decaeneus_scope = {
+				add_zeal = 8
+				add_trait = pious
+			}
+			set_variable = {
+				name = decaeneus_char
+				value = scope:decaeneus_scope
+			}
+		}
+		else_if = {
+			limit = { var:decaeneus_char = { is_alive = no } }
+			create_character = {
+				first_name = "Decaeneus"
+				female = no
+				age = 50
+				culture = root.culture
+				religion = root.religion
+				no_traits = yes
+				save_scope_as = decaeneus_scope
+			}
+			scope:decaeneus_scope = {
+				add_zeal = 8
+				add_trait = pious
+			}
+			set_variable = {
+				name = decaeneus_char
+				value = scope:decaeneus_scope
+			}
+		}
+	}
+
+	option = {
+		name = "decaeneus.1.a"
+		custom_tooltip = decaeneus_throne_tt
+		hidden_effect = {
+			change_country_name = "KOGAIONON_NAME"
+				change_country_adjective = "KOGAIONON_ADJECTIVE"
+				change_country_color = "kogaionon_color"
+				change_country_flag = KOGAIONON_FLAG
+				change_country_tag = KGN
+				set_country_heritage = kogaionon_heritage
+				if = {
+					limit = { NOT = { government = theocratic_monarchy } }
+					change_government = theocratic_monarchy
+					switch_government_type_event_clearup_effect = yes
+				}
+			set_as_ruler = var:decaeneus_char
+		}
+	}
+
+	option = {
+		name = "decaeneus.1.b"
+		custom_tooltip = decaeneus_refuse_tt
+		set_variable = decaeneus_civil_war
+		start_civil_war = var:decaeneus_char
+		hidden_effect = {
+			trigger_event = { id = decaeneus.2 days = 1 }
+		}
+	}
+}
+
+# The rebels take the name of the holy mountain
+decaeneus.2 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = {
+				var:decaeneus_char = {
+					is_alive = yes
+					employer = { NOT = { this = root } }
+				}
+			}
+			var:decaeneus_char.employer = {
+				change_country_name = "KOGAIONON_NAME"
+				change_country_adjective = "KOGAIONON_ADJECTIVE"
+				change_country_color = "kogaionon_color"
+				change_country_flag = KOGAIONON_FLAG
+				change_country_tag = KGN
+				set_country_heritage = kogaionon_heritage
+				if = {
+					limit = { NOT = { government = theocratic_monarchy } }
+					change_government = theocratic_monarchy
+					switch_government_type_event_clearup_effect = yes
+				}
+			}
+		}
+	}
+}
+
+# Burebista's Peace
+decaeneus.3 = {
+	type = country_event
+	title = "decaeneus.3.t"
+	desc = "decaeneus.3.desc"
+	picture = war_council
+
+	trigger = {
+		has_variable = decaeneus_civil_war
+	}
+
+	immediate = {
+		remove_variable = decaeneus_civil_war
+	}
+
+	option = {
+		name = "decaeneus.3.a"
+		add_country_modifier = {
+			name = decaeneus_burebistas_peace
+			duration = -1
+		}
+		custom_tooltip = decaeneus_replant_tt
+		hidden_effect = {
+			set_variable = {
+				name = burebista_vine_step
+				value = 0
+			}
+			every_owned_province = {
+				limit = { trade_goods = grain }
+				root = {
+					change_variable = {
+						name = burebista_vine_step
+						add = 1
+					}
+					if = {
+						limit = { var:burebista_vine_step > 10 }
+						set_variable = {
+							name = burebista_vine_step
+							value = 1
+						}
+					}
+				}
+				if = {
+					limit = { root = { var:burebista_vine_step = 1 } }
+					set_trade_goods = wine
+					add_permanent_province_modifier = {
+						name = decaeneus_replanted_vines
+						duration = -1
+					}
+				}
+			}
+			remove_variable = burebista_vine_step
+		}
+	}
+}

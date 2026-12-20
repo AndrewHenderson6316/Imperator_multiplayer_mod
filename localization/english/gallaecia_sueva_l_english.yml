@@ -1,0 +1,32 @@
+﻿l_english:
+ # Strike the King's Silver
+ gsv_strike_the_kings_silver:0 "Strike the King's Silver"
+ gsv_strike_the_kings_silver_desc:0 "Barbarian chiefs melt down Roman coins or copy them. A true king strikes his own. Let our silver carry our king's name, as Rechiar's coins would one day read IUSSU RICHIARI REGES, 'by order of King Rechiar', so that every merchant from Bracara to Burdigala knows who rules here."
+ gsv_owns_precious_metals_tt:0 "We own at least one province that produces #Y Precious Metals#!."
+ gsv_kings_silver:0 "The King's Silver"
+ gsv_kings_silver_desc:0 "Our silver coins carry the name of our king, and merchants trust them across the west."
+ NICKNAME_SILVER_HAND:0 "'Silver-Hand'"
+
+ # The Correction of the Rustics
+ gsv_correction_of_the_rustics:0 "The Correction of the Rustics"
+ gsv_correction_of_the_rustics_desc:0 "Out in the hills, the country folk of Gallaecia still pour offerings into rivers and springs, light candles at stones and crossroads, and swear by gods older than any king. Martin of Braga would one day preach a famous sermon against them, On the Correction of the Rustics. Before we can rule these people, we must decide whose gods this kingdom will serve."
+ gsv_rustics_choice_tt:0 "We will choose whether to #Y correct the rustics#! in our own faith, or to take up the #Y Iberic#! or #Y Marite#! faith."
+ gallaecia_sueva.1.t:0 "The Correction of the Rustics"
+ gallaecia_sueva.1.desc:0 "The priests and nobles have gathered at Bracara to settle the matter of the gods. Some say our own faith must be carried to every village, and the shrines of the springs and crossroads torn down. Others say a king of Iberia should honour the gods of Iberia: the Iberic gods of the south and east, or the ancient Marite faith of the mountain peoples."
+ gallaecia_sueva.1.a:0 "Correct the rustics. Our faith will reach every village."
+ gallaecia_sueva.1.b:0 "Take up the Iberic faith."
+ gallaecia_sueva.1.c:0 "Take up the Marite faith."
+ gsv_correcting_the_rustics:0 "Correcting the Rustics"
+ gsv_correcting_the_rustics_desc:0 "Our priests travel from village to village, tearing down the shrines of the springs and crossroads and teaching the true faith."
+ gsv_iberic_faith:0 "Faith of the Iberians"
+ gsv_iberic_faith_desc:0 "We have taken up the gods of the Iberians, and the peoples of the south and east look on us with new respect."
+ gsv_marite_faith:0 "Faith of the Mountains"
+ gsv_marite_faith_desc:0 "We have taken up the ancient faith of the mountain peoples, and we fight in their hills as they do."
+
+ # Welcome the Britons
+ gsv_welcome_the_britons:0 "Welcome the Britons"
+ gsv_welcome_the_britons_desc:0 "Boats from the island of Britain have been landing on our north coast, carrying families who have left their homeland behind. In later centuries so many Britons would settle here that the land took their name, Britonia, and had a bishop of its own. Let us welcome them and give them land to farm."
+ gsv_britons_source_tt:0 "We are #Y allied#! with a country of the #Y Insular Celtic#! culture group, or #Y Villadonga#! has at least one #Y Insular Celtic#! pop."
+ gsv_britons_settle_tt:0 "#Y Villadonga#! is renamed #Y Britonia#!, and #Y 3 Dumnonian freemen#! settle there."
+ gsv_britons_of_britonia:0 "The Britons of Britonia"
+ gsv_britons_of_britonia_desc:0 "Settlers from Britain farm this coast and fill the ranks of its levies."

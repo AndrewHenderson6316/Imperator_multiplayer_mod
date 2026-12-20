@@ -1,0 +1,15 @@
+﻿l_english:
+ neustria_hold_marchfield:0 "Hold the Marchfield"
+ neustria_hold_marchfield_desc:0 "Every spring the Franks gather on the Field of March, as their fathers did, to show their arms before the king and to share out the plunder of the last campaign. A king who holds the Marchfield after a hard war reminds every warrior whom he fights for, and every warrior reminds the king what he is owed."
+ neustria_marchfield_cooldown_tt:0 "We have not held the #Y Marchfield#! in the last #Y 5#! years."
+ neustria_marchfield_war_tt:0 "We are #Y at war#!, or our last war ended within the last #Y 5#! years."
+ neustria_marchfield_event_tt:0 "During the gathering, a warrior will challenge the king's share of the plunder."
+ neustria_marchfield:0 "The Marchfield"
+ neustria_marchfield_desc:0 "The warriors have shown their arms before the king on the Field of March, and they march with pride."
+
+ neustria.1.t:0 "The Vase of Soissons"
+ neustria.1.desc:0 "As the plunder is laid out on the field, the king asks for one prize before the lots are drawn: a fine vessel, taken from a church, that he has promised to return. A warrior steps forward and strikes it with his axe. 'You will have nothing here but what the lot gives you!' he shouts. The field falls silent. They say that Clovis once said nothing at such a moment, and a year later, reviewing the army, found fault with that same warrior's weapons, threw his axe to the ground and split his skull as he bent to pick it up, saying: 'Remember the vase at Soissons.'"
+ neustria.1.a:0 "The warriors are right. The lot decides."
+ neustria.1.b:0 "Remember the vase at Soissons."
+ neustria_vase_of_soissons:0 "Remember the Vase"
+ neustria_vase_of_soissons_desc:0 "No warrior will defy the king again. The army obeys without question."

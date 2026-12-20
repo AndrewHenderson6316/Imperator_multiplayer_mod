@@ -1,0 +1,339 @@
+﻿country_decisions = {
+
+	# Form Ichnussa (tier 1, Asbystae)
+	form_ichnussa = {
+
+		potential = {
+			num_of_cities >= 1
+			tag = ASB
+		}
+
+		highlight = {
+			scope:province = {
+				OR = {
+					province_id = 3481
+					province_id = 3493
+					province_id = 3492
+					province_id = 3485
+				}
+			}
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = formable_not_ichnussa_exists
+				NOT = {
+					any_country = {
+						tag = ICH
+					}
+				}
+			}
+			can_form_nation_trigger = yes
+			owns_or_subject_owns = 3481
+			owns_or_subject_owns = 3493
+			owns_or_subject_owns = 3492
+			owns_or_subject_owns = 3485
+			libyan_left_africa_trigger = yes
+		}
+
+		effect = {
+			custom_tooltip = "tier_1_formable_tooltip"
+			change_country_name = "ICHNUSSA_NAME"
+			hidden_effect = {
+				change_country_adjective = "ICHNUSSA_ADJECTIVE"
+				change_country_color = "ichnussa_color"
+				change_country_flag = ICHNUSSA_FLAG
+				change_country_tag = ICH
+			}
+			custom_tooltip = helvetia_peregrina_heritage_kept_tt
+			libyan_settle_government_effect = yes
+			capital_scope = {
+				capital_formable_medium_effect = yes
+				formable_capital_modifier_normal_effect = yes
+			}
+			add_2_free_province_investments = yes
+
+			custom_tooltip = "form_ichnussa_claims_tooltip"
+			hidden_effect = {
+				area:sardinia_meridionalis = { formable_area_province_effect = yes }
+				area:sardinia_septentrionalis = { formable_area_province_effect = yes }
+			}
+
+			custom_tooltip = ichnussa_gods_choice_tt
+			hidden_effect = {
+				trigger_event = {
+					id = ichnussa.1
+					days = 1
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# Purchase the Sardinian Coast (Asbystae)
+	ichnussa_purchase_coast = {
+
+		potential = {
+			tag = ASB
+			NOT = { has_variable = libyan_purchase_made }
+			p:3481 = {
+				has_owner = yes
+				NOT = { owner = root }
+			}
+		}
+
+		highlight = {
+			scope:province = {
+				OR = {
+					province_id = 3481
+					province_id = 3493
+					province_id = 3492
+					province_id = 3485
+				}
+			}
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = ichnussa_offer_pending_tt
+				NOT = { has_variable = ichnussa_coast_offer_pending }
+				NOT = { has_variable = calliste_thera_offer_pending }
+			}
+			num_of_ports >= 1
+			treasury >= 600
+		}
+
+		effect = {
+			custom_tooltip = ichnussa_purchase_coast_tt
+			set_variable = {
+				name = ichnussa_coast_offer_pending
+				days = 90
+			}
+			hidden_effect = {
+				p:3481.owner = {
+					set_variable = {
+						name = ichnussa_coast_buyer
+						value = root
+						days = 90
+					}
+					trigger_event = { id = ichnussa.20 }
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# Temple of Sardus Pater (Nuragic path)
+	ichnussa_temple_of_sardus_pater = {
+
+		potential = {
+			tag = ICH
+			has_variable = ichnussa_nuragic_path
+			NOT = { has_variable = ichnussa_sardus_temple_built }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 3481
+			}
+		}
+
+		allow = {
+			treasury >= 500
+			religion = nuragic_pantheon
+			p:3481 = {
+				owner = root
+				great_work_locator_is_free = primary_great_work
+			}
+		}
+
+		effect = {
+			set_variable = ichnussa_sardus_temple_built
+			add_treasury = -500
+			p:3481 = {
+				begin_great_work_construction = {
+					great_work = "temple_of_sardus_pater"
+					locator = primary_great_work
+					is_ancient = yes
+				}
+			}
+			custom_tooltip = ichnussa_sardus_temple_tt
+			hidden_effect = {
+				add_deity_to_pantheon = {
+					deity = deity:omen_sardus_can
+				}
+				trigger_event = {
+					id = ichnussa.2
+					days = 3650
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# Sleep Beside the Heroes (Nuragic path)
+	ichnussa_sleep_beside_heroes = {
+
+		potential = {
+			tag = ICH
+			has_variable = ichnussa_nuragic_path
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = ichnussa_incubation_cooldown_tt
+				NOT = { has_variable = ichnussa_incubation_cooldown }
+			}
+			treasury >= 50
+		}
+
+		effect = {
+			add_treasury = -50
+			set_variable = {
+				name = ichnussa_incubation_cooldown
+				days = 1825
+			}
+			custom_tooltip = ichnussa_incubation_tt
+			hidden_effect = {
+				trigger_event = { id = ichnussa.10 }
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# Sleep on the Ancestors' Graves (Amazigh path)
+	ichnussa_sleep_on_graves = {
+
+		potential = {
+			tag = ICH
+			has_variable = ichnussa_amazigh_path
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = ichnussa_incubation_cooldown_tt
+				NOT = { has_variable = ichnussa_incubation_cooldown }
+			}
+			treasury >= 50
+		}
+
+		effect = {
+			add_treasury = -50
+			set_variable = {
+				name = ichnussa_incubation_cooldown
+				days = 1825
+			}
+			custom_tooltip = ichnussa_incubation_tt
+			hidden_effect = {
+				trigger_event = { id = ichnussa.11 }
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The Second Crossing (Amazigh path)
+	ichnussa_second_crossing = {
+
+		potential = {
+			tag = ICH
+			has_variable = ichnussa_amazigh_path
+			NOT = { has_variable = ichnussa_second_crossing_done }
+		}
+
+		allow = {
+			treasury >= 100
+			custom_tooltip = {
+				text = ichnussa_kin_remain_tt
+				any_country = {
+					country_culture_group = fezzani
+					NOT = { THIS = ROOT }
+					capital_scope = {
+						is_in_region = fezzan_region
+					}
+				}
+			}
+		}
+
+		effect = {
+			set_variable = ichnussa_second_crossing_done
+			add_treasury = -100
+			add_manpower = 5
+			custom_tooltip = ichnussa_second_crossing_tt
+			hidden_effect = {
+				capital_scope = {
+					while = {
+						count = 4
+						create_state_pop = freemen
+					}
+					while = {
+						count = 2
+						create_state_pop = tribesmen
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# Carry Gurzil to War (Amazigh path)
+	ichnussa_carry_gurzil = {
+
+		potential = {
+			tag = ICH
+			has_variable = ichnussa_amazigh_path
+		}
+
+		allow = {
+			war = yes
+			custom_tooltip = {
+				text = ichnussa_gurzil_cooldown_tt
+				NOT = { has_variable = ichnussa_gurzil_cooldown }
+			}
+		}
+
+		effect = {
+			set_variable = {
+				name = ichnussa_gurzil_cooldown
+				days = 3650
+			}
+			add_country_modifier = {
+				name = ichnussa_gurzil_carried
+				duration = 730
+			}
+			if = {
+				limit = {
+					religion = berber_religion
+					NOT = { has_deity_in_pantheon = deity:omen_gurzil }
+				}
+				custom_tooltip = ichnussa_gurzil_pantheon_tt
+				hidden_effect = {
+					add_deity_to_pantheon = {
+						deity = deity:omen_gurzil
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

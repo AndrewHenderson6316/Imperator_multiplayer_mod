@@ -1,0 +1,146 @@
+﻿l_english:
+
+ # Open the Salt Mountain of Iuvavum
+ develop_salt_mountain_iuvavum:0 "Open the Salt Mountain of Iuvavum"
+ develop_salt_mountain_iuvavum_desc:0 "Above the river near Iuvavum rises a mountain made of salt. For generations the Celts of these valleys have driven galleries deep into it, hacking out rock salt by torchlight and hauling it to the surface in leather sacks. Its salt is traded across the Alps and down the Danube. With proper shafts and enough workers, the whole mountain could be put to work."
+ develop_salt_mountain_iuvavum_trade_good_tt:0 "#Y Iuvavum#! will produce #Y Salt#!."
+ iuvavum_salt_mountain:0 "The Salt Mountain"
+ iuvavum_salt_mountain_desc:0 "Deep galleries run through the salt mountain above Iuvavum, and its rock salt is traded far beyond the Alps."
+
+ # Dig the Gold of the Norici
+ develop_gold_of_anisus:0 "Dig the Gold of the Norici"
+ develop_gold_of_anisus_desc:0 "Polybius tells of a gold find among the Norici so close to the surface that a man needed to dig only two feet to reach it, and some of the nuggets were as big as beans. When Italian prospectors joined in, so much gold flooded south that its price in Italy fell by a third within two months, until the Norici drove the outsiders away and kept the gold for themselves. Such gold lies in the hills near Anisus. We need only dig."
+ develop_gold_of_anisus_trade_good_tt:0 "#Y Anisus#! will produce #Y Precious Metals#!."
+
+ # Open the Gold Mountains of Dacia
+ develop_aurariae_dacicae:0 "Open the Gold Mountains of Dacia"
+ develop_aurariae_dacicae_desc:0 "The mountains west of the Dacian heartland are veined with gold. The Dacian kings grew rich on it, and when Rome finally conquered Dacia it made these hills a mining district of their own, the Aurariae Dacicae, and brought in miners from Dalmatia to work them. Whoever holds these mountains holds one of the richest gold fields in the world."
+ develop_aurariae_dacicae_trade_good_tt:0 "#Y Aurariae Dacicae#! will produce #Y Precious Metals#!."
+
+ # The Jet of the Northern Shore
+ develop_jet_of_derventio:0 "The Jet of the Northern Shore"
+ develop_jet_of_derventio_desc:0 "Along the cliffs of the northern shore, the sea washes black stone out of the rock: jet, light as wood and bright as glass when polished, and said to crackle with power when rubbed. Carved into beads, rings and charms, it is prized far beyond our shores. Let us gather it in earnest and set carvers to work."
+ develop_jet_of_derventio_trade_good_tt:0 "#Y Derventio#! will produce #Y Gems#!."
+
+ # The Scarlet Grain of Lusitania
+ develop_kermes_of_emerita:0 "The Scarlet Grain of Lusitania"
+ develop_kermes_of_emerita_desc:0 "On the scrub oaks of these hills lives a tiny insect that looks like a berry. Dried and crushed, it gives the finest scarlet dye in the west. Pliny counted the scarlet of Emerita among the very best, and wrote that the poor of Hispania could pay half their tribute with what they gathered. Let our people gather it for us."
+ develop_kermes_of_emerita_trade_good_tt:0 "#Y Augusta Emerita#! will produce #Y Dye#!."
+
+ # The Vermilion of Sisapo
+ develop_vermilion_of_sisapo:0 "The Vermilion of Sisapo"
+ develop_vermilion_of_sisapo_desc:0 "In the mountains of the Oretani lie the mines of Sisapo, where the earth bleeds red. Its cinnabar makes vermilion, the bright red that paints the faces of triumphant generals and the walls of the rich. Pliny wrote that almost all of Rome's vermilion came from here. Let us open the red mines."
+ develop_vermilion_of_sisapo_trade_good_tt:0 "#Y Oretum#! will produce #Y Cinnabar#!."
+
+ # The Woad of the Britons
+ develop_woad_of_the_britons:0 "The Woad of the Britons"
+ develop_woad_of_the_britons_desc:0 "Caesar wrote that all the Britons dye themselves with woad, which makes them blue and more terrifying to look at in battle. The plant grows well in these fields, and its dye is wanted for cloth as well as warriors. Let us plant it widely."
+ develop_woad_of_the_britons_trade_good_tt:0 "#Y Venta Icenorum#! will produce #Y Woad#!."
+
+ # The Oil of Baetica
+ develop_oil_of_baetica:0 "The Oil of Baetica"
+ develop_oil_of_baetica_desc:0 "The valley of the Baetis is perfect for the olive. In time its oil would fill the lamps and kitchens of Rome itself, shipped down the river in amphorae so many that their broken pieces built a whole hill, Monte Testaccio. Let us plant the groves and build the presses."
+ develop_oil_of_baetica_trade_good_tt:0 "#Y Corduba#! will produce #Y Olive Oil#!."
+
+ # The Vineyards of Chersonesos
+ develop_vineyards_of_chersonesos:0 "The Vineyards of Chersonesos"
+ develop_vineyards_of_chersonesos_desc:0 "Beyond its walls, the citizens of Chersonesos divided the land into neat plots, each with its farmhouse and its rows of vines. Their wine was shipped across the Black Sea in jars stamped with the city's name. Let the vineyards spread over the whole peninsula."
+ develop_vineyards_of_chersonesos_trade_good_tt:0 "#Y Chersonesos#! will produce #Y Wine#!."
+
+ # The Fisheries of Maeotis
+ expand_fisheries_of_maeotis:0 "The Fisheries of Maeotis"
+ expand_fisheries_of_maeotis_desc:0 "The shallow Maeotian Sea teems with fish. Strabo wrote of the great fisheries at the mouth of the Tanais and around the lake, where the catch was salted in vast quantities and shipped to the Greek cities. Let us build salting yards to match."
+ maeotis_fisheries:0 "The Fisheries of Maeotis"
+ maeotis_fisheries_desc:0 "Salting yards line the shore, and barrels of salted fish leave for the Greek cities."
+
+ # The Fish-Salting Works of Baelo
+ expand_fish_salting_of_baelo:0 "The Fish-Salting Works of Baelo"
+ expand_fish_salting_of_baelo_desc:0 "Every spring the tuna run through the strait past Baelo. Its people catch them in great nets and salt them in stone vats, and from the leftovers they make garum, the pungent fish sauce that the whole Mediterranean craves. Let us build more vats."
+ baelo_fish_salting:0 "The Fish-Salting Works"
+ baelo_fish_salting_desc:0 "Stone vats of salted tuna and garum fill the harbour of Baelo."
+
+ # The Hemp of the Scythians
+ expand_hemp_of_the_scythians:0 "The Hemp of the Scythians"
+ expand_hemp_of_the_scythians_desc:0 "Herodotus wrote that hemp grows wild and is also sown in Scythia, and that the Scythians throw its seeds on hot stones inside their felt tents and howl with joy at the vapour. The Thracians weave clothes from it that look like linen. Let us grow more."
+ scythian_hemp_fields:0 "The Hemp Fields"
+ scythian_hemp_fields_desc:0 "Wide fields of hemp grow here, for rope, cloth and the vapour tents."
+
+ # The Asturcones
+ expand_asturcones:0 "The Asturcones"
+ expand_asturcones_desc:0 "The mountains of Asturia breed a small, sure-footed horse with an easy, rolling gait, the asturco. Pliny praised them, and Roman riders paid well for them. Let us breed them in earnest."
+ asturcones_studs:0 "Studs of the Asturcones"
+ asturcones_studs_desc:0 "The famous pacing horses of Asturia are bred here and sold across the west."
+
+ # The Furs of the Budini
+ expand_furs_of_the_budini:0 "The Furs of the Budini"
+ expand_furs_of_the_budini_desc:0 "Herodotus wrote that in the land of the Budini lies a great lake among the forests, where they trap otters, beavers and other animals with square faces, and trim their cloaks with the fur. Let us trap more, and trade it south."
+ budini_fur_trade:0 "The Fur Trade of the Budini"
+ budini_fur_trade_desc:0 "Otter and beaver pelts from the forest lakes are traded south to the steppe and the sea."
+
+ # The Cloaks of the Nervii
+ develop_cloaks_of_the_nervii:0 "The Cloaks of the Nervii"
+ develop_cloaks_of_the_nervii_desc:0 "The Nervii weave thick hooded cloaks that keep out the northern rain. In time they became famous across the empire, and Diocletian's Price Edict lists the Nervian cloak among the costly textiles of its day. Let our weavers set up their looms."
+ develop_cloaks_of_the_nervii_trade_good_tt:0 "#Y Nervia Prima#! will produce #Y Cloth#!."
+
+ # The Marble of the Pyrenees
+ develop_marble_of_the_pyrenees:0 "The Marble of the Pyrenees"
+ develop_marble_of_the_pyrenees_desc:0 "In the valleys of the central Pyrenees lies a fine white marble. The Romans later quarried it at Saint-Beat and floated the blocks down the Garonne to the cities of Gaul. Let us cut the first blocks."
+ develop_marble_of_the_pyrenees_trade_good_tt:0 "#Y Lugdunum Convenarum#! will produce #Y Marble#!."
+
+ # The Silver of Castulo
+ develop_silver_of_castulo:0 "The Silver of Castulo"
+ develop_silver_of_castulo_desc:0 "The hills around Castulo are full of silver. Hannibal took a wife from this city, and Pliny wrote that a single mine here, Baebelo, gave Hannibal three hundred pounds of silver a day. Let us open the shafts."
+ develop_silver_of_castulo_trade_good_tt:0 "#Y Castulo#! will produce #Y Precious Metals#!."
+
+ # Bring Down the Mountain
+ develop_las_medulas:0 "Bring Down the Mountain"
+ develop_las_medulas_desc:0 "The hills of the Bergidum hold gold locked deep in the earth. Pliny described how miners dug tunnels into a mountain, then sent a flood of water roaring through them until the whole mountain collapsed and the gold could be washed from the rubble. He called it ruina montium, the ruin of mountains. Let us bring down the mountain."
+ develop_las_medulas_trade_good_tt:0 "#Y Bergidum Flavium#! will produce #Y Precious Metals#!."
+
+ # The Lead of the Mendips
+ develop_lead_of_the_mendips:0 "The Lead of the Mendips"
+ develop_lead_of_the_mendips_desc:0 "The Mendip hills hold rich veins of lead, with silver mixed in. They were so valuable that within six years of landing in Britain, the Romans were already casting lead ingots here and stamping them with the emperor's name. Let us mine them first."
+ develop_lead_of_the_mendips_trade_good_tt:0 "#Y Iscalis#! will produce #Y Base Metals#!."
+
+ # Smelt the Bog Iron of Jutland
+ develop_bog_iron_of_jutland:0 "Smelt the Bog Iron of Jutland"
+ develop_bog_iron_of_jutland_desc:0 "In the bogs and meadows of Jutland, iron gathers in the earth as rusty lumps. The peoples here dig it out and smelt it in clay furnaces by the hundred, leaving great heaps of slag behind them. Let every village build its furnaces."
+ develop_bog_iron_of_jutland_trade_good_tt:0 "#Y Cimbria Centralis#! will produce #Y Iron#!."
+
+ # Noric Steel
+ expand_noric_steel:0 "Noric Steel"
+ expand_noric_steel_desc:0 "The iron of Noricum is like no other. Smelted from the ores of these mountains, it makes a hard steel that Roman writers praised above all others, and a Noric sword was a thing to boast of. Let our smiths work it for all who will pay."
+ noric_steel_forges:0 "Forges of Noric Steel"
+ noric_steel_forges_desc:0 "The mountains of Noricum yield the finest steel in the world."
+
+ # The Mines of Mount Pangaion
+ develop_mines_of_pangaion:0 "The Mines of Mount Pangaion"
+ develop_mines_of_pangaion_desc:0 "Above Philippoi rises Mount Pangaion, rich in gold and silver. When Philip of Macedon took the town of Krenides, he renamed it after himself and worked its mines so hard that, Diodorus says, they brought him a thousand talents a year. That gold paid for his armies. Let it pay for ours."
+ develop_mines_of_pangaion_trade_good_tt:0 "#Y Philippoi#! will produce #Y Precious Metals#!."
+
+ # The Gold of Ampelum
+ develop_gold_of_ampelum:0 "The Gold of Ampelum"
+ develop_gold_of_ampelum_desc:0 "The mountains around Ampelum are rich in gold. When Rome conquered Dacia, it made Ampelum the seat of the officials who ran the gold mines of the whole province. Let us open the mines before anyone else does."
+ develop_gold_of_ampelum_trade_good_tt:0 "#Y Ampelum#! will produce #Y Precious Metals#!."
+
+ # Expand the Gold of Dolaucothi
+ expand_gold_of_dolaucothi:0 "Expand the Gold of Dolaucothi"
+ expand_gold_of_dolaucothi_desc:0 "Gold lies in the hills of Dolaucothi. The Romans would later dig long channels across the valleys to bring water to wash the ore, and work it as the only gold mine in Britain. Let us dig the channels ourselves."
+ dolaucothi_gold_works:0 "The Gold Works of Dolaucothi"
+ dolaucothi_gold_works_desc:0 "Channels of water wash the gold from the hills of Dolaucothi."
+
+ # The Salt of Porolissum
+ develop_salt_of_porolissum:0 "The Salt of Porolissum"
+ develop_salt_of_porolissum_desc:0 "Beneath the hills of northern Dacia lie great beds of rock salt. Under Rome these salt works were so important that the place itself was named for them. Let us open the salt mines."
+ develop_salt_of_porolissum_trade_good_tt:0 "#Y Salinae Porolissenses#! will produce #Y Salt#!."
+
+ # The Tin Road to Ictis
+ expand_tin_road_to_ictis:0 "The Tin Road to Ictis"
+ expand_tin_road_to_ictis_desc:0 "The people of the far western cape are skilled at working tin. Diodorus describes how they beat it into blocks and carry it at low tide to an island called Ictis, where merchants buy it and ship it across the sea. Let us make the tin road busier."
+ tin_road_to_ictis:0 "The Tin Road to Ictis"
+ tin_road_to_ictis_desc:0 "Carts of tin cross to Ictis at low tide, where foreign merchants wait."
+
+ # The Forges of Sarmizegetusa
+ develop_forges_of_sarmizegetusa:0 "The Forges of Sarmizegetusa"
+ develop_forges_of_sarmizegetusa_desc:0 "Sarmizegetusa, the holy mountain city of the Dacian kings, rings with the sound of hammers. Its smiths work iron on a scale unknown elsewhere in the north, forging tools, weapons and the iron clamps that hold its stone walls together. Let the forges burn day and night."
+ develop_forges_of_sarmizegetusa_trade_good_tt:0 "#Y Sarmizegetusa#! will produce #Y Iron#!."

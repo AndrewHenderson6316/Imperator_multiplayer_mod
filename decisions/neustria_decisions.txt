@@ -1,0 +1,45 @@
+﻿country_decisions = {
+
+	# Hold the Marchfield
+	neustria_hold_marchfield = {
+
+		potential = {
+			tag = NST
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = neustria_marchfield_cooldown_tt
+				NOT = { has_variable = neustria_marchfield_held }
+			}
+			custom_tooltip = {
+				text = neustria_marchfield_war_tt
+				OR = {
+					war = yes
+					days_since_last_war <= 1825
+				}
+			}
+			treasury >= 100
+		}
+
+		effect = {
+			add_treasury = -100
+			set_variable = {
+				name = neustria_marchfield_held
+				days = 1825
+			}
+			add_country_modifier = {
+				name = neustria_marchfield
+				duration = 1825
+			}
+			custom_tooltip = neustria_marchfield_event_tt
+			hidden_effect = {
+				trigger_event = { id = neustria.1 }
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

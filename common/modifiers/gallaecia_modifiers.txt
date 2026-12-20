@@ -1,0 +1,24 @@
+﻿
+####################
+# Mission Modifiers
+####################
+
+fisheries_of_gallaecia = {
+	local_goods_from_slaves = -2
+	local_slaves_output = 0.1
+}
+
+asturian_cinnabar = {
+	base_resources = 1
+	local_goods_from_slaves = -2
+	local_slaves_output = 0.1
+}
+
+gallaecian_salt_flats = {
+	base_resources = 1
+	local_goods_from_slaves = -2
+	local_slaves_output = 0.1
+}
+
+
+

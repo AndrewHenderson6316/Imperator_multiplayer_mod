@@ -1,0 +1,50 @@
+﻿country_decisions = {
+
+	# Proclaim the Marrow-Peace
+	proclaim_marrow_peace = {
+
+		potential = {
+			tag = HYP
+			NOT = { has_variable = marrow_peace_proclaimed }
+		}
+
+		highlight = {
+			scope:province = {
+				is_capital = yes
+				owner = root
+			}
+		}
+
+		allow = {
+			war = no
+			treasury >= 150
+			capital_scope = {
+				has_city_status = yes
+				num_of_commerce_building >= 1
+				num_of_population_building >= 1
+			}
+		}
+
+		effect = {
+			set_variable = marrow_peace_proclaimed
+			add_treasury = -150
+			capital_scope = {
+				add_permanent_province_modifier = {
+					name = hyperborea_marrow_peace
+				}
+			}
+			add_country_modifier = {
+				name = hyperborea_marrow_peace_commerce
+				duration = -1
+			}
+			add_country_modifier = {
+				name = hyperborea_host_of_the_feast
+				duration = -1
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

@@ -1,0 +1,66 @@
+﻿country_decisions = {
+
+	# Burn the Oppida
+	helvetia_burn_the_oppida = {
+
+		potential = {
+			tag = HPG
+			NOT = { has_variable = helvetia_oppida_burned }
+		}
+
+		allow = {
+			government = tribal_chiefdom
+		}
+
+		effect = {
+			set_variable = helvetia_oppida_burned
+			custom_tooltip = helvetia_burn_forts_tt
+			hidden_effect = {
+				every_owned_province = {
+					while = {
+						limit = { has_building = fortress_building }
+						remove_building_level = fortress_building
+					}
+					while = {
+						limit = { has_building = hill_fort }
+						remove_building_level = hill_fort
+					}
+				}
+			}
+			add_country_modifier = {
+				name = helvetia_great_migration
+				duration = 3650
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# Raise New Oppida
+	helvetia_raise_new_oppida = {
+
+		potential = {
+			tag = NVD
+			NOT = { has_variable = helvetia_new_oppida }
+		}
+
+		allow = {
+			political_influence >= 50
+		}
+
+		effect = {
+			set_variable = helvetia_new_oppida
+			add_political_influence = -50
+			add_country_modifier = {
+				name = helvetia_new_oppida
+				duration = 3650
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

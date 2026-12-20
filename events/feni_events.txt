@@ -1,0 +1,60 @@
+﻿namespace = feni
+
+# The founding hero
+feni.1 = {
+	type = country_event
+	title = "feni.1.t"
+	desc = "feni.1.desc"
+	picture = celtic_village
+
+	option = {
+		name = "feni.1.a"
+		custom_tooltip = feni.1.a.tt
+		hidden_effect = {
+				create_character = {
+					first_name = "Goidel"
+					female = no
+					age = 30
+					culture = root.culture
+					religion = root.religion
+					no_traits = yes
+					save_scope_as = feni_hero
+				}
+				scope:feni_hero = {
+					add_finesse = 5
+					add_charisma = 4
+					add_trait = scholar
+					add_trait = wise
+					add_trait = tolerant
+				}
+				create_family = scope:feni_hero
+				set_as_ruler = scope:feni_hero
+		}
+	}
+
+	option = {
+		name = "feni.1.b"
+		custom_tooltip = feni.1.b.tt
+		hidden_effect = {
+				create_character = {
+					first_name = "Goidel"
+					female = no
+					age = 30
+					culture = root.culture
+					religion = root.religion
+					no_traits = yes
+					save_scope_as = feni_hero
+				}
+				scope:feni_hero = {
+					add_finesse = 5
+					add_charisma = 4
+					add_trait = scholar
+					add_trait = wise
+					add_trait = tolerant
+				}
+				current_ruler = {
+					add_friend = scope:feni_hero
+				}
+		}
+	}
+}

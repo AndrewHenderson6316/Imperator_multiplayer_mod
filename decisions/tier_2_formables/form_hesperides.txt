@@ -1,0 +1,102 @@
+﻿country_decisions = {
+
+	# Form the Hesperides (tier 2)
+	form_hesperides = {
+
+		potential = {
+			num_of_cities >= 1
+			NOT = { tag = HSP }
+			country_culture_group = numidian
+			NOR = {
+				is_tier_1_formable_trigger = yes
+				is_tier_2_formable_trigger = yes
+				is_endgame_tag_trigger = yes
+			}
+			OR = {
+				tag = NMD
+				any_owned_province = {
+					OR = {
+						is_in_area = upper_draa_area
+						is_in_area = sijilmasa_area
+						is_in_area = figuig_area
+						is_in_area = lixus_area
+					}
+				}
+			}
+		}
+
+		highlight = {
+			scope:province = {
+				OR = {
+				is_in_area = upper_draa_area
+				is_in_area = sijilmasa_area
+				is_in_area = figuig_area
+				is_in_area = lixus_area
+				}
+			}
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = formable_not_hesperides_exists
+				NOT = {
+					any_country = {
+						tag = HSP
+					}
+				}
+			}
+			can_form_nation_trigger = yes
+			owns_or_subject_owns_area = upper_draa_area
+			owns_or_subject_owns_area = sijilmasa_area
+			owns_or_subject_owns_area = figuig_area
+			owns_or_subject_owns_area = lixus_area
+		}
+
+		effect = {
+			custom_tooltip = "tier_2_formable_tooltip"
+			change_country_name = "HESPERIDES_NAME"
+			hidden_effect = {
+				change_country_adjective = "HESPERIDES_ADJECTIVE"
+				change_country_color = "hesperides_color"
+				change_country_flag = HESPERIDES_FLAG
+				change_country_tag = HSP
+			}
+			set_country_heritage = hesperides_heritage
+			custom_tooltip = hesperides_capital_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { owns = 8360 } }
+					p:8360 = { set_owned_by = root }
+				}
+				if = {
+					limit = { NOT = { capital_scope = { province_id = 8360 } } }
+					set_capital = 8360
+				}
+				p:8360.state = {
+					set_state_capital = 8360
+				}
+			}
+			p:8360 = {
+				capital_formable_medium_effect = yes
+				if = {
+					limit = { has_city_status = no }
+					set_city_status = city
+				}
+				else = {
+					formable_capital_modifier_normal_effect = yes
+				}
+			}
+			add_3_free_province_investments = yes
+
+			custom_tooltip = "form_hesperides_claims_tooltip"
+			hidden_effect = {
+				area:gir_area = { formable_area_province_effect = yes }
+				area:saharan_atlas_area = { formable_area_province_effect = yes }
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

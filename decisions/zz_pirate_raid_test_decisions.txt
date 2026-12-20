@@ -1,0 +1,78 @@
+﻿# TEST KIT DISABLED: everything below is commented out. Remove the leading '# ' on each line to turn the test decisions back on.
+# # TEST ONLY: Pirate Slave Raid test kit. Delete this file (and pirate_raid_test_l_english.yml) before release.
+# country_decisions = {
+
+# 	pirate_raid_test_unlock = {
+# 		potential = {
+# 			is_ai = no
+# 			NOT = { has_variable = pirate_raiding_unlocked }
+# 		}
+# 		allow = { always = yes }
+# 		effect = {
+# 			set_variable = pirate_raiding_unlocked
+# 		}
+# 		ai_will_do = { base = 0 }
+# 	}
+
+# 	pirate_raid_test_lock = {
+# 		potential = {
+# 			is_ai = no
+# 			has_variable = pirate_raiding_unlocked
+# 		}
+# 		allow = { always = yes }
+# 		effect = {
+# 			remove_variable = pirate_raiding_unlocked
+# 		}
+# 		ai_will_do = { base = 0 }
+# 	}
+
+# 	pirate_raid_test_fleet = {
+# 		potential = {
+# 			is_ai = no
+# 		}
+# 		allow = {
+# 			any_owned_province = { is_port = yes }
+# 		}
+# 		effect = {
+# 			random_owned_province = {
+# 				limit = { is_port = yes }
+# 				save_scope_as = pirate_raid_test_port
+# 			}
+# 			create_unit = {
+# 				name = "Pirate Test Fleet"
+# 				navy = yes
+# 				location = scope:pirate_raid_test_port
+# 				sub_unit = liburnian
+# 				save_scope_as = pirate_raid_test_navy
+# 			}
+# 			scope:pirate_raid_test_navy = {
+# 				while = {
+# 					count = 9
+# 					add_subunit = liburnian
+# 				}
+# 			}
+# 		}
+# 		ai_will_do = { base = 0 }
+# 	}
+
+# 	# Moves every raid of ours forward 10 days, without starting an extra tick chain
+# 	pirate_raid_test_advance = {
+# 		potential = {
+# 			is_ai = no
+# 			any_unit = { has_variable = pirate_raid_target }
+# 		}
+# 		allow = { always = yes }
+# 		effect = {
+# 			every_unit = {
+# 				limit = {
+# 					is_navy = yes
+# 					has_variable = pirate_raid_target
+# 					NOT = { has_variable = pirate_raid_complete }
+# 					is_unit_ability_used = pirate_slave_raid
+# 				}
+# 				pirate_raid_advance_effect = yes
+# 			}
+# 		}
+# 		ai_will_do = { base = 0 }
+# 	}
+# }

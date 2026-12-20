@@ -1,0 +1,102 @@
+﻿l_english:
+
+  # Title
+
+  build_tall_mission:0 "The Building Of Our Nation"
+  build_tall_mission_DESCRIPTION:0 "This mission deals with the development of our nation and capital. We shall build new cities and a choose to focus on our military, economy, or religion."
+  build_tall_mission_CRITERIA_DESCRIPTION:0 "Develop our nation and build a grand capital."
+  build_tall_mission_BUTTON_TOOLTIP:0 "The time has come to rise out of the common rabble and build a great nation to be admired throughout all the lands."
+  build_tall_mission_BUTTON_DETAILS:0 ""
+
+
+  # Mission Tasks
+
+  build_tall_mission_task_1:0 "Begin Political Discussions"
+  build_tall_mission_task_1_DESC:0 "There has been increasing debate among our nation's leadership on the path for our nation to follow. We must institute offical discussions on this matter and prepare for a decision."
+
+  build_tall_mission_task_2:0 "Organize New Cities"
+  build_tall_mission_task_2_DESC:0 "We must build new cities to support our overcrowded and evergrowing population."
+
+  build_tall_mission_task_3:0 "Slacken Building Restrictions"
+  build_tall_mission_task_3_DESC:0 "The new cities require homes and business to be build quickly. Surely some regulations can be put aside for the moment."
+
+  build_tall_mission_task_4:0 "Center of Trade"
+  build_tall_mission_task_4_DESC:0 "Our homeland has become a hotspot for the region's merchants. New markets must be built to handle the volume."
+
+  build_tall_mission_task_5:0 "Center of Innovation"
+  build_tall_mission_task_5_DESC:0 "A number of academies and philosopher schools have opened in our cities. This has led to a blossoming of intellectual discourse and discovery."
+
+  build_tall_mission_task_6:0 "Military Debates"
+  build_tall_mission_task_6_DESC:0 "We must focus on our military to ensure we can never be threatened by outsiders."
+
+  build_tall_mission_task_7:0 "Organize the Army"
+  build_tall_mission_task_7_DESC:0 "The generals believe that a powerful army is the only way to protect our people. Coincidentaly, this also give us the possibility for foreign adventures."
+
+  build_tall_mission_task_8:0 "Fortify Our Nation"
+  build_tall_mission_task_8_DESC:0 "Our ancestors have seen invaders ravenge our lands and conquer our people. We must never allow a repeat of these events. Our focus should be on fortifications and defensive works."
+
+  build_tall_mission_task_9:0 "Economic Debates"
+  build_tall_mission_task_9_DESC:0 "Our trade networks and tax collection are the most important part of society. We must support the merchants of our cities and create new opportunities for wealth."
+
+  build_tall_mission_task_10:0 "Expand Trade Routes"
+  build_tall_mission_task_10_DESC:0 "Building large marketplaces will attract merchants from across the known world to sell their wares."
+
+  build_tall_mission_task_11:0 "Formalize Tax Collection"
+  build_tall_mission_task_11_DESC:0 "Creating regulations to standardize tax laws and an office to enforce collection will increase our national funds."
+
+  build_tall_mission_task_12:0 "Religious Debates"
+  build_tall_mission_task_12_DESC:0 "The priesthood has made convincing arguements about their central place in the lives of our people. We must increase their power and support the faithful among our people."
+
+  build_tall_mission_task_13:0 "Increase Priesthood Power"
+  build_tall_mission_task_13_DESC:0 "Funding temples and religious ceremonies will surely please the gods."
+
+  build_tall_mission_task_14:0 "Encourage Assimilation"
+  build_tall_mission_task_14_DESC:0 "People of all nations and faiths are welcome in our nation, so long as the assimilate."
+
+  build_tall_mission_task_15:0 "Building a Navy"
+  build_tall_mission_task_15_DESC:0 "Our people are natural seafarers, spending most their lives as expert fishermen or trading amongst the great cities of the world. Focusing on supporting a proper navy is the best use of our efforts."
+
+  build_tall_mission_task_16:0 "Creating a Capital"
+  build_tall_mission_task_16_DESC:0 "Over the years our capital has grown into a massive city. It is now time to create a metropolis."
+
+  build_tall_mission_task_17:0 "Investing in Infrastructure"
+  build_tall_mission_task_17_DESC:0 "With the growth of our homeland, we must look to how we can improve the local infrastructure."
+
+  build_tall_mission_task_18:0 "Inviting Skilled Immigrants"
+  build_tall_mission_task_18_DESC:0 "The growth of our cities has produced the need for skill craftsmen. By offering incentives to move to our lands, we can attact foreign talent to move to the capital."
+
+  build_tall_mission_task_19:0 "Purchasing Slaves"
+  build_tall_mission_task_19_DESC:0 "The increasing economic opportunity for our people has left too few workers to do manual labor and lower class jobs. We should import slaves to make up the shortfalls."
+
+  build_tall_mission_task_20:0 "Expanding City Limits"
+  build_tall_mission_task_20_DESC:0 "The capital is overflowing and there are no place for newcomers to live and work. We must efforts into clearning new land near the city."
+
+  build_tall_mission_task_21:0 "Instituting Training Regimens"
+  build_tall_mission_task_21_DESC:0 "Mandatory training exercises will prepare our armies for battle and ensure victory against our foes."
+
+  build_tall_mission_task_22:0 "Siege Planning"
+  build_tall_mission_task_22_DESC:0 "We should have our greatest minds build siege weapons and plan the best ways to take fortifications."
+
+  build_tall_mission_task_23:0 "Naval Training"
+  build_tall_mission_task_23_DESC:0 "Resources should be spent training our navy and preparing it against all eventualities."
+
+  build_tall_mission_task_24:0 "Institution of Trade Regulations"
+  build_tall_mission_task_24_DESC:0 "By raising duties on imported and exported goods we can bring new wealth to the coffers of the state."
+
+  build_tall_mission_task_25:0 "Department of Roadworks"
+  build_tall_mission_task_25_DESC:0 "To encourage trade and communication between our people, standardized methods for road construction and placement should be instituted."
+
+  build_tall_mission_task_26:0 "Organizing Games"
+  build_tall_mission_task_26_DESC:0 "Our people grow restless with the minutia of daily life. We should host yearly games to improve their mood."
+
+  build_tall_mission_task_27:0 "Structuring Population Output"
+  build_tall_mission_task_27_DESC:0 "Our schools of learning have determined new ways to increase the production ability of our workers."
+
+  build_tall_mission_task_28:0 "Enlarging the Pantheon"
+  build_tall_mission_task_28_DESC:0 "The number of gods and their children are ever changing in our pantheon. Our people are used to the changing winds of faith and worship."
+
+  build_tall_mission_task_29:0 "Attracting Merchants"
+  build_tall_mission_task_29_DESC:0 "Now that we have one of the greatest cities in the world, we must find new trade routes to continue bringing in the necessary resources to survive and expand."
+
+  build_tall_mission_task_30:0 "Protecting Holy Sites"
+  build_tall_mission_task_30_DESC:0 "The practice of building temples for so many different gods has allowed us the knowledge to easily build new religious sites."

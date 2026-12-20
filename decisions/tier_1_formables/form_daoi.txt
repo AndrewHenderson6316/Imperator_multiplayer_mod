@@ -1,0 +1,130 @@
+﻿country_decisions = {
+
+	# Form Daoi (tier 1, Costoboci)
+	form_daoi = {
+
+		potential = {
+			num_of_cities >= 1
+			tag = CSB
+		}
+
+		highlight = {
+			scope:province = {
+				OR = {
+					province_id = 6657
+					province_id = 6658
+					province_id = 6659
+					province_id = 6726
+				}
+			}
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = formable_not_daoi_exists
+				NOT = {
+					any_country = {
+						tag = DAO
+					}
+				}
+			}
+			can_form_nation_trigger = yes
+			dacian_left_dacia_trigger = yes
+			owns_or_subject_owns = 6657
+			owns_or_subject_owns = 6658
+			owns_or_subject_owns = 6659
+			owns_or_subject_owns = 6726
+		}
+
+		effect = {
+			custom_tooltip = "tier_1_formable_tooltip"
+			change_country_name = "DAOI_NAME"
+			hidden_effect = {
+				change_country_adjective = "DAOI_ADJECTIVE"
+				change_country_color = "daoi_color"
+				change_country_flag = DAOI_FLAG
+				change_country_tag = DAO
+			}
+			custom_tooltip = helvetia_peregrina_heritage_kept_tt
+			libyan_settle_government_effect = yes
+			custom_tooltip = daoi_capital_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { capital_scope = { province_id = 6657 } } }
+					set_capital = 6657
+				}
+			}
+			p:6657 = {
+				capital_formable_medium_effect = yes
+				formable_capital_modifier_normal_effect = yes
+			}
+			add_2_free_province_investments = yes
+
+			custom_tooltip = "form_daoi_claims_tooltip"
+			hidden_effect = {
+				area:derbicca_area = { formable_area_province_effect = yes }
+			}
+			custom_tooltip = daoi_belligerency_tt
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# Ride with the Dahae
+	daoi_ride_with_the_dahae = {
+
+		potential = {
+			tag = DAO
+			NOT = { has_variable = daoi_ride_with_the_dahae_done }
+		}
+
+		allow = {
+			treasury >= 150
+		}
+
+		effect = {
+			set_variable = daoi_ride_with_the_dahae_done
+			add_treasury = -150
+			add_country_modifier = {
+				name = daoi_dahae_riders
+				duration = -1
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# Kin of the Wolves
+	daoi_kin_of_the_wolves = {
+
+		potential = {
+			tag = DAO
+			NOT = { has_variable = daoi_kin_of_the_wolves_done }
+		}
+
+		allow = {
+			political_influence >= 50
+		}
+
+		effect = {
+			set_variable = daoi_kin_of_the_wolves_done
+			add_political_influence = -50
+			custom_tooltip = daoi_kin_tt
+			hidden_effect = {
+				ordered_country_culture = {
+					limit = { is_integrated = no }
+					order_by = country_culture_pop_count
+					root = { integrate_country_culture = prev }
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

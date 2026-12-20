@@ -1,0 +1,84 @@
+﻿l_english:
+
+ # Title
+
+ gallaecia_form_mission:0 "The Castro Culture"
+ gallaecia_form_mission_DESCRIPTION:0 "We will unify the Gallaecians."
+ gallaecia_form_mission_CRITERIA_DESCRIPTION:0 "This mission will be considered complete when we unite the Gallaecians."
+ gallaecia_form_mission_BUTTON_TOOLTIP:0 "The time has come to unite the Gallaecians"
+ gallaecia_form_mission_BUTTON_DETAILS:0 ""
+
+
+ # Mission Tasks
+
+ gallaecia_form_mission_task_1:0 "Call a Clan Council"
+ gallaecia_form_mission_task_1_DESC:0 "spend PI"
+
+ gallaecia_form_mission_task_2:0 "Hold the Central Hills"
+ gallaecia_form_mission_task_2_DESC:0 "spend PI"
+
+ gallaecia_form_mission_task_3:0 "Take the Northern Coast"
+ gallaecia_form_mission_task_3_DESC:0 "spend PI"
+
+ gallaecia_form_mission_task_4:0 "Along the Duoro"
+ gallaecia_form_mission_task_4_DESC:0 "spend PI"
+
+ gallaecia_form_mission_task_5:0 "Tribal Settlers"
+ gallaecia_form_mission_task_5_DESC:0 "spend PI"
+
+ gallaecia_form_mission_task_6:0 "Tribal Settlers"
+ gallaecia_form_mission_task_6_DESC:0 "spend PI"
+
+ gallaecia_form_mission_task_7:0 "Tribal Settlers"
+ gallaecia_form_mission_task_7_DESC:0 "spend PI"
+
+ gallaecia_form_mission_task_8:0 "Las Médulas Gold Mines"
+ gallaecia_form_mission_task_8_DESC:0 "spend PI"
+
+ gallaecia_form_mission_task_9:0 "Coastal Salt Farms"
+ gallaecia_form_mission_task_9_DESC:0 "spend PI"
+
+ gallaecia_form_mission_task_10:0 "The Galician Fisheries"
+ gallaecia_form_mission_task_10_DESC:0 "spend PI"
+
+ gallaecia_form_mission_task_12:0 "A Worthy Capital"
+ gallaecia_form_mission_task_12_DESC:0 "spend PI"
+
+ gallaecia_form_mission_task_13:0 "A Worthy Capital"
+ gallaecia_form_mission_task_13_DESC:0 "spend PI"
+
+ gallaecia_form_mission_task_14:0 "A Worthy Capital"
+ gallaecia_form_mission_task_14_DESC:0 "spend PI"
+
+ gallaecia_form_mission_task_15:0 "Gallaecian Consolidation"
+ gallaecia_form_mission_task_15_DESC:0 "spend PI"
+
+ gallaecia_form_mission_task_16:0 "Gallaecian Consolidation"
+ gallaecia_form_mission_task_16_DESC:0 "spend PI"
+
+ gallaecia_form_mission_task_17:0 "Gallaecian Consolidation"
+ gallaecia_form_mission_task_17_DESC:0 "spend PI"
+
+ gallaecia_form_mission_task_18:0 "The Castro Culture"
+ gallaecia_form_mission_task_18_DESC:0 "spend PI"
+
+ gallaecia_form_mission_task_19:0 "The Castro Culture"
+ gallaecia_form_mission_task_19_DESC:0 "spend PI"
+
+ gallaecia_form_mission_task_20:0 "The Castro Culture"
+ gallaecia_form_mission_task_20_DESC:0 "spend PI"
+
+ gallaecia_form_mission_task_21:0 "Northern Asturia"
+ gallaecia_form_mission_task_21_DESC:0 "spend PI"
+
+ gallaecia_form_mission_task_22:0 "The Asturian Plains"
+ gallaecia_form_mission_task_22_DESC:0 "spend PI"
+
+ gallaecia_form_mission_task_23:0 "Unify the East and West"
+ gallaecia_form_mission_task_23_DESC:0 "spend PI"
+
+ gallaecia_form_mission_task_24:0 "Cinnabar of Lucus Asturum"
+ gallaecia_form_mission_task_24_DESC:0 "spend PI"
+
+ #Tooltips
+ #gallaecia_form_task_1_tt:0 

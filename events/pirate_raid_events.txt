@@ -1,0 +1,147 @@
+﻿namespace = pirate_raid
+
+# Raid tick: runs every 10 days for a country while it has at least one raiding navy
+pirate_raid.1 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		# 1. Fleets whose raid was toggled off by the player (the game skips finish_effect then): clean up
+		every_unit = {
+			limit = {
+				has_variable = pirate_raid_target
+				NOT = { is_unit_ability_used = pirate_slave_raid }
+			}
+			var:pirate_raid_target = { pirate_raid_clear_target_effect = yes }
+			pirate_raid_clear_unit_effect = yes
+			root = {
+				set_variable = { name = pirate_raid_fail_reason value = 7 days = 30 }
+				trigger_event = { id = pirate_raid.5 }
+			}
+		}
+
+		# 2. Targets whose raiding fleet is gone (sunk, disbanded) or no longer raiding: clean up
+		every_in_list = {
+			variable = pirate_raid_targets
+			limit = {
+				OR = {
+					NOT = { has_variable = pirate_raid_in_progress }
+					NOT = { exists = var:pirate_raid_in_progress }
+					var:pirate_raid_in_progress = {
+						NOT = { is_unit_ability_used = pirate_slave_raid }
+					}
+				}
+			}
+			pirate_raid_clear_target_effect = yes
+			root = { add_to_variable_list = { name = pirate_raid_targets_drop target = prev } }
+		}
+		every_in_list = {
+			variable = pirate_raid_targets_drop
+			root = { remove_list_variable = { name = pirate_raid_targets target = prev } }
+		}
+		clear_variable_list = pirate_raid_targets_drop
+
+		# 3. Advance every raid that is still running
+		every_unit = {
+			limit = {
+				is_navy = yes
+				has_variable = pirate_raid_target
+				NOT = { has_variable = pirate_raid_complete }
+				is_unit_ability_used = pirate_slave_raid
+			}
+			pirate_raid_advance_effect = yes
+		}
+		if = {
+			limit = {
+				OR = {
+					any_unit = {
+						has_variable = pirate_raid_target
+						NOT = { has_variable = pirate_raid_complete }
+					}
+					any_in_list = { variable = pirate_raid_targets }
+				}
+			}
+			trigger_event = { id = pirate_raid.1 days = 10 }
+		}
+		else = {
+			remove_variable = pirate_raid_ticking
+		}
+	}
+}
+
+# Raided player: pirates have landed
+pirate_raid.2 = {
+	type = country_event
+	title = pirate_raid.2.t
+	desc = pirate_raid.2.desc
+	picture = looting
+
+	option = {
+		name = pirate_raid.2.a
+		custom_tooltip = pirate_raid.2.a.tt
+	}
+}
+
+# Pirate: raid has begun
+pirate_raid.3 = {
+	type = country_event
+	title = pirate_raid.3.t
+	desc = pirate_raid.3.desc
+	picture = naval_battle
+
+	option = {
+		name = pirate_raid.3.a
+		custom_tooltip = pirate_raid.3.a.tt
+	}
+}
+
+# Pirate: raid succeeded, captives taken
+pirate_raid.4 = {
+	type = country_event
+	title = pirate_raid.4.t
+	desc = pirate_raid.4.desc
+	picture = slaves_working
+
+	option = {
+		name = pirate_raid.4.a
+	}
+}
+
+# Pirate: raid called off
+pirate_raid.5 = {
+	type = country_event
+	title = pirate_raid.5.t
+	desc = pirate_raid.5.desc
+	picture = naval_battle
+
+	option = {
+		name = pirate_raid.5.a
+		if = {
+			limit = { has_variable = pirate_raid_fail_reason var:pirate_raid_fail_reason = 1 }
+			custom_tooltip = pirate_raid_fail_moved_tt
+		}
+		else_if = {
+			limit = { has_variable = pirate_raid_fail_reason var:pirate_raid_fail_reason = 2 }
+			custom_tooltip = pirate_raid_fail_combat_tt
+		}
+		else_if = {
+			limit = { has_variable = pirate_raid_fail_reason var:pirate_raid_fail_reason = 3 }
+			custom_tooltip = pirate_raid_fail_fleet_tt
+		}
+		else_if = {
+			limit = { has_variable = pirate_raid_fail_reason var:pirate_raid_fail_reason = 4 }
+			custom_tooltip = pirate_raid_fail_army_tt
+		}
+		else_if = {
+			limit = { has_variable = pirate_raid_fail_reason var:pirate_raid_fail_reason = 5 }
+			custom_tooltip = pirate_raid_fail_ships_tt
+		}
+		else_if = {
+			limit = { has_variable = pirate_raid_fail_reason var:pirate_raid_fail_reason = 7 }
+			custom_tooltip = pirate_raid_fail_toggled_tt
+		}
+		else = {
+			custom_tooltip = pirate_raid_fail_other_tt
+		}
+	}
+}

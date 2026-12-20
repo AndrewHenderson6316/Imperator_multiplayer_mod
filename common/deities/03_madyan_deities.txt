@@ -1,0 +1,36 @@
+﻿# Madyan Empire: Artimpasa, the Heavenly Aphrodite of the Scythians
+deity_artimpasa = {
+	trigger = {
+		polytheistic_check_religion_trigger = yes
+		tag = MDE
+		has_variable = madyan_enarees_active
+	}
+	icon = deity_love
+	passive_modifier = { global_population_growth = deity_global_population_growth_svalue }
+	omen = { happiness_for_same_religion_modifier = omen_happiness_for_same_religion_modifier_svalue }
+	religion = indo_iranian_religion
+	deity_category = fertility
+	deification_trigger = {
+		can_deify_trigger = yes
+	}
+
+	on_activate = {
+		custom_tooltip = artimpasa_apotheosis_tt
+		hidden_effect = {
+			while = {
+				count = 2
+				create_character = {
+					culture = root.culture
+					religion = root.religion
+					female = no
+					age = 30
+					save_scope_as = madyan_new_enaree
+				}
+				scope:madyan_new_enaree = {
+					add_trait = enaree
+					add_zeal = 2
+				}
+			}
+		}
+	}
+}

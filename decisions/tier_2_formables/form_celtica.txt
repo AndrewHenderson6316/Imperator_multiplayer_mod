@@ -1,0 +1,124 @@
+﻿country_decisions = {
+
+	# Form Celtica (tier 2)
+	form_celtica = {
+
+		potential = {
+			num_of_cities >= 1
+			NOT = { tag = CTC }
+			country_culture_group = celt_iberia
+			NOR = {
+				is_tier_2_formable_trigger = yes
+				is_endgame_tag_trigger = yes
+			}
+			OR = {
+				is_ai = no
+				num_of_cities >= 40
+			}
+		}
+
+		highlight = {
+			scope:province = {
+				province_dominant_culture_group = celt_iberia
+			}
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = formable_not_celtica_exists
+				NOT = {
+					any_country = {
+						tag = CTC
+					}
+				}
+			}
+			can_form_nation_trigger = yes
+			custom_tooltip = {
+				text = celtica_province_count_tt
+				any_owned_province = {
+					count >= 70
+					province_dominant_culture_group = celt_iberia
+				}
+			}
+			custom_tooltip = {
+				text = celtica_province_share_tt
+				any_owned_province = {
+					percent >= 0.75
+					province_dominant_culture_group = celt_iberia
+				}
+			}
+			custom_tooltip = {
+				text = celtica_lugus_omen_tt
+				has_this_omen = deity:omen_lugus
+			}
+		}
+
+		effect = {
+			custom_tooltip = "tier_2_formable_tooltip"
+			change_country_name = "CELTICA_NAME"
+			hidden_effect = {
+				change_country_adjective = "CELTICA_ADJECTIVE"
+				change_country_color = "celtica_color"
+				change_country_flag = CELTICA_FLAG
+				change_country_tag = CTC
+			}
+			set_country_heritage = celtica_heritage
+			tribal_formable_government_change_effect = yes
+			capital_scope = {
+				capital_formable_medium_effect = yes
+				if = {
+					limit = { has_city_status = no }
+					set_city_status = city
+				}
+				else = {
+					formable_capital_modifier_normal_effect = yes
+				}
+			}
+			add_3_free_province_investments = yes
+
+			custom_tooltip = "form_celtica_claims_tooltip"
+			hidden_effect = {
+				region:gallaecia_region = {
+					every_region_province = {
+						limit = {
+							province_dominant_culture_group = celt_iberia
+							NOT = { owner = root }
+						}
+						add_claim = root
+					}
+				}
+				region:lusitania_region = {
+					every_region_province = {
+						limit = {
+							province_dominant_culture_group = celt_iberia
+							NOT = { owner = root }
+						}
+						add_claim = root
+					}
+				}
+				region:tarraconensis_region = {
+					every_region_province = {
+						limit = {
+							province_dominant_culture_group = celt_iberia
+							NOT = { owner = root }
+						}
+						add_claim = root
+					}
+				}
+				region:contestania_region = {
+					every_region_province = {
+						limit = {
+							province_dominant_culture_group = celt_iberia
+							NOT = { owner = root }
+						}
+						add_claim = root
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

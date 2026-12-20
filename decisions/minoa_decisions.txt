@@ -1,0 +1,187 @@
+﻿country_decisions = {
+
+	# The Drains of Knossos
+	minoa_drains_of_knossos = {
+
+		potential = {
+			tag = MNO
+		}
+
+		highlight = {
+			scope:province = {
+				owner = root
+				has_city_status = yes
+				NOT = { has_province_modifier = minoa_drains }
+			}
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = minoa_drains_cooldown_tt
+				NOT = { has_variable = minoa_drains_cooldown }
+			}
+			treasury >= 250
+			political_influence >= 50
+			any_owned_province = {
+				has_city_status = yes
+				NOT = { has_province_modifier = minoa_drains }
+			}
+		}
+
+		effect = {
+			add_treasury = -250
+			add_political_influence = -50
+			set_variable = {
+				name = minoa_drains_cooldown
+				days = 1825
+			}
+			if = {
+				limit = {
+					p:358 = {
+						owner = root
+						has_city_status = yes
+						NOT = { has_province_modifier = minoa_drains }
+					}
+				}
+				p:358 = {
+					add_province_modifier = {
+						name = minoa_drains
+						duration = -1
+					}
+					add_building_level = aqueduct_building
+				}
+			}
+			else = {
+				ordered_owned_province = {
+					limit = {
+						has_city_status = yes
+						NOT = { has_province_modifier = minoa_drains }
+					}
+					order_by = total_population
+					add_province_modifier = {
+						name = minoa_drains
+						duration = -1
+					}
+					add_building_level = aqueduct_building
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# Clear the Seas
+	minoa_clear_the_seas = {
+
+		potential = {
+			tag = MNO
+			NOT = { has_variable = minoa_seas_cleared }
+		}
+
+		allow = {
+			num_of_ships >= 20
+			political_influence >= 100
+		}
+
+		effect = {
+			set_variable = minoa_seas_cleared
+			add_political_influence = -100
+			custom_tooltip = minoa_clear_the_seas_tt
+			hidden_effect = {
+				trigger_event = { id = minoa.1 }
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# Establish a Pirate Haven
+	minoa_pirate_haven = {
+
+		potential = {
+			tag = MNO
+			has_variable = minoa_pirate_clients
+		}
+
+		highlight = {
+			scope:province = {
+				owner = root
+				num_of_port_building >= 1
+				NOT = { has_province_modifier = pirate_haven_modifier }
+			}
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = minoa_pirate_haven_cooldown_tt
+				NOT = { has_variable = minoa_pirate_haven_cooldown }
+			}
+			treasury >= 100
+			any_owned_province = {
+				num_of_port_building >= 1
+				NOT = { has_province_modifier = pirate_haven_modifier }
+			}
+		}
+
+		effect = {
+			add_treasury = -100
+			set_variable = {
+				name = minoa_pirate_haven_cooldown
+				days = 1825
+			}
+			custom_tooltip = minoa_pirate_haven_tt
+			hidden_effect = {
+				random_owned_province = {
+					limit = {
+						num_of_port_building >= 1
+						NOT = { has_province_modifier = pirate_haven_modifier }
+					}
+					add_permanent_province_modifier = {
+						name = pirate_haven_modifier
+						duration = -1
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The Bull-Leaping Games
+	minoa_bull_leaping = {
+
+		potential = {
+			tag = MNO
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = minoa_bull_leaping_cooldown_tt
+				NOT = { has_variable = minoa_bull_leaping_cooldown }
+			}
+			treasury >= 100
+		}
+
+		effect = {
+			add_treasury = -100
+			set_variable = {
+				name = minoa_bull_leaping_cooldown
+				days = 1460
+			}
+			custom_tooltip = minoa_bull_leaping_tt
+			hidden_effect = {
+				trigger_event = { id = minoa.2 }
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

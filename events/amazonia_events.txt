@@ -1,0 +1,33 @@
+﻿namespace = amazonia
+
+# Form Amazonia: choose the shape of the new realm
+amazonia.1 = {
+	type = country_event
+	title = "amazonia.1.t"
+	desc = "amazonia.1.desc"
+	picture = throneroom
+
+	option = {
+		name = "amazonia.1.a"
+		custom_tooltip = amazonia.1.a.tt
+		hidden_effect = {
+			if = {
+				limit = { NOT = { government = stratocratic_monarchy } }
+				change_government = stratocratic_monarchy
+				switch_government_type_event_clearup_effect = yes
+			}
+		}
+	}
+
+	option = {
+		name = "amazonia.1.b"
+		custom_tooltip = amazonia.1.b.tt
+		hidden_effect = {
+			if = {
+				limit = { NOT = { government = steppe_horde } }
+				change_government = steppe_horde
+				switch_government_type_event_clearup_effect = yes
+			}
+		}
+	}
+}

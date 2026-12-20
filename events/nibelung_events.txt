@@ -1,0 +1,69 @@
+﻿namespace = nibelung
+
+# The river keeps its secret
+nibelung.1 = {
+	type = country_event
+	title = "nibelung.1.t"
+	desc = "nibelung.1.desc"
+	picture = interesting_histories_norse_tribes
+
+	option = {
+		name = "nibelung.1.a"
+	}
+}
+
+# A small find
+nibelung.2 = {
+	type = country_event
+	title = "nibelung.2.t"
+	desc = "nibelung.2.desc"
+	picture = interesting_histories_norse_tribes
+
+	option = {
+		name = "nibelung.2.a"
+		add_treasury = 75
+	}
+}
+
+# The Hoard of the Nibelungs
+nibelung.3 = {
+	type = country_event
+	title = "nibelung.3.t"
+	desc = "nibelung.3.desc"
+	picture = interesting_histories_norse_tribes
+
+	immediate = {
+		set_global_variable = nibelung_hoard_found
+		set_variable = holds_nibelung_hoard
+	}
+
+	option = {
+		name = "nibelung.3.a"
+		add_treasury = 500
+		hidden_effect = {
+			every_country_treasure = {
+				add_to_list = pre_nibelung_treasures
+			}
+		}
+		create_country_treasure = {
+			key = treasure_nibelung_hoard
+			icon = treasure_chest
+			modifier = {
+				local_tax_modifier = 0.25
+				local_population_happiness = -0.05
+			}
+		}
+		hidden_effect = {
+			random_country_treasure = {
+				limit = {
+					NOT = { is_in_list = pre_nibelung_treasures }
+				}
+				set_global_variable = {
+					name = nibelung_hoard_treasure
+					value = this
+				}
+			}
+		}
+		custom_tooltip = nibelung_hoard_found_tt
+	}
+}

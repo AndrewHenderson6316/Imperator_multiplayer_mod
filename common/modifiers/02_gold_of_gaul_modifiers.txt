@@ -1,0 +1,19 @@
+﻿# Carasa: The Pits of Carasa (permanent province modifier)
+carasa_fist_sized_gold = {
+	base_resources = 1
+	local_tax_modifier = 0.1
+}
+
+# Tolosa: Aurum Tolosanum (20 year country modifier)
+aurum_tolosanum_curse = {
+	stability_monthly_change = -0.05
+	omen_power = -0.25
+	global_unrest = 1
+	land_morale_modifier = -0.15	# The Shadow of Arausio
+}
+
+# Tolosa: the drained lakes (10 year province modifier)
+tolosa_desecrated_lakes = {
+	local_unrest = 5
+	local_population_happiness = -0.1
+}

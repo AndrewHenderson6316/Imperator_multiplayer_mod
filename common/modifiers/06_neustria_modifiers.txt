@@ -1,0 +1,9 @@
+﻿# Neustria: Hold the Marchfield
+neustria_marchfield = {
+	land_morale_modifier = 0.1
+}
+
+# Neustria: Remember the vase at Soissons
+neustria_vase_of_soissons = {
+	discipline = 0.05
+}

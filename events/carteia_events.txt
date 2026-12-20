@@ -1,0 +1,49 @@
+﻿namespace = carteia
+
+# Sons of Two Peoples
+carteia.1 = {
+	type = country_event
+	title = carteia.1.t
+	desc = carteia.1.desc
+	picture = council_country
+
+	option = {
+		name = carteia.1.a
+		custom_tooltip = carteia_integrate_tt
+		hidden_effect = {
+			ordered_country_culture = {
+				limit = {
+					is_integrated = no
+					OR = {
+							is_culture = oretanian
+							is_culture = contestanian
+							is_culture = bastetanian
+							is_culture = ilercavonian
+							is_culture = edetanian
+							is_culture = lacetanian
+							is_culture = indiketian
+							is_culture = ausetanian
+							is_culture = turdetanian
+							is_culture = turdulian
+							is_culture = ilergetian
+							is_culture = vasconian
+					}
+				}
+				order_by = country_culture_pop_count
+				root = { integrate_country_culture = prev }
+			}
+		}
+		add_country_modifier = {
+			name = carteia_sons_of_two_peoples
+			duration = -1
+		}
+	}
+
+	option = {
+		name = carteia.1.b
+		add_country_modifier = {
+			name = carteia_latin_line
+			duration = -1
+		}
+	}
+}

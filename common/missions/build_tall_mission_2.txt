@@ -1,0 +1,948 @@
+﻿
+#################################
+#  ###
+#################################
+
+build_tall_mission = { #Fix up Region
+	header = alis_ubbo_mission_image
+	#header = mission_image_generic_greek
+	icon = cde_city_construction
+
+	repeatable = no #[Boolean] (Default no) Whether this mission is repeatable
+	
+    chance = {
+		factor = 5
+	}
+
+	potential = {
+        NOT = { has_variable = build_tall_mission }
+		is_subject = no #keep or comment out?
+		has_civil_war = no
+		num_of_cities <= 25
+		current_date >= 475.10.1
+	}
+	
+	ai_chance = { factor = 0 }
+	
+	#Saved Scopes:
+	#governorship_capital = The Starting Location of the Governor in the Governorship
+	#governorship_capital_area = The Province in which the above territory exists.
+	
+	on_potential = {
+		#ROOT = { set_variable = capital_trade_mission_ongoing } #Must be cleared in both abort and complete!
+		ROOT = {
+			set_variable = {
+				name = infra_mission_branches #Always set to 0 on potential. Otherwise bad things will happen.
+				value = 0
+			}
+		}
+		random_owned_province = {
+			limit = {
+				governorship = {
+					exists = governor_or_ruler
+					NOT = { has_variable = mission_happened_here } #Set on completion
+					NOT = { has_variable = mission_governorship_countdown }
+				}
+			}
+			governorship = {
+				save_scope_as = infra_governorship
+				ROOT = {
+						capital_scope = {
+							save_scope_as = governorship_capital
+							state = {
+								save_scope_as = governorship_capital_area
+							}
+						}
+					}
+			}
+		}
+		
+		scope:governorship_capital = {
+			if = {
+				limit = { dominant_province_culture = owner.culture }
+				set_variable = was_dominant_culture
+			}
+		}
+	}
+
+	abort = {
+		ai_mission_back_out_trigger = yes
+	}
+	
+	on_abort = {
+		custom_tooltip = general_mission_cooldown_tt
+		set_variable = {
+			name = build_tall_mission
+			days = 7300
+		}
+	}	
+	
+	on_start = {
+		
+	}
+	
+
+    build_tall_mission_task_1 = { # Begin tree by spending 25 political influence
+		icon = task_political
+
+		duration = 180
+	
+		allow = { 
+			political_influence >= 25
+		}
+
+		on_start = {
+			add_political_influence = -25
+		}
+
+		on_completion = {
+			
+		}
+	}
+
+    build_tall_mission_task_2 = { # Building cities
+		icon = task_atlas
+
+		requires = {  }
+
+		potential = {}
+
+		allow = {
+            treasury >= 250
+            political_influence >= 50
+        }
+
+		on_completion = {
+            add_country_modifier = {
+				name = founding_of_new_cities
+				duration = 730
+			}
+        }
+	}
+
+    build_tall_mission_task_3 = { # Building buildings
+		icon = task_economical
+
+		requires = { build_tall_mission_task_2 }
+
+		potential = {
+            
+        }
+
+		allow = {
+            scope:governorship_capital_area = {
+                any_state_province = {
+                    count >= 3
+					has_city_status = yes
+				}
+            }
+        }
+
+		on_completion = {
+            add_country_modifier = {
+				name = new_building_efforts
+				duration = 3650
+			}
+        }
+	}
+
+    build_tall_mission_task_4 = { # Building marketplaces
+		icon = task_zeus_cornucopia
+
+		requires = { build_tall_mission_task_3 }
+
+		potential = {}
+
+		allow = {
+            scope:governorship_capital_area = {
+                any_state_province = {
+                    count >= 3
+					has_city_status = yes
+                    num_of_commerce_building >= 2
+				}
+            }
+        }
+
+		on_completion = {
+            scope:governorship_capital_area = {
+				add_state_modifier = {
+					name = new_markets_for_merchants
+					duration = -1
+				}
+			}
+        }
+	}
+
+    build_tall_mission_task_5 = { # Building science buildings
+		icon = task_athena
+
+		requires = { build_tall_mission_task_3 }
+
+		potential = {}
+
+		allow = {
+            scope:governorship_capital_area = {
+                any_state_province = {
+                    count >= 3
+					has_city_status = yes
+                    num_of_library_building >= 1
+                    num_of_academy_building >= 1
+				}
+            }
+        }
+
+		on_completion = {
+            scope:governorship_capital_area = {
+				add_state_modifier = {
+					name = new_center_of_learning
+					duration = -1
+				}
+			}
+        }
+	}
+
+	build_tall_mission_task_6 = { # Military offense or defense choice
+		icon = task_battle
+
+		duration = 180
+
+		requires = { build_tall_mission_task_1 }
+
+		prevented_by = { 
+			build_tall_mission_task_9
+			build_tall_mission_task_12
+		}
+	
+		allow = { 
+			political_influence >= 25
+		}
+
+		on_start = {
+			add_political_influence = -25
+		}
+
+		on_completion = {
+			add_military_experience = 30
+		}
+	}
+
+	build_tall_mission_task_7 = { # Expand Army
+		icon = task_conquest
+
+		requires = { build_tall_mission_task_6 }
+
+		prevented_by = { 
+			build_tall_mission_task_15
+		}
+
+		potential = {}
+
+		allow = {
+            scope:governorship_capital = {
+				has_city_status = yes
+                num_of_military_building >= 2
+            }
+			
+        }
+
+		on_completion = {
+            scope:governorship_capital = {
+				add_province_modifier = {
+					name = new_city_land
+					duration = -1
+				}
+			}
+			add_country_modifier = {
+				name = new_center_of_offense
+			}		
+		}
+	}
+
+	build_tall_mission_task_15 = { # Expand Navy
+		icon = task_expansion
+
+		requires = { build_tall_mission_task_6 }
+
+		prevented_by = { 
+			build_tall_mission_task_7
+		}
+
+		potential = {}
+
+		allow = {
+            scope:governorship_capital = {
+				has_city_status = yes
+                num_of_port_building >= 2
+            }
+			
+        }
+
+		on_completion = {
+			scope:governorship_capital = {
+				add_province_modifier = {
+					name = new_city_land
+					duration = -1
+				}
+			}
+			add_country_modifier = {
+				name = new_center_of_navy1
+				duration = 3650
+			}
+			add_country_modifier = {
+				name = new_center_of_navy2
+				duration = -1
+			}
+		}
+	}
+
+	build_tall_mission_task_8 = { # Expand defenses
+		icon = task_battle
+
+		requires = { build_tall_mission_task_6 }
+
+		prevented_by = { 
+
+		}
+		
+		potential = {}
+
+		allow = {
+            scope:governorship_capital = {
+				has_city_status = yes
+                num_of_fortress_building >= 2
+            }
+        }
+
+		on_completion = {
+			scope:governorship_capital = {
+				add_province_modifier = {
+					name = new_city_land
+					duration = -1
+				}
+			}
+			add_country_modifier = {
+				name = new_center_of_defense
+			}
+            scope:governorship_capital = {
+				if = {
+					limit = {
+						free_building_slots >= 1
+					}
+					add_building_level = fortress_ramparts_building
+				}
+			}
+        }
+	}
+
+	build_tall_mission_task_9 = { # Economic choice
+		icon = task_zeus_cornucopia
+
+		duration = 180
+
+		requires = { build_tall_mission_task_1 }
+
+		prevented_by = { 
+			build_tall_mission_task_6
+			build_tall_mission_task_12
+		}
+	
+		allow = { 
+			political_influence >= 25
+		}
+
+		on_start = {
+			add_political_influence = -25
+		}
+
+		on_completion = {
+			add_country_modifier = {
+				name = new_economic_center
+				duration = 1825
+			}
+		}
+	}
+
+	build_tall_mission_task_10 = { # Expand trade
+		icon = task_economical
+
+		requires = { build_tall_mission_task_9 }
+
+		prevented_by = {  }
+
+		potential = {}
+
+		allow = {
+            scope:governorship_capital = {
+				has_city_status = yes
+                num_of_commerce_building >= 2
+				num_of_court_building >= 1
+				num_of_workshop_building >= 1
+            }
+			
+        }
+
+		on_completion = {
+			scope:governorship_capital = {
+				add_province_modifier = {
+					name = new_center_of_trade2
+					duration = -1
+				}
+			}
+			scope:governorship_capital_area = {
+				add_state_modifier = {
+					name = new_center_of_trade1
+					duration = -1
+				}
+			}
+		}
+	}
+
+	build_tall_mission_task_11 = { # Expand tax
+		icon = task_economical
+
+		requires = { build_tall_mission_task_9 }
+
+		prevented_by = {  }
+
+		potential = {}
+
+		allow = {
+            scope:governorship_capital = {
+				has_city_status = yes
+                num_of_town_hall_building >= 2
+				num_of_court_building >= 1
+				num_of_workshop_building >= 1
+            }
+        }
+
+		on_completion = {
+			scope:governorship_capital = {
+				add_province_modifier = {
+					name = new_center_of_tax2
+					duration = -1
+				}
+			}
+            scope:governorship_capital_area = {
+				add_state_modifier = {
+					name = new_center_of_tax1
+					duration = -1
+				}
+			}
+			
+        }
+	}
+
+	build_tall_mission_task_12 = { # Religious choice
+		icon = task_religion
+
+		duration = 180
+
+		requires = { build_tall_mission_task_1 }
+
+		prevented_by = { 
+			build_tall_mission_task_6
+			build_tall_mission_task_9
+		}
+	
+		allow = { 
+			political_influence >= 25
+		}
+
+		on_start = {
+			add_political_influence = -25
+		}
+
+		on_completion = {
+			add_country_modifier = {
+				name = new_religious_center
+				duration = 1825
+			}
+		}
+	}
+
+	build_tall_mission_task_13 = { # Increased Omen power
+		icon = task_religion
+
+		requires = { build_tall_mission_task_12 }
+
+		prevented_by = {  }
+
+		potential = {}
+
+		allow = {
+            scope:governorship_capital = {
+				has_city_status = yes
+                num_of_temple_building = 1
+				num_of_forum_building >= 2
+            }
+			
+        }
+
+		on_completion = {
+			add_country_modifier = {
+				name = new_center_of_omen
+				duration = -1
+			}
+		}
+	}
+
+	build_tall_mission_task_14 = { # Conversion and Assimilation
+		icon = task_religion
+
+		requires = { build_tall_mission_task_12 }
+
+		prevented_by = {  }
+
+		potential = {}
+
+		allow = {
+            scope:governorship_capital = {
+				has_city_status = yes
+                num_of_temple_building = 1
+				num_of_theathre_building = 1
+				num_of_academy_building >= 1
+            }
+        }
+
+		on_completion = {
+			scope:governorship_capital = {
+				add_province_modifier = {
+					name = new_center_of_religion1
+					duration = -1
+				}
+			}
+			add_country_modifier = {
+				name = new_center_of_religion2
+				duration = -1
+			}
+			
+        }
+	}
+
+	build_tall_mission_task_16 = { # Building a metropolis
+		icon = task_atlas
+
+		requires = {
+			build_tall_mission_task_18
+			build_tall_mission_task_19
+		}
+
+		# prevented_by = { build_tall_mission_task_13 }
+
+		potential = {}
+
+		allow = {
+            scope:governorship_capital = {
+				has_city_status = yes
+                num_of_used_building_slots >= 15
+				total_population >= 80
+            }
+
+			treasury >= 250
+			political_influence >= 50
+        }
+
+		on_completion = {
+			scope:governorship_capital = {
+				add_province_modifier = {
+					name = creating_the_metropolis
+					duration = 1825
+				}
+			}			
+        }
+	}
+
+	build_tall_mission_task_17 = { # Province Investments
+		icon = task_economical
+
+		requires = { build_tall_mission_task_4 }
+
+		# prevented_by = { build_tall_mission_task_13 }
+
+		potential = {}
+
+		allow = {
+            scope:governorship_capital = {
+				scope:governorship_capital_area = {
+					any_state_province = {
+						count >= 3
+						has_city_status = yes
+						num_of_used_building_slots >= 3
+					}
+				}
+            }
+
+			treasury >= 75
+			political_influence >= 25
+        }
+
+		on_completion = {
+			add_treasury = -75
+			add_political_influence = -25
+			add_3_free_province_investments = yes	
+        }
+	}
+
+	build_tall_mission_task_18 = { # Gain population
+		icon = task_happiness
+
+		requires = { build_tall_mission_task_20 }
+
+		# prevented_by = { build_tall_mission_task_13 }
+
+		potential = {}
+
+		allow = {
+            scope:governorship_capital = {
+				has_city_status = yes
+				num_of_forum_building >= 1
+				num_of_court_building >= 1
+            }
+			treasury >= 75
+			political_influence >= 50
+        }
+
+		on_completion = {
+			add_treasury = -75
+			add_political_influence = -50
+
+			scope:governorship_capital = {
+				create_state_pop = freemen
+				create_state_pop = freemen
+				create_state_pop = freemen
+				create_state_pop = citizen
+				create_state_pop = citizen
+            }
+        }
+	}
+
+	build_tall_mission_task_19 = { # Gain population
+		icon = task_happiness
+
+		requires = { build_tall_mission_task_20 }
+
+		# prevented_by = { build_tall_mission_task_13 }
+
+		potential = {}
+
+		allow = {
+            scope:governorship_capital = {
+				has_city_status = yes
+				num_of_foundry_building = 1
+				num_of_workshop_building >= 2
+            }
+			treasury >= 250
+			political_influence >= 15
+        }
+
+		on_completion = {
+			add_treasury = -250
+			add_political_influence = -15
+
+			scope:governorship_capital = {
+				create_state_pop = slaves
+				create_state_pop = slaves
+				create_state_pop = slaves
+				create_state_pop = slaves
+				create_state_pop = slaves
+            }
+        }
+	}
+
+	build_tall_mission_task_20 = { # Gain population capacity
+		icon = task_calm
+
+		requires = { build_tall_mission_task_3 }
+
+		# prevented_by = { build_tall_mission_task_13 }
+
+		potential = {}
+
+		allow = {
+            scope:governorship_capital = {
+				has_city_status = yes
+				num_of_population_building >= 1
+				num_of_aqueduct_building >= 2
+				total_population >= 50
+            }
+			treasury >= 100
+        }
+
+		on_completion = {
+			add_treasury = -100
+			
+			scope:governorship_capital = {
+				add_province_modifier = {
+					name = population_space_laws
+					duration = -1
+				}
+			}
+
+			add_2_free_province_investments = yes
+        }
+	}
+
+	build_tall_mission_task_21 = { # Increase army ability
+		icon = task_conquest
+
+		requires = { build_tall_mission_task_7 }
+
+		# prevented_by = { build_tall_mission_task_13 }
+
+		potential = {}
+
+		allow = { 
+			military_experience >= 10
+		}
+
+		on_completion = {
+			add_military_experience = -10
+
+			add_country_modifier = {
+				name = army_strength_increase
+				duration = -1
+			}
+
+			trigger_event = {
+				id = build_tall_mil_choices.1
+			}
+        }
+	}
+
+	build_tall_mission_task_22 = { # Increase siege ability
+		icon = task_heracles
+
+		requires = { build_tall_mission_task_7 }
+
+		# prevented_by = { build_tall_mission_task_13 }
+
+		potential = {}
+
+		allow = { 
+			military_experience = 10
+		}
+
+		on_completion = {
+			add_military_experience = -10
+
+			add_country_modifier = {
+				name = siege_organization
+			}
+        }
+	}
+
+	build_tall_mission_task_23 = { # Increase navy ability
+		icon = task_expansion
+
+		requires = { build_tall_mission_task_15 }
+
+		# prevented_by = { build_tall_mission_task_13 }
+
+		potential = {}
+
+		allow = { 
+			military_experience = 10
+		}
+
+		on_completion = {
+			add_military_experience = -10
+
+			add_country_modifier = {
+				name = navy_strength_increase
+			}
+        }
+	}
+	
+	build_tall_mission_task_24 = { # Expand trade
+		icon = task_calm
+
+		requires = { build_tall_mission_task_10 }
+
+		prevented_by = { }
+
+		potential = {}
+
+		allow = {
+            treasury >= 150
+			scope:governorship_capital_area = {
+				trade_routes >= 15 
+			}
+        }
+
+		on_completion = {
+			add_treasury = -150
+			
+			add_country_modifier = {
+				name = import_export_duties
+			}
+		}
+	}
+
+	build_tall_mission_task_25 = { # Expand roads
+		icon = task_atlas
+
+		requires = { build_tall_mission_task_11 }
+
+		prevented_by = { }
+
+		potential = {}
+
+		allow = {
+            treasury >= 100
+        }
+
+		on_completion = {
+			add_treasury = -100
+			
+			add_country_modifier = {
+				name = road_building_efforts
+			}
+		}
+	}
+
+	build_tall_mission_task_26 = { # Pop happiness
+		icon = task_happiness
+
+		requires = { build_tall_mission_task_14 }
+
+		prevented_by = { }
+
+		potential = {}
+
+		allow = {
+            political_influence >= 25
+
+			scope:governorship_capital_area = {
+				any_state_province = {
+					count >= 3
+					has_city_status = yes
+					num_of_theathre_building = 1
+					num_of_forum_building >= 1
+				}
+			}
+        }
+
+		on_completion = {
+			add_political_influence = -25
+			
+			add_country_modifier = {
+				name = increasing_population_happiness
+			}
+		}
+	}
+
+	build_tall_mission_task_27 = { # Pop output
+		icon = task_economical
+
+		requires = { build_tall_mission_task_5 }
+
+		prevented_by = { }
+
+		potential = {}
+
+		allow = {
+			scope:governorship_capital_area = {
+				any_state_province = {
+					count >= 3
+					has_city_status = yes
+					num_of_academy_building >= 1
+					num_of_court_building >= 1
+					num_of_forum_building >= 1
+				}
+			}
+
+            treasury >= 50
+        }
+
+		on_completion = {
+			add_treasury = -50
+			
+			add_country_modifier = {
+				name = increasing_pop_output
+			}
+		}
+	}
+
+	build_tall_mission_task_28 = { # Diety costs
+		icon = task_zeus_cornucopia
+
+		requires = { build_tall_mission_task_13 }
+
+		prevented_by = { }
+
+		potential = {}
+
+		allow = {
+            treasury >= 50
+			has_any_omen = yes
+        }
+
+		on_completion = {
+			add_treasury = -50
+			
+			add_country_modifier = {
+				name = pantheon_costs_changes
+			}
+		}
+	}
+
+	build_tall_mission_task_29 = { # Expanding metropolis
+		icon = task_zeus_cornucopia
+
+		requires = { build_tall_mission_task_16 }
+
+		prevented_by = { }
+
+		potential = {}
+
+		final = yes
+
+		allow = {
+			political_influence >= 25
+			treasury >= 50
+
+            scope:governorship_capital = {
+				has_province_rank = city_metropolis
+				num_of_commerce_building >= 3
+				num_of_forum_building >= 2
+				trade_routes >= 15 
+            }
+        }
+
+		on_completion = {
+			add_political_influence = -25
+			add_treasury = -50
+			
+			scope:governorship_capital = {
+				add_province_modifier = {
+					name = expanding_existing_trade_routes
+					duration = -1
+				}
+			}
+		}
+	}
+
+	build_tall_mission_task_30 = { # Building Holy sites
+		icon = task_zeus_cornucopia
+
+		requires = { build_tall_mission_task_28 }
+
+		prevented_by = { }
+
+		potential = {}
+
+		allow = {
+            treasury >= 50
+			num_of_deified_rulers_in_pantheon >= 2 
+        }
+
+		on_completion = {
+			add_treasury = -50
+			
+			add_country_modifier = {
+				name = holy_site_costs_changes
+			}
+		}
+	}
+
+}

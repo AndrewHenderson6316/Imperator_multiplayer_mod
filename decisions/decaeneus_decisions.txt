@@ -1,0 +1,134 @@
+﻿country_decisions = {
+
+	# Summon Decaeneus
+	decaeneus_summon = {
+
+		potential = {
+			OR = {
+				tag = CSB
+				tag = DAO
+				tag = BNA
+				tag = PYT
+				tag = ZLM
+				has_variable = dacian_parthia
+			}
+			NOT = { has_variable = decaeneus_summon_done }
+		}
+
+		allow = {
+			political_influence >= 50
+		}
+
+		effect = {
+			set_variable = decaeneus_summon_done
+			add_political_influence = -50
+			custom_tooltip = decaeneus_summon_tt
+			hidden_effect = {
+				create_character = {
+					first_name = "Decaeneus"
+					female = no
+					age = 50
+					culture = root.culture
+					religion = root.religion
+					no_traits = yes
+					save_scope_as = decaeneus_scope
+				}
+				scope:decaeneus_scope = {
+					add_zeal = 8
+					add_trait = pious
+				}
+				current_ruler = {
+					add_friend = scope:decaeneus_scope
+				}
+				set_variable = {
+					name = decaeneus_char
+					value = scope:decaeneus_scope
+				}
+			}
+			add_country_modifier = {
+				name = decaeneus_high_priest
+				duration = 3650
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# Uproot the Vines
+	decaeneus_uproot_the_vines = {
+
+		potential = {
+			OR = {
+				tag = CSB
+				tag = DAO
+				tag = BNA
+				tag = PYT
+				tag = ZLM
+				has_variable = dacian_parthia
+			}
+			has_variable = decaeneus_summon_done
+			NOT = { has_variable = decaeneus_uproot_the_vines_done }
+		}
+
+		allow = {
+			political_influence >= 100
+		}
+
+		effect = {
+			set_variable = decaeneus_uproot_the_vines_done
+			add_political_influence = -100
+			custom_tooltip = decaeneus_uproot_tt
+			hidden_effect = {
+				every_owned_province = {
+					limit = { trade_goods = wine }
+					set_trade_goods = grain
+				}
+			}
+			add_stability = 10
+			add_country_modifier = {
+				name = decaeneus_law
+				duration = -1
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The High Priest's Kingdom
+	decaeneus_high_priests_kingdom = {
+
+		potential = {
+			OR = {
+				tag = CSB
+				tag = DAO
+				tag = BNA
+				tag = PYT
+				tag = ZLM
+				has_variable = dacian_parthia
+			}
+			has_variable = decaeneus_uproot_the_vines_done
+			NOT = { has_variable = decaeneus_high_priests_kingdom_done }
+		}
+
+		allow = {
+			political_influence >= 100
+		}
+
+		effect = {
+			set_variable = decaeneus_high_priests_kingdom_done
+			add_political_influence = -100
+			custom_tooltip = decaeneus_kingdom_tt
+			hidden_effect = {
+				trigger_event = { id = decaeneus.1 }
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

@@ -1,0 +1,145 @@
+﻿country_decisions = {
+
+	# Form Llydaw (tier 1, Scoti)
+	form_llydaw = {
+
+		potential = {
+			num_of_cities >= 1
+			tag = SCX
+		}
+
+		highlight = {
+			scope:province = {
+				OR = {
+					province_id = 2150
+					province_id = 2155
+					province_id = 2152
+					province_id = 2151
+					province_id = 2160
+					province_id = 2158
+					province_id = 2159
+					province_id = 2157
+				}
+			}
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = formable_not_llydaw_exists
+				NOT = {
+					any_country = {
+						tag = LLY
+					}
+				}
+			}
+			can_form_nation_trigger = yes
+			insular_left_isles_trigger = yes
+			owns_or_subject_owns = 2150
+			owns_or_subject_owns = 2155
+			owns_or_subject_owns = 2152
+			owns_or_subject_owns = 2151
+			owns_or_subject_owns = 2160
+			owns_or_subject_owns = 2158
+			owns_or_subject_owns = 2159
+			owns_or_subject_owns = 2157
+		}
+
+		effect = {
+			custom_tooltip = "tier_1_formable_tooltip"
+			change_country_name = "LLYDAW_NAME"
+			hidden_effect = {
+				change_country_adjective = "LLYDAW_ADJECTIVE"
+				change_country_color = "llydaw_color"
+				change_country_flag = LLYDAW_FLAG
+				change_country_tag = LLY
+			}
+			custom_tooltip = helvetia_peregrina_heritage_kept_tt
+			libyan_settle_government_effect = yes
+			custom_tooltip = llydaw_capital_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { capital_scope = { province_id = 2150 } } }
+					set_capital = 2150
+				}
+			}
+			p:2150 = {
+				capital_formable_medium_effect = yes
+				formable_capital_modifier_normal_effect = yes
+			}
+			add_2_free_province_investments = yes
+
+			custom_tooltip = "form_llydaw_claims_tooltip"
+			hidden_effect = {
+				area:armorica_minoris_area = { formable_area_province_effect = yes }
+				area:armorica_centralis_area = { formable_area_province_effect = yes }
+			}
+
+			custom_tooltip = llydaw_hero_tt
+			trigger_event = llydaw.1
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The Dream of Macsen
+	llydaw_dream_of_macsen = {
+
+		potential = {
+			tag = LLY
+			NOT = { has_variable = llydaw_dream_done }
+		}
+
+		allow = {
+			political_influence >= 50
+		}
+
+		effect = {
+			set_variable = llydaw_dream_done
+			add_political_influence = -50
+			custom_tooltip = llydaw_dream_tt
+			hidden_effect = {
+				trigger_event = { id = llydaw.2 }
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The Stones of Carnac
+	llydaw_stones_of_carnac = {
+
+		potential = {
+			tag = LLY
+			NOT = { has_variable = llydaw_carnac_done }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 2148
+			}
+		}
+
+		allow = {
+			owns = 2148
+			treasury >= 100
+		}
+
+		effect = {
+			set_variable = llydaw_carnac_done
+			add_treasury = -100
+			add_stability = 5
+			add_country_modifier = {
+				name = llydaw_gathering_at_carnac
+				duration = 3650
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

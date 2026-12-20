@@ -1,0 +1,8 @@
+﻿# Madyan Empire: Enaree, cursed by Artimpasa
+enaree = {
+	type = status
+
+	prominence = 10
+	zeal = 3
+	fertility = -10
+}

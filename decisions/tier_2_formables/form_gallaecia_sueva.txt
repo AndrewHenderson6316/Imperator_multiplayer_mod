@@ -1,0 +1,105 @@
+﻿country_decisions = {
+
+	# Form Gallaecia Sueva (tier 2)
+	form_gallaecia_sueva = {
+
+		potential = {
+			num_of_cities >= 1
+			NOT = { tag = GSV }
+			country_culture_group = germanic
+			NOR = {
+				is_tier_1_formable_trigger = yes
+				is_tier_2_formable_trigger = yes
+				is_endgame_tag_trigger = yes
+			}
+			any_owned_province = {
+				OR = {
+					is_in_area = callaecia_meridionalis_area
+					is_in_area = callaecia_septentrionalis_area
+					is_in_area = aebocosia_area
+				}
+			}
+		}
+
+		highlight = {
+			scope:province = {
+				OR = {
+					is_in_area = callaecia_meridionalis_area
+					is_in_area = callaecia_septentrionalis_area
+					is_in_area = aebocosia_area
+				}
+			}
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = formable_not_gallaecia_sueva_exists
+				NOT = {
+					any_country = {
+						tag = GSV
+					}
+				}
+			}
+			can_form_nation_trigger = yes
+			owns_or_subject_owns_area = callaecia_meridionalis_area
+			owns_or_subject_owns_area = callaecia_septentrionalis_area
+			owns_or_subject_owns_area = aebocosia_area
+			owns = 1051
+		}
+
+		effect = {
+			custom_tooltip = "tier_2_formable_tooltip"
+			change_country_name = "GALLAECIA_SUEVA_NAME"
+			hidden_effect = {
+				change_country_adjective = "GALLAECIA_SUEVA_ADJECTIVE"
+				change_country_color = "gallaecia_sueva_color"
+				change_country_flag = GALLAECIA_SUEVA_FLAG
+				change_country_tag = GSV
+			}
+			set_country_heritage = gallaecia_sueva_heritage
+			if = {
+				limit = { is_monarchy = no }
+				custom_tooltip = gallaecia_sueva_monarchy_tt
+				hidden_effect = {
+					change_government = despotic_monarchy
+					switch_government_type_event_clearup_effect = yes
+				}
+			}
+			else = {
+				add_political_influence = 150
+			}
+			custom_tooltip = gallaecia_sueva_capital_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { capital_scope = { province_id = 1051 } } }
+					set_capital = 1051
+				}
+				p:1051.state = {
+					set_state_capital = 1051
+				}
+			}
+			p:1051 = {
+				capital_formable_medium_effect = yes
+				if = {
+					limit = { has_city_status = no }
+					set_city_status = city
+				}
+				else = {
+					formable_capital_modifier_normal_effect = yes
+				}
+			}
+			add_3_free_province_investments = yes
+
+			custom_tooltip = "form_gallaecia_sueva_claims_tooltip"
+			hidden_effect = {
+				area:asturia_meridionalis_area = { formable_area_province_effect = yes }
+				area:asturia_septentrionalis_area = { formable_area_province_effect = yes }
+				area:oppidania_area = { formable_area_province_effect = yes }
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

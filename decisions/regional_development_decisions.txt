@@ -1,0 +1,953 @@
+﻿country_decisions = {
+
+	# The Salt Mountain of Iuvavum (Noricum)
+	develop_salt_mountain_iuvavum = {
+
+		potential = {
+			owns = 3644
+			NOT = { has_global_variable = develop_salt_mountain_iuvavum_done }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 3644
+			}
+		}
+
+		allow = {
+			owns = 3644
+			treasury >= 100
+		}
+
+		effect = {
+			set_global_variable = develop_salt_mountain_iuvavum_done
+			add_treasury = -100
+			custom_tooltip = develop_salt_mountain_iuvavum_trade_good_tt
+			hidden_effect = {
+				p:3644 = {
+					set_trade_goods = salt
+				}
+			}
+			p:3644 = {
+				add_permanent_province_modifier = {
+					name = iuvavum_salt_mountain
+					duration = -1
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The Gold of the Norici at Anisus (Noricum)
+	develop_gold_of_anisus = {
+
+		potential = {
+			owns = 3670
+			NOT = { has_global_variable = develop_gold_of_anisus_done }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 3670
+			}
+		}
+
+		allow = {
+			owns = 3670
+			treasury >= 100
+		}
+
+		effect = {
+			set_global_variable = develop_gold_of_anisus_done
+			add_treasury = -100
+			custom_tooltip = develop_gold_of_anisus_trade_good_tt
+			hidden_effect = {
+				p:3670 = {
+					set_trade_goods = precious_metals
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The Gold Mountains of Aurariae Dacicae (Dacia)
+	develop_aurariae_dacicae = {
+
+		potential = {
+			owns = 4860
+			NOT = { has_global_variable = develop_aurariae_dacicae_done }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 4860
+			}
+		}
+
+		allow = {
+			owns = 4860
+			treasury >= 100
+		}
+
+		effect = {
+			set_global_variable = develop_aurariae_dacicae_done
+			add_treasury = -100
+			custom_tooltip = develop_aurariae_dacicae_trade_good_tt
+			hidden_effect = {
+				p:4860 = {
+					set_trade_goods = precious_metals
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The Jet of the Northern Shore (Britannia)
+	develop_jet_of_derventio = {
+
+		potential = {
+			owns = 2076
+			NOT = { has_global_variable = develop_jet_of_derventio_done }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 2076
+			}
+		}
+
+		allow = {
+			owns = 2076
+			treasury >= 100
+		}
+
+		effect = {
+			set_global_variable = develop_jet_of_derventio_done
+			add_treasury = -100
+			custom_tooltip = develop_jet_of_derventio_trade_good_tt
+			hidden_effect = {
+				p:2076 = {
+					set_trade_goods = gems
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The Scarlet Grain of Lusitania (Lusitania)
+	develop_kermes_of_emerita = {
+
+		potential = {
+			owns = 1400
+			NOT = { has_global_variable = develop_kermes_of_emerita_done }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 1400
+			}
+		}
+
+		allow = {
+			owns = 1400
+			treasury >= 100
+		}
+
+		effect = {
+			set_global_variable = develop_kermes_of_emerita_done
+			add_treasury = -100
+			custom_tooltip = develop_kermes_of_emerita_trade_good_tt
+			hidden_effect = {
+				p:1400 = {
+					set_trade_goods = dye
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The Vermilion of Sisapo (Oretania)
+	develop_vermilion_of_sisapo = {
+
+		potential = {
+			owns = 1449
+			NOT = { has_global_variable = develop_vermilion_of_sisapo_done }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 1449
+			}
+		}
+
+		allow = {
+			owns = 1449
+			treasury >= 100
+		}
+
+		effect = {
+			set_global_variable = develop_vermilion_of_sisapo_done
+			add_treasury = -100
+			custom_tooltip = develop_vermilion_of_sisapo_trade_good_tt
+			hidden_effect = {
+				p:1449 = {
+					set_trade_goods = cinnabar
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The Woad of the Britons (Britannia)
+	develop_woad_of_the_britons = {
+
+		potential = {
+			owns = 2032
+			NOT = { has_global_variable = develop_woad_of_the_britons_done }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 2032
+			}
+		}
+
+		allow = {
+			owns = 2032
+			treasury >= 100
+		}
+
+		effect = {
+			set_global_variable = develop_woad_of_the_britons_done
+			add_treasury = -100
+			custom_tooltip = develop_woad_of_the_britons_trade_good_tt
+			hidden_effect = {
+				p:2032 = {
+					set_trade_goods = woad
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The Oil of Baetica (Baetica)
+	develop_oil_of_baetica = {
+
+		potential = {
+			owns = 1377
+			NOT = { has_global_variable = develop_oil_of_baetica_done }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 1377
+			}
+		}
+
+		allow = {
+			owns = 1377
+			treasury >= 100
+		}
+
+		effect = {
+			set_global_variable = develop_oil_of_baetica_done
+			add_treasury = -100
+			custom_tooltip = develop_oil_of_baetica_trade_good_tt
+			hidden_effect = {
+				p:1377 = {
+					set_trade_goods = olive
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The Vineyards of Chersonesos (Taurica)
+	develop_vineyards_of_chersonesos = {
+
+		potential = {
+			owns = 4538
+			NOT = { has_global_variable = develop_vineyards_of_chersonesos_done }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 4538
+			}
+		}
+
+		allow = {
+			owns = 4538
+			treasury >= 100
+		}
+
+		effect = {
+			set_global_variable = develop_vineyards_of_chersonesos_done
+			add_treasury = -100
+			custom_tooltip = develop_vineyards_of_chersonesos_trade_good_tt
+			hidden_effect = {
+				p:4538 = {
+					set_trade_goods = wine
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The Fisheries of Maeotis (Sarmatia)
+	expand_fisheries_of_maeotis = {
+
+		potential = {
+			owns = 4560
+			NOT = { has_global_variable = expand_fisheries_of_maeotis_done }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 4560
+			}
+		}
+
+		allow = {
+			owns = 4560
+			treasury >= 100
+		}
+
+		effect = {
+			set_global_variable = expand_fisheries_of_maeotis_done
+			add_treasury = -100
+			p:4560 = {
+				add_permanent_province_modifier = {
+					name = maeotis_fisheries
+					duration = -1
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The Fish-Salting Works of Baelo (Baetica)
+	expand_fish_salting_of_baelo = {
+
+		potential = {
+			owns = 1347
+			NOT = { has_global_variable = expand_fish_salting_of_baelo_done }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 1347
+			}
+		}
+
+		allow = {
+			owns = 1347
+			treasury >= 100
+		}
+
+		effect = {
+			set_global_variable = expand_fish_salting_of_baelo_done
+			add_treasury = -100
+			p:1347 = {
+				add_permanent_province_modifier = {
+					name = baelo_fish_salting
+					duration = -1
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The Hemp of the Scythians (Scythia)
+	expand_hemp_of_the_scythians = {
+
+		potential = {
+			owns = 6104
+			NOT = { has_global_variable = expand_hemp_of_the_scythians_done }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 6104
+			}
+		}
+
+		allow = {
+			owns = 6104
+			treasury >= 100
+		}
+
+		effect = {
+			set_global_variable = expand_hemp_of_the_scythians_done
+			add_treasury = -100
+			p:6104 = {
+				add_permanent_province_modifier = {
+					name = scythian_hemp_fields
+					duration = -1
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The Asturcones (Asturia)
+	expand_asturcones = {
+
+		potential = {
+			owns = 1045
+			NOT = { has_global_variable = expand_asturcones_done }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 1045
+			}
+		}
+
+		allow = {
+			owns = 1045
+			treasury >= 100
+		}
+
+		effect = {
+			set_global_variable = expand_asturcones_done
+			add_treasury = -100
+			p:1045 = {
+				add_permanent_province_modifier = {
+					name = asturcones_studs
+					duration = -1
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The Furs of the Budini (Borysthenia)
+	expand_furs_of_the_budini = {
+
+		potential = {
+			owns = 8564
+			NOT = { has_global_variable = expand_furs_of_the_budini_done }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 8564
+			}
+		}
+
+		allow = {
+			owns = 8564
+			treasury >= 100
+		}
+
+		effect = {
+			set_global_variable = expand_furs_of_the_budini_done
+			add_treasury = -100
+			p:8564 = {
+				add_permanent_province_modifier = {
+					name = budini_fur_trade
+					duration = -1
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The Cloaks of the Nervii (Belgica)
+	develop_cloaks_of_the_nervii = {
+
+		potential = {
+			owns = 3704
+			NOT = { has_global_variable = develop_cloaks_of_the_nervii_done }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 3704
+			}
+		}
+
+		allow = {
+			owns = 3704
+			treasury >= 100
+		}
+
+		effect = {
+			set_global_variable = develop_cloaks_of_the_nervii_done
+			add_treasury = -100
+			custom_tooltip = develop_cloaks_of_the_nervii_trade_good_tt
+			hidden_effect = {
+				p:3704 = {
+					set_trade_goods = cloth
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The Marble of the Pyrenees (Aquitania)
+	develop_marble_of_the_pyrenees = {
+
+		potential = {
+			owns = 2252
+			NOT = { has_global_variable = develop_marble_of_the_pyrenees_done }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 2252
+			}
+		}
+
+		allow = {
+			owns = 2252
+			treasury >= 100
+		}
+
+		effect = {
+			set_global_variable = develop_marble_of_the_pyrenees_done
+			add_treasury = -100
+			custom_tooltip = develop_marble_of_the_pyrenees_trade_good_tt
+			hidden_effect = {
+				p:2252 = {
+					set_trade_goods = marble
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The Silver of Castulo (Oretania)
+	develop_silver_of_castulo = {
+
+		potential = {
+			owns = 1381
+			NOT = { has_global_variable = develop_silver_of_castulo_done }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 1381
+			}
+		}
+
+		allow = {
+			owns = 1381
+			treasury >= 100
+		}
+
+		effect = {
+			set_global_variable = develop_silver_of_castulo_done
+			add_treasury = -100
+			custom_tooltip = develop_silver_of_castulo_trade_good_tt
+			hidden_effect = {
+				p:1381 = {
+					set_trade_goods = precious_metals
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# Bring Down the Mountain (Asturia)
+	develop_las_medulas = {
+
+		potential = {
+			owns = 1127
+			NOT = { has_global_variable = develop_las_medulas_done }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 1127
+			}
+		}
+
+		allow = {
+			owns = 1127
+			treasury >= 100
+		}
+
+		effect = {
+			set_global_variable = develop_las_medulas_done
+			add_treasury = -100
+			custom_tooltip = develop_las_medulas_trade_good_tt
+			hidden_effect = {
+				p:1127 = {
+					set_trade_goods = precious_metals
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The Lead of the Mendips (Britannia)
+	develop_lead_of_the_mendips = {
+
+		potential = {
+			owns = 2005
+			NOT = { has_global_variable = develop_lead_of_the_mendips_done }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 2005
+			}
+		}
+
+		allow = {
+			owns = 2005
+			treasury >= 100
+		}
+
+		effect = {
+			set_global_variable = develop_lead_of_the_mendips_done
+			add_treasury = -100
+			custom_tooltip = develop_lead_of_the_mendips_trade_good_tt
+			hidden_effect = {
+				p:2005 = {
+					set_trade_goods = base_metals
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The Bog Iron of Jutland (Germania)
+	develop_bog_iron_of_jutland = {
+
+		potential = {
+			owns = 3878
+			NOT = { has_global_variable = develop_bog_iron_of_jutland_done }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 3878
+			}
+		}
+
+		allow = {
+			owns = 3878
+			treasury >= 100
+		}
+
+		effect = {
+			set_global_variable = develop_bog_iron_of_jutland_done
+			add_treasury = -100
+			custom_tooltip = develop_bog_iron_of_jutland_trade_good_tt
+			hidden_effect = {
+				p:3878 = {
+					set_trade_goods = iron
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# Noric Steel (Noricum)
+	expand_noric_steel = {
+
+		potential = {
+			owns = 3672
+			NOT = { has_global_variable = expand_noric_steel_done }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 3672
+			}
+		}
+
+		allow = {
+			owns = 3672
+			treasury >= 100
+		}
+
+		effect = {
+			set_global_variable = expand_noric_steel_done
+			add_treasury = -100
+			p:3672 = {
+				add_permanent_province_modifier = {
+					name = noric_steel_forges
+					duration = -1
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The Mines of Mount Pangaion (Thrace)
+	develop_mines_of_pangaion = {
+
+		potential = {
+			owns = 364
+			NOT = { has_global_variable = develop_mines_of_pangaion_done }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 364
+			}
+		}
+
+		allow = {
+			owns = 364
+			treasury >= 100
+		}
+
+		effect = {
+			set_global_variable = develop_mines_of_pangaion_done
+			add_treasury = -100
+			custom_tooltip = develop_mines_of_pangaion_trade_good_tt
+			hidden_effect = {
+				p:364 = {
+					set_trade_goods = precious_metals
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The Gold of Ampelum (Dacia)
+	develop_gold_of_ampelum = {
+
+		potential = {
+			owns = 4289
+			NOT = { has_global_variable = develop_gold_of_ampelum_done }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 4289
+			}
+		}
+
+		allow = {
+			owns = 4289
+			treasury >= 100
+		}
+
+		effect = {
+			set_global_variable = develop_gold_of_ampelum_done
+			add_treasury = -100
+			custom_tooltip = develop_gold_of_ampelum_trade_good_tt
+			hidden_effect = {
+				p:4289 = {
+					set_trade_goods = precious_metals
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# Expand the Gold of Dolaucothi (Britannia)
+	expand_gold_of_dolaucothi = {
+
+		potential = {
+			owns = 2096
+			NOT = { has_global_variable = expand_gold_of_dolaucothi_done }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 2096
+			}
+		}
+
+		allow = {
+			owns = 2096
+			treasury >= 100
+		}
+
+		effect = {
+			set_global_variable = expand_gold_of_dolaucothi_done
+			add_treasury = -100
+			p:2096 = {
+				add_permanent_province_modifier = {
+					name = dolaucothi_gold_works
+					duration = -1
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The Salt of Porolissum (Dacia)
+	develop_salt_of_porolissum = {
+
+		potential = {
+			owns = 4297
+			NOT = { has_global_variable = develop_salt_of_porolissum_done }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 4297
+			}
+		}
+
+		allow = {
+			owns = 4297
+			treasury >= 100
+		}
+
+		effect = {
+			set_global_variable = develop_salt_of_porolissum_done
+			add_treasury = -100
+			custom_tooltip = develop_salt_of_porolissum_trade_good_tt
+			hidden_effect = {
+				p:4297 = {
+					set_trade_goods = salt
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The Tin Road to Ictis (Britannia)
+	expand_tin_road_to_ictis = {
+
+		potential = {
+			owns = 2002
+			NOT = { has_global_variable = expand_tin_road_to_ictis_done }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 2002
+			}
+		}
+
+		allow = {
+			owns = 2002
+			treasury >= 100
+		}
+
+		effect = {
+			set_global_variable = expand_tin_road_to_ictis_done
+			add_treasury = -100
+			p:2002 = {
+				add_permanent_province_modifier = {
+					name = tin_road_to_ictis
+					duration = -1
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The Forges of Sarmizegetusa (Dacia)
+	develop_forges_of_sarmizegetusa = {
+
+		potential = {
+			owns = 4282
+			NOT = { has_global_variable = develop_forges_of_sarmizegetusa_done }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 4282
+			}
+		}
+
+		allow = {
+			owns = 4282
+			treasury >= 100
+		}
+
+		effect = {
+			set_global_variable = develop_forges_of_sarmizegetusa_done
+			add_treasury = -100
+			custom_tooltip = develop_forges_of_sarmizegetusa_trade_good_tt
+			hidden_effect = {
+				p:4282 = {
+					set_trade_goods = iron
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

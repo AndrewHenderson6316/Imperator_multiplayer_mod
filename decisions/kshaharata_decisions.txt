@@ -1,0 +1,201 @@
+﻿country_decisions = {
+
+	# The Sudarshana Lake
+	kshaharata_sudarshana_lake = {
+
+		potential = {
+			tag = KHR
+			NOT = { has_variable = kshaharata_sudarshana_built }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 6818
+			}
+		}
+
+		allow = {
+			owns = 6818
+			treasury >= 300
+		}
+
+		effect = {
+			set_variable = kshaharata_sudarshana_built
+			add_treasury = -300
+			p:6818 = {
+				add_province_modifier = {
+					name = kshaharata_sudarshana_dam
+					duration = -1
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The Junagadh Inscription
+	kshaharata_junagadh_inscription = {
+
+		potential = {
+			tag = KHR
+			has_variable = kshaharata_sudarshana_built
+			NOT = { has_variable = kshaharata_inscription }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 6818
+			}
+		}
+
+		allow = {
+			owns = 6818
+			political_influence >= 100
+		}
+
+		effect = {
+			set_variable = kshaharata_inscription
+			add_political_influence = -100
+			custom_tooltip = kshaharata_inscription_tt
+			hidden_effect = {
+				trigger_event = { id = kshaharata.1 }
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The Port of Barygaza
+	kshaharata_port_of_barygaza = {
+
+		potential = {
+			tag = KHR
+			NOT = { has_variable = kshaharata_barygaza }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 6859
+			}
+		}
+
+		allow = {
+			owns = 6859
+			treasury >= 250
+			p:6859 = {
+				num_of_port_building >= 1
+			}
+		}
+
+		effect = {
+			set_variable = kshaharata_barygaza
+			add_treasury = -250
+			add_country_modifier = {
+				name = kshaharata_yavana_trade
+				duration = -1
+			}
+			p:6859.state = {
+				add_state_modifier = {
+					name = kshaharata_barygaza_port
+					duration = -1
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# Proclaim the Saka Era
+	kshaharata_saka_era = {
+
+		potential = {
+			tag = KHR
+			NOT = { has_variable = kshaharata_saka_era }
+		}
+
+		allow = {
+			political_influence >= 100
+			stability >= 50
+		}
+
+		effect = {
+			set_variable = kshaharata_saka_era
+			add_political_influence = -100
+			add_country_modifier = {
+				name = kshaharata_saka_era_mod
+				duration = -1
+			}
+			if = {
+				limit = { is_monarchy = yes }
+				add_country_modifier = {
+					name = kshaharata_saka_era_kings
+					duration = -1
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = kshaharata_saka_era_lords
+					duration = -1
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# The Council of Satraps
+	kshaharata_council_of_satraps = {
+
+		potential = {
+			tag = KHR
+			NOT = { has_variable = kshaharata_council }
+			has_variable = kshaharata_house_count
+			var:kshaharata_house_count >= 3
+		}
+
+		allow = {
+			political_influence >= 200
+			stability >= 40
+		}
+
+		effect = {
+			set_variable = kshaharata_council
+			add_political_influence = -200
+			if = {
+				limit = { NOT = { government = aristocratic_republic } }
+				change_government = aristocratic_republic
+				switch_government_type_event_clearup_effect = yes
+			}
+			remove_country_modifier = kshaharata_rival_house
+			remove_variable = kshaharata_rival_active
+			remove_country_modifier = kshaharata_rule_kshaharata
+			remove_variable = kshaharata_ruling_kshaharata
+			remove_country_modifier = kshaharata_rule_kardamaka
+			remove_variable = kshaharata_ruling_kardamaka
+			remove_country_modifier = kshaharata_rule_rudrasimha
+			remove_variable = kshaharata_ruling_rudrasimha
+			custom_tooltip = kshaharata_council_loyalty_tt
+			hidden_effect = {
+				every_character = {
+					remove_loyalty = kshaharata_rival_house_l
+				}
+			}
+			add_country_modifier = {
+				name = kshaharata_council
+				duration = -1
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

@@ -1,0 +1,194 @@
+﻿country_decisions = {
+
+	# Form Nova Roma (tier 1, Sacrani)
+	form_nova_roma = {
+
+		potential = {
+			num_of_cities >= 1
+			tag = SCR
+		}
+
+		highlight = {
+			scope:province = {
+				OR = {
+					province_id = 1453
+					province_id = 345
+					province_id = 341
+					province_id = 240
+				}
+			}
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = formable_not_nova_roma_exists
+				NOT = {
+					any_country = {
+						tag = NVR
+					}
+				}
+			}
+			can_form_nation_trigger = yes
+			latin_left_italy_trigger = yes
+			owns_or_subject_owns = 1453
+			owns_or_subject_owns = 345
+			owns_or_subject_owns = 341
+			owns_or_subject_owns = 240
+		}
+
+		effect = {
+			custom_tooltip = "tier_1_formable_tooltip"
+			change_country_name = "NOVA_ROMA_NAME"
+			hidden_effect = {
+				change_country_adjective = "NOVA_ROMA_ADJECTIVE"
+				change_country_color = "nova_roma_color"
+				change_country_flag = NOVA_ROMA_FLAG
+				change_country_tag = NVR
+			}
+			custom_tooltip = helvetia_peregrina_heritage_kept_tt
+			libyan_settle_government_effect = yes
+			custom_tooltip = nova_roma_capital_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { capital_scope = { province_id = 1453 } } }
+					set_capital = 1453
+				}
+			}
+			p:1453 = {
+				capital_formable_medium_effect = yes
+				formable_capital_modifier_normal_effect = yes
+			}
+			add_2_free_province_investments = yes
+
+			custom_tooltip = "form_nova_roma_claims_tooltip"
+			hidden_effect = {
+				area:europa_area = { formable_area_province_effect = yes }
+				area:bithynia_inferior_area = { formable_area_province_effect = yes }
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# Found Constantinople
+	nova_roma_found_constantinople = {
+
+		potential = {
+			OR = {
+				tag = NVR
+				tag = IRO
+			}
+			NOT = { has_variable = nova_roma_constantinople_founded }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 1453
+			}
+		}
+
+		allow = {
+			owns = 1453
+			p:1453 = { total_population >= 80 }
+			treasury >= 500
+			political_influence >= 50
+		}
+
+		effect = {
+			set_variable = nova_roma_constantinople_founded
+			add_treasury = -500
+			add_political_influence = -50
+			p:1453 = {
+				change_province_name = "Constantinople"
+				set_city_status = city_metropolis
+				add_permanent_province_modifier = {
+					name = nova_roma_city_of_constantine
+					duration = -1
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# Raise the Land Walls
+	nova_roma_land_walls = {
+
+		potential = {
+			OR = {
+				tag = NVR
+				tag = IRO
+			}
+			has_variable = nova_roma_constantinople_founded
+			NOT = { has_variable = nova_roma_walls_built }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 1453
+			}
+		}
+
+		allow = {
+			owns = 1453
+			treasury >= 300
+		}
+
+		effect = {
+			set_variable = nova_roma_walls_built
+			add_treasury = -300
+			p:1453 = {
+				add_building_level = fortress_building
+				add_building_level = fortress_building
+				add_permanent_province_modifier = {
+					name = nova_roma_land_walls_mod
+					duration = -1
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# Harbours of the Golden Horn
+	nova_roma_golden_horn = {
+
+		potential = {
+			OR = {
+				tag = NVR
+				tag = IRO
+			}
+			NOT = { has_variable = nova_roma_golden_horn_done }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 1453
+			}
+		}
+
+		allow = {
+			owns = 1453
+			treasury >= 200
+		}
+
+		effect = {
+			set_variable = nova_roma_golden_horn_done
+			add_treasury = -200
+			add_country_modifier = {
+				name = nova_roma_golden_horn_mod
+				duration = -1
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

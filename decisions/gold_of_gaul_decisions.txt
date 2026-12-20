@@ -1,0 +1,119 @@
+﻿country_decisions = {
+
+	# The Pits of Carasa (Tarbelli gold, Strabo 4.2.1)
+	# Open to whoever owns Carasa, regardless of culture.
+	carasa_gold_pits_decision = {
+
+		potential = {
+			num_of_cities >= 1
+			NOT = { has_global_variable = carasa_gold_pits_opened }
+			owns_or_subject_owns = 2244
+		}
+
+		highlight = {
+			scope:province = {
+				this = p:2244
+			}
+		}
+
+		allow = {
+			owns = 2244
+			custom_tooltip = {
+				text = carasa_gold_pits_mine_tt
+				p:2244 = { num_of_slave_mine_building >= 1 }
+			}
+			treasury >= 100
+		}
+
+		effect = {
+			set_global_variable = carasa_gold_pits_opened
+			add_treasury = -100
+			p:2244 = {
+				add_permanent_province_modifier = {
+					name = carasa_fist_sized_gold
+					duration = -1
+				}
+			}
+			# Like Thasos: send up to 2 slaves from the capital to work the pits
+			custom_tooltip = carasa_gold_pits_slaves_tt
+			hidden_effect = {
+				capital_scope = {
+					if = {
+						limit = {
+							NOT = { this = p:2244 }
+							any_pops_in_province = { pop_type = slaves }
+						}
+						while = {
+							count = 2
+							limit = {
+								any_pops_in_province = { pop_type = slaves }
+							}
+							random_pops_in_province = {
+								limit = { pop_type = slaves }
+								move_pop = p:2244
+							}
+						}
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+
+	# The Sacred Lakes of Tolosa (Strabo 4.1.13, citing Posidonius)
+	# The gold is in the lakes from game start. Whoever owns Tolosa may take it, once per game.
+	plunder_sacred_lakes_of_tolosa = {
+
+		potential = {
+			num_of_cities >= 1
+			NOT = { has_global_variable = tolosa_lakes_plundered }
+			owns = 2265
+		}
+
+		highlight = {
+			scope:province = {
+				this = p:2265
+			}
+		}
+
+		allow = {
+			owns = 2265
+		}
+
+		effect = {
+			set_global_variable = tolosa_lakes_plundered
+
+			add_treasury = 2000
+			add_stability = -15
+
+			add_country_modifier = {
+				name = aurum_tolosanum_curse
+				duration = 7300
+			}
+			custom_tooltip = aurum_tolosanum_arausio_tt
+
+			p:2265 = {
+				add_province_modifier = {
+					name = tolosa_desecrated_lakes
+					duration = 3650
+				}
+			}
+
+			custom_tooltip = aurum_tolosanum_caravan_tt
+			hidden_effect = {
+				trigger_event = {
+					id = gold_of_gaul.1
+					days = { 60 120 }
+				}
+			}
+		}
+
+		# The AI never takes the gold, so the temptation stays a player choice.
+		ai_will_do = {
+			base = 0
+		}
+	}
+}

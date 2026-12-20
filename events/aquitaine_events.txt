@@ -1,0 +1,27 @@
+﻿namespace = aquitaine
+
+# Summon the Dukes of Aquitaine
+aquitaine.1 = {
+	type = country_event
+	title = "aquitaine.1.t"
+	desc = "aquitaine.1.desc"
+	picture = throneroom
+
+	option = {
+		name = "aquitaine.1.a"
+		add_country_modifier = {
+			name = aquitaine_ducal_privileges
+			duration = 3650
+		}
+	}
+
+	option = {
+		name = "aquitaine.1.b"
+		add_tyranny = 10
+		add_stability = -5
+		add_country_modifier = {
+			name = aquitaine_dukes_humbled
+			duration = 3650
+		}
+	}
+}

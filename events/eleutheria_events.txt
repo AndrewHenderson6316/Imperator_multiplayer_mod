@@ -1,0 +1,84 @@
+﻿namespace = eleutheria
+
+# Spartacus
+eleutheria.1 = {
+	type = country_event
+	title = "eleutheria.1.t"
+	desc = "eleutheria.1.desc"
+	picture = gladiators
+
+	option = {
+		name = "eleutheria.1.a"
+		custom_tooltip = eleutheria.1.a.tt
+		hidden_effect = {
+			create_character = {
+				first_name = "Spartacus"
+				female = no
+				age = 30
+				culture = root.culture
+				religion = root.religion
+				no_traits = yes
+				save_scope_as = eleutheria_spartacus
+			}
+			scope:eleutheria_spartacus = {
+				add_martial = 7
+				add_charisma = 4
+				add_trait = brave
+				add_trait = tactician
+				add_trait = founder
+			}
+			create_family = scope:eleutheria_spartacus
+			set_as_ruler = scope:eleutheria_spartacus
+		}
+	}
+
+	option = {
+		name = "eleutheria.1.b"
+		custom_tooltip = eleutheria.1.b.tt
+		hidden_effect = {
+			create_character = {
+				first_name = "Spartacus"
+				female = no
+				age = 30
+				culture = root.culture
+				religion = root.religion
+				no_traits = yes
+				save_scope_as = eleutheria_spartacus
+			}
+			scope:eleutheria_spartacus = {
+				add_martial = 7
+				add_charisma = 4
+				add_trait = brave
+				add_trait = tactician
+				add_trait = founder
+			}
+			current_ruler = {
+				add_friend = scope:eleutheria_spartacus
+			}
+		}
+	}
+}
+
+# Eleuthereus, the Liberator
+eleutheria.2 = {
+	type = country_event
+	title = "eleutheria.2.t"
+	desc = "eleutheria.2.desc"
+	picture = romans_marching
+
+	option = {
+		name = "eleutheria.2.a"
+		add_country_modifier = {
+			name = eleutheria_march_on_rome
+			duration = -1
+		}
+	}
+
+	option = {
+		name = "eleutheria.2.b"
+		add_country_modifier = {
+			name = eleutheria_guard_the_free_land
+			duration = -1
+		}
+	}
+}

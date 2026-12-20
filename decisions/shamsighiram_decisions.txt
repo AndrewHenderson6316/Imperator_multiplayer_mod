@@ -1,0 +1,147 @@
+﻿country_decisions = {
+
+	# Proclaim al-Shams al-Ghalib
+	shamsighiram_sol_invictus = {
+
+		potential = {
+			tag = SHM
+			NOT = { has_variable = sol_invictus_proclaimed }
+		}
+
+		allow = {
+			political_influence >= 100
+		}
+
+		effect = {
+			set_variable = sol_invictus_proclaimed
+			add_political_influence = -100
+			custom_tooltip = shamsighiram_sol_invictus_tt
+			hidden_effect = {
+				add_deity_to_pantheon = {
+					deity = deity:omen_sol_invictus_elagabal
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# Raise the Emesene Archers
+	shamsighiram_emesene_archers = {
+
+		potential = {
+			tag = SHM
+			NOT = { has_variable = cohors_hemesenorum_raised }
+		}
+
+		highlight = {
+			scope:province = {
+				province_id = 774
+			}
+		}
+
+		allow = {
+			treasury >= 300
+			political_influence >= 50
+			manpower >= 20
+			owns = 774
+			capital_scope = {
+				is_in_region = syria_region
+			}
+			custom_tooltip = {
+				text = shamsighiram_no_syrian_legion_tt
+				NOT = {
+					any_unit = {
+						has_legion_trigger = yes
+						legion = p:774.governorship.legion
+					}
+				}
+			}
+		}
+
+		effect = {
+			set_variable = cohors_hemesenorum_raised
+			add_treasury = -300
+			add_political_influence = -50
+			add_manpower = -20
+			custom_tooltip = shamsighiram_emesene_reform_tt
+			if = {
+				limit = {
+					NOR = {
+						has_law = work_for_the_best
+						has_law = standing_army_law
+					}
+				}
+				change_law = work_for_the_best
+			}
+			add_country_modifier = {
+				name = shamsighiram_emesene_reform
+				duration = -1
+			}
+			custom_tooltip = shamsighiram_emesene_archers_tt
+			hidden_effect = {
+				create_character = {
+					first_name = "Sohaemus"
+					female = no
+					age = 38
+					culture = root.culture
+					religion = root.religion
+					no_traits = yes
+					save_scope_as = emesene_general
+				}
+				scope:emesene_general = {
+					add_trait = disciplined
+					add_trait = zealous
+					while = {
+						limit = { martial < 15 }
+						add_martial = 1
+					}
+					while = {
+						limit = { martial > 15 }
+						add_martial = -1
+					}
+				}
+				p:774.governorship = {
+					raise_legion = {
+						create_unit = {
+							name = "Bows of Elagabal"
+							commander = scope:emesene_general
+							location = p:774
+							add_subunit = archers
+							add_subunit = archers
+							add_subunit = archers
+							add_subunit = archers
+							add_subunit = archers
+							add_subunit = archers
+							add_subunit = archers
+							add_subunit = archers
+							add_subunit = archers
+							add_subunit = archers
+							add_subunit = archers
+							add_subunit = archers
+							add_subunit = archers
+							add_subunit = archers
+							add_subunit = archers
+							add_subunit = archers
+							add_subunit = archers
+							add_subunit = archers
+							add_subunit = archers
+							add_subunit = archers
+							add_subunit = supply_train
+							add_subunit = supply_train
+							legion = {
+								add_commander = scope:emesene_general
+							}
+						}
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

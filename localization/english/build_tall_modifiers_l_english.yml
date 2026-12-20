@@ -1,0 +1,53 @@
+﻿l_english:
+
+	#### Build Tall Missions
+
+	founding_of_new_cities:0 "Founding of New Cities"
+	new_building_efforts:0 "New Building Efforts"
+	new_markets_for_merchants:0 "Market Creation"
+	new_center_of_learning:0 "Schools of Learning"
+	new_center_of_defense:0 "Defensive Efforts"
+	new_center_of_offense:0 "Army Organization"
+	new_center_of_trade1:0 "New Trade Routes"
+	new_center_of_trade2:0 "Clearance for Markets"
+	new_center_of_tax1:0 "National Taxation System"
+	new_center_of_tax2:0 "City-wide Tax Offices"
+	new_economic_center:0 "Expanded Commerce Efforts"
+	new_religious_center:0 "Increased Temple Funding"
+	new_center_of_religion1:0 "City-wide Integration Office"
+	new_center_of_religion2:0 "National Integration System"
+	new_center_of_omen:0 "Expansion of Religious Influence"
+	new_center_of_navy1:0 "Recruiting Master Shipwrights"
+	new_center_of_navy2:0 "Improved Maintenance Training"
+	new_city_land:0 "Land Expansion"
+	creating_the_metropolis:0 "Creating a Capital"
+	population_space_laws:0 "Clearing Extra Land"
+	army_strength_increase:0 "Army Training Regime"
+	siege_organization:0 "Siege Planning"
+	navy_strength_increase:0 "Naval Training Regime"
+	import_export_duties:0 "Import/Export Duties"
+	road_building_efforts:0 "Road Building Standardization"
+	increasing_population_happiness:0 "National Games"
+	increasing_pop_output:0 "Organizing Population Efforts"
+	pantheon_costs_changes:0 "Expanding our Pantheon"
+	expanding_existing_trade_routes:0 "Expanding Trade Routes"
+
+	heavy_infantry_training:0 "Heavy Infantry Training"
+	light_infantry_training:0 "Light Infantry Training"
+	heavy_cavalry_training:0 "Heavy Cavalry Training"
+	light_cavalry_training:0 "Light Cavalry Training"
+	archer_training:0 "Archer Training"
+
+	raise_legion_cost_modifier:0 "Legion Creation Cost"
+	price_sacrifice_cost_modifier:0 "Perform Divine Sacrifice Cost"
+	holy_site_costs_changes:0 "Building New Holy Sites"
+
+ 	#Events
+	build_tall_mil_choices.1.title:0 "Focused Training"
+	build_tall_mil_choices.1.desc:0 "We have begun building an army and now must focus on the troops we would like to develop."
+
+	build_tall_mil_choices.1.a:0 "A solid core of Heavy Infantry."
+	build_tall_mil_choices.1.b:0 "The Light Infantry phalanx."
+	build_tall_mil_choices.1.c:0 "Heavy Cavalry will lead the charge."
+	build_tall_mil_choices.1.d:0 "A flanking force of Light Cavalry."
+	build_tall_mil_choices.1.e:0 "Improved Archers would be best."

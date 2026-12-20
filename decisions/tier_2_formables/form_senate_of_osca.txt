@@ -1,0 +1,93 @@
+﻿country_decisions = {
+
+	# Form the Senate of Osca (tier 2)
+	form_senate_of_osca = {
+
+		potential = {
+			primary_culture = roman
+			NOT = { tag = ROM }
+			NOT = { tag = OSC }
+			NOT = {
+				any_country = {
+					tag = OSC
+				}
+			}
+			capital_scope = {
+				OR = {
+					is_in_region = tarraconensis_region
+					is_in_region = contestania_region
+					is_in_region = baetica_region
+					is_in_region = lusitania_region
+					is_in_region = gallaecia_region
+				}
+			}
+		}
+
+		highlight = {
+			scope:province = {
+				OR = {
+					is_in_area = vasconia_area
+					is_in_area = ilergetia_area
+					is_in_area = vardulia_area
+				}
+			}
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = formable_not_osca_exists
+				NOT = {
+					any_country = {
+						tag = OSC
+					}
+				}
+			}
+			can_form_nation_trigger = yes
+			owns_or_subject_owns_area = vasconia_area
+			owns_or_subject_owns_area = ilergetia_area
+			owns_or_subject_owns_area = vardulia_area
+		}
+
+		effect = {
+			custom_tooltip = "tier_2_formable_tooltip"
+			change_country_name = "OSCA_NAME"
+			hidden_effect = {
+				change_country_adjective = "OSCA_ADJECTIVE"
+				change_country_color = "osca_color"
+				change_country_flag = OSCA_FLAG
+				change_country_tag = OSC
+			}
+			set_country_heritage = osca_heritage
+			if = {
+				limit = { NOT = { government = aristocratic_republic } }
+				change_government = aristocratic_republic
+				switch_government_type_event_clearup_effect = yes
+			}
+			custom_tooltip = osca_capital_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { capital_scope = { province_id = 1014 } } }
+					set_capital = 1014
+				}
+				p:1014.state = {
+					set_state_capital = 1014
+				}
+			}
+			p:1014 = {
+				establish_city_effect = yes
+				capital_formable_medium_effect = yes
+				formable_capital_modifier_normal_effect = yes
+			}
+			add_3_free_province_investments = yes
+
+			custom_tooltip = "form_osca_claims_tooltip"
+			hidden_effect = {
+				region:tarraconensis_region = { formable_region_province_effect = yes }
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

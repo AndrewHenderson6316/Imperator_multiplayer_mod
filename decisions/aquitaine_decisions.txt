@@ -1,0 +1,34 @@
+﻿country_decisions = {
+
+	# Summon the Dukes of Aquitaine
+	aquitaine_summon_dukes = {
+
+		potential = {
+			tag = AQT
+		}
+
+		allow = {
+			political_influence >= 50
+			custom_tooltip = {
+				text = aquitaine_dukes_cooldown_tt
+				NOT = { has_variable = aquitaine_dukes_summoned }
+			}
+		}
+
+		effect = {
+			add_political_influence = -50
+			set_variable = {
+				name = aquitaine_dukes_summoned
+				days = 3650
+			}
+			custom_tooltip = aquitaine_summon_dukes_tt
+			hidden_effect = {
+				trigger_event = aquitaine.1
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+		}
+	}
+}

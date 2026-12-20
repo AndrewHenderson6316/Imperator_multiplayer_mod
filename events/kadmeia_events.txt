@@ -1,0 +1,32 @@
+﻿namespace = kadmeia
+
+# The Curse of the Necklace
+kadmeia.1 = {
+	type = country_event
+	title = "kadmeia.1.t"
+	desc = "kadmeia.1.desc"
+	picture = religious_rite
+
+	trigger = {
+		tag = KDM
+		has_country_modifier = kadmeia_harmonias_necklace_mod
+	}
+
+	option = {
+		name = "kadmeia.1.a"
+		add_stability = -10
+		custom_tooltip = kadmeia_curse_returns_tt
+		hidden_effect = {
+			trigger_event = { id = kadmeia.1 days = { 1825 5475 } }
+		}
+	}
+
+	option = {
+		name = "kadmeia.1.b"
+		remove_country_modifier = kadmeia_harmonias_necklace_mod
+		add_country_modifier = {
+			name = kadmeia_offering_at_delphi
+			duration = 3650
+		}
+	}
+}

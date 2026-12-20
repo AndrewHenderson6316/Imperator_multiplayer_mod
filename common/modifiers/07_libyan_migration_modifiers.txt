@@ -1,0 +1,91 @@
+﻿# Ichnussa
+ichnussa_gurzil_carried = {
+	land_morale_modifier = 0.10
+	discipline = 0.025
+}
+
+ichnussa_heroes_vision = {
+	omen_power = 0.15
+	global_unrest = -0.5
+}
+
+ichnussa_heroes_wrath = {
+	omen_power = -0.10
+	global_unrest = 0.5
+}
+
+ichnussa_ancestors_vision = {
+	happiness_for_same_culture_modifier = 0.08
+	manpower_recovery_speed = 0.10
+}
+
+ichnussa_ancestors_wrath = {
+	happiness_for_same_culture_modifier = -0.05
+}
+
+# Calliste
+calliste_euphemus_ships_mod = {
+	ship_cost = -0.15
+	ship_capture_chance = 0.10
+	naval_morale_modifier = 0.10
+}
+
+calliste_hiera = {
+	local_population_capacity_modifier = 0.10
+	local_happiness_for_same_religion_modifier = 0.05
+}
+
+calliste_sea_makes_land = {
+	omen_power = 0.10
+}
+
+calliste_theran_story = {
+	cultural_integration_speed_modifier = 0.25
+	global_pop_assimilation_speed_modifier = 0.10
+}
+
+calliste_libyan_story = {
+	happiness_for_same_culture_modifier = 0.06
+	global_monthly_state_loyalty = 0.05
+}
+
+# Danaoi
+danaoi_shield_of_argos = {
+	heavy_infantry_discipline = 0.05
+	global_citizen_happyness = 0.06
+}
+
+danaoi_blood_feud = {
+	siege_ability = 0.15
+	enslavement_efficiency = 0.25
+	war_score_cost = -0.15
+}
+
+danaoi_lerna_springs = {
+	local_monthly_food_modifier = 0.20
+	local_population_capacity_modifier = 0.10
+}
+
+danaoi_bloodguilt = {
+	diplomatic_reputation = -2
+}
+
+danaoi_mercy_of_hypermnestra = {
+	improve_relation_impact = 0.25
+	diplomatic_reputation = 1
+}
+
+danaoi_all_greeks = {
+	happiness_for_wrong_culture_group_modifier = 0.10
+	cultural_integration_speed_modifier = 0.25
+}
+
+# Myrina
+myrina_samothrace_mysteries = {
+	local_happiness_for_same_religion_modifier = 0.10
+}
+
+myrina_sacred_isle = {
+	omen_power = 0.10
+	happiness_for_same_religion_modifier = 0.04
+}

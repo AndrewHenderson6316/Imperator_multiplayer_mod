@@ -1,0 +1,2681 @@
+﻿# Valerian's Heritages
+cynetia_heritage = {
+    modifier = {
+        #good
+        civic_tech_investment = 0.1
+        global_monthly_food_modifier = 0.1
+       
+        #bad
+        loyalty_to_overlord = 30
+    }
+   
+    trigger = {
+        tag = CNU
+    }
+}
+
+sefian_heritage = {
+    modifier = {
+        #good
+        ship_capture_chance = 0.1 
+        mercenary_naval_maintenance_cost = -0.15
+       
+        #bad
+        diplomatic_reputation = -1
+    }
+   
+    trigger = {
+        tag = SFI
+    }
+}
+cempsian_heritage = {
+    modifier = {
+        #good
+        slaves_move_cost_modifier = -0.25
+        omen_power = 0.1
+       
+        #bad
+        global_defensive = -0.1 
+    }
+   
+    trigger = {
+        tag = CMS
+    }
+}
+bardulian_heritage = {
+    modifier = {
+        #good
+        army_movement_speed = 0.05
+        price_found_city_cost_modifier = -0.1
+       
+        #bad
+        land_morale_modifier = -0.05
+    }
+   
+    trigger = {
+        tag = BDL
+    }
+}
+turdulian_heritage = {
+    modifier = {
+        #good
+        global_goods_from_slaves = -1
+        recruit_mercenary_cost_modifier = -0.15
+       
+        #bad
+        global_manpower_modifier = -0.05
+    }
+   
+    trigger = {
+        tag = TDL
+    }
+}
+mantasanian_heritage = {
+    modifier = {
+        #good
+        global_population_growth = 0.03
+        global_capital_trade_routes = 1
+       
+        #bad
+        hostile_attrition = -0.5
+    }
+   
+    trigger = {
+        tag = MTS
+    }
+}
+lobetanian_heritage = {
+    modifier = {
+        #good
+        hostile_attrition = 0.5
+        global_tribesmen_output = 0.1   
+       
+        #bad
+        global_population_capacity_modifier = -0.05
+    }
+   
+    trigger = {
+        tag = LBT
+    }
+}
+solician_heritage = {
+    modifier = {
+        #good
+        character_loyalty = 3
+        improve_relation_cost_modifier = -0.15
+       
+        #bad
+        monthly_centralization = -0.03
+    }
+   
+    trigger = {
+        tag = SLC
+    }
+}
+duitiquian_heritage = {
+    modifier = {
+        #good
+        ruler_popularity_gain = 0.1
+        build_cost = -0.05 
+       
+        #bad
+        governor_loyalty = -5
+    }
+   
+    trigger = {
+        tag = DOA
+    }
+}
+moeniccia_heritage = {
+    modifier = {
+        #good
+        global_pop_promotion_speed_modifier = 0.1
+        enslavement_efficiency = 0.05
+       
+        #bad
+        global_slaves_happyness = -0.05
+    }
+   
+    trigger = {
+        tag = MOC
+    }
+}
+tiraliquia_heritage = {
+    modifier = {
+        #good
+        global_slaves_happyness = 0.05 
+        global_export_commerce_modifier = 0.05
+       
+        #bad
+        global_tax_modifier = -0.05
+    }
+   
+    trigger = {
+        tag = TRQ
+    }
+}
+aelariquia_heritage = {
+    modifier = {
+        #good
+        happiness_for_same_religion_modifier = 0.05
+        mountain_combat_bonus = 0.1 
+       
+        #bad
+        price_state_investment_religious_cost_modifier = 0.1
+    }
+   
+    trigger = {
+        tag = AEL
+    }
+}
+duniquia_heritage = {
+    modifier = {
+        #good
+        garrison_size = 0.15
+        improve_relation_impact = 0.1
+       
+        #bad
+        global_nobles_desired_pop_ratio = -0.05
+    }
+   
+    trigger = {
+        tag = DNQ
+    }
+}
+bletonisian_heritage = {
+    modifier = {
+        #good
+        land_morale_recovery = 0.1
+        global_tribesmen_output = 0.1
+       
+        #bad
+        improve_relation_impact = -0.1 
+    }
+   
+    trigger = {
+        tag = BLT
+    }
+}
+calurian_heritage = {
+    modifier = {
+        #good
+        omen_power = 0.1
+        global_start_experience = 5 
+       
+        #bad
+        price_found_city_cost_modifier = 0.1
+    }
+   
+    trigger = {
+        tag = CLU
+    }
+}
+coerensia_heritage = {
+    modifier = {
+        #good
+        enact_holy_site_cost_modifier = -0.15
+        global_monthly_food_modifier = 0.1
+       
+        #bad
+        fort_maintenance_cost = 0.1  
+    }
+   
+    trigger = {
+        tag = CRE
+    }
+}
+calontiensia_heritage = {
+    modifier = {
+        #good
+        global_tax_modifier = 0.05
+        happiness_for_wrong_culture_group_modifier = 0.04
+       
+        #bad
+        monthly_corruption = 0.05
+    }
+   
+    trigger = {
+        tag = CLO
+    }
+}
+paesuria_heritage = {
+    modifier = {
+        #good
+        levy_size_multiplier = 0.05
+        happiness_for_same_culture_modifier = 0.04
+       
+        #bad
+        price_state_investment_civic_cost_modifier = 0.1  
+    }
+   
+    trigger = {
+        tag = PAE
+    }
+}
+elbocoria_heritage = {
+    modifier = {
+        #good
+        research_points_modifier = 0.05
+        global_monthly_civilization = 0.02
+       
+        #bad
+        global_tribesmen_happyness = -0.05  
+    }
+   
+    trigger = {
+        tag = EBL
+    }
+}
+tapolia_heritage = {
+    modifier = {
+        #good
+        garrison_growth = 0.1
+        light_infantry_defensive = 0.1
+       
+        #bad
+        global_commerce_modifier = -0.05 
+    }
+   
+    trigger = {
+        tag = TPL
+    }
+}
+igaedetania_heritage = {
+    modifier = {
+        #good
+        monthly_political_influence_modifier = 0.05
+        price_state_investment_oratory_cost_modifier = -0.15
+       
+        #bad
+        army_maintenance_cost = 0.05
+    }
+   
+    trigger = {
+        tag = IGD
+    }
+}
+lancientia_heritage = {
+    modifier = {
+        #good
+        tribesmen_move_cost_modifier = -0.1
+        light_infantry_offensive = 0.1
+       
+        #bad
+        happiness_for_same_culture_modifier = -0.04
+    }
+   
+    trigger = {
+        tag = LCC
+    }
+}
+aravia_heritage = {
+    modifier = {
+        #good
+        call_omen_cost_modifier = -0.15
+        global_monthly_food_modifier = 0.1
+       
+        #bad
+        happiness_for_wrong_religion_modifier = -0.05
+    }
+   
+    trigger = {
+        tag = AVA
+    }
+}
+taluria_heritage = {
+    modifier = {
+        #good
+        hostile_attrition = 1
+        army_movement_speed = 0.05
+       
+        #bad
+        character_loyalty = -3
+    }
+   
+    trigger = {
+        tag = TLS
+    }
+}
+oppidania_heritage = {
+    modifier = {
+        #good
+        fortress_building_cost = -0.15
+        light_cavalry_morale = 0.1
+       
+        #bad
+        happiness_for_wrong_culture_modifier = -0.05
+    }
+   
+    trigger = {
+        tag = TDT
+    }
+}
+arevacia_heritage = {
+    modifier = {
+        #good
+        diplomatic_relations = 1
+        light_cavalry_morale = 0.1
+       
+        #bad
+        monthly_wage_modifier = 0.1
+    }
+   
+    trigger = {
+        tag = AVC
+    }
+}
+bellia_heritage = {
+    modifier = {
+        #good
+        global_pop_assimilation_speed_modifier = 0.1
+        fort_limit = 1
+       
+        #bad
+        agressive_expansion_impact = 0.15
+    }
+   
+    trigger = {
+        tag = BLL
+    }
+}
+lusonia_heritage = {
+    modifier = {
+        #good
+        price_state_investment_military_cost_modifier = -0.15
+        monthly_military_experience_modifier = 0.05
+       
+        #bad
+        monthly_tyranny = 0.02
+    }
+   
+    trigger = {
+        tag = LSN
+    }
+}
+tithia_heritage = {
+    modifier = {
+        #good
+        war_score_cost = -0.1
+        garrison_growth = 0.15
+       
+        #bad
+        monthly_political_influence_modifier = -0.05
+    }
+   
+    trigger = {
+        tag = TTH
+    }
+}
+boletia_heritage = {
+    modifier = {
+        #good
+        experience_decay = -0.15
+        levy_size_multiplier = 0.05
+       
+        #bad
+        build_time = 0.1
+    }
+   
+    trigger = {
+        tag = BOL
+    }
+}
+turmodigia_heritage = {
+    modifier = {
+        #good
+        global_supply_limit_modifier = 0.1
+        global_freemen_output = 0.05
+       
+        #bad
+        fort_maintenance_cost = 0.1
+    }
+   
+    trigger = {
+        tag = TDI
+    }
+}
+zoelia_heritage = {
+    modifier = {
+        #good
+        diplomatic_reputation = 2
+        global_capital_trade_routes = 1
+       
+        #bad
+        war_score_cost = 0.15
+    }
+   
+    trigger = {
+        tag = ZLA
+    }
+}
+superatia_heritage = {
+    modifier = {
+        #good
+        bribe_pi_cost_modifier = -0.15
+        general_loyalty = 5
+       
+        #bad
+        global_freemen_happyness = -0.05
+    }
+   
+    trigger = {
+        tag = SPT
+    }
+}
+beduniensia_heritage = {
+    modifier = {
+        #good
+        stability_cost_modifier = -0.1
+        light_cavalry_discipline = 0.05
+       
+        #bad
+        global_nobles_happyness = -0.05
+    }
+   
+    trigger = {
+        tag = BDU
+    }
+}
+lanciensia_heritage = {
+    modifier = {
+        #good
+        light_infantry_offensive = 0.1
+        global_population_capacity_modifier = 0.05
+       
+        #bad
+        global_unrest = 0.25
+    }
+   
+    trigger = {
+        tag = LCN
+    }
+}
+gigurria_heritage = {
+    modifier = {
+        #good
+        religious_tech_investment = 0.1
+        global_pop_conversion_speed_modifier = 0.1
+       
+        #bad
+        price_state_investment_military_cost_modifier = 0.1
+    }
+   
+    trigger = {
+        tag = GGR
+    }
+}
+selinia_heritage = {
+    modifier = {
+        #good
+        omen_power = 0.05
+        price_state_investment_religious_cost_modifier = -0.1
+       
+        #bad
+        global_import_commerce_modifier = -0.05
+    }
+   
+    trigger = {
+        tag = SLI
+    }
+}
+lugonia_heritage = {
+    modifier = {
+        #good
+        research_points_modifier = 0.05
+        mountain_combat_bonus = 0.1
+       
+        #bad
+        global_monthly_food_modifier = -0.1
+    }
+   
+    trigger = {
+        tag = LGO
+    }
+}
+paesicia_heritage = {
+    modifier = {
+        #good
+        navy_maintenance_cost = -0.1
+        naval_morale_modifier = 0.1
+        #bad
+        global_population_growth = -0.03
+    }
+    trigger = { tag = PSC }
+}
+tiburia_heritage = {
+    modifier = {
+        #good
+        army_movement_speed = 0.05
+        land_morale_recovery = 0.1
+        #bad
+        global_commerce_modifier = -0.05
+    }
+    trigger = { tag = TBU }
+}
+amacia_heritage = {
+    modifier = {
+        #good
+        global_tax_modifier = 0.05
+        global_manpower_modifier = 0.05
+        #bad
+        research_points_modifier = -0.05
+    }
+    trigger = { tag = AMC }
+}
+concania_heritage = {
+    modifier = {
+        #good
+        land_morale_modifier = 0.05
+        call_omen_cost_modifier = -0.15
+        #bad
+        enslavement_efficiency = -0.1
+    }
+    trigger = { tag = COC }
+}
+avariginia_heritage = {
+    modifier = {
+        #good
+        levy_size_multiplier = 0.1
+        global_tribesmen_output = 0.1
+        #bad
+        diplomatic_reputation = -1
+    }
+    trigger = { tag = AVG }
+}
+vadinia_heritage = {
+    modifier = {
+        #good
+        light_cavalry_morale = 0.1
+        global_defensive = 0.1
+        #bad
+        global_population_capacity_modifier = -0.05
+    }
+    trigger = { tag = VDI }
+}
+orgenomescia_heritage = {
+    modifier = {
+        #good
+        naval_damage_done = 0.1
+        light_infantry_defensive = 0.1
+        #bad
+        global_tax_modifier = -0.05
+    }
+    trigger = { tag = ORM }
+}
+blendia_heritage = {
+    modifier = {
+        #good
+        fortress_building_cost = -0.15
+        light_infantry_morale = 0.1
+        #bad
+        global_citizen_happyness = -0.05
+    }
+    trigger = { tag = BLN }
+}
+morecania_heritage = {
+    modifier = {
+        #good
+        global_migration_speed = 0.1
+        global_pop_promotion_speed_modifier = 0.1
+        #bad
+        happiness_for_wrong_culture_modifier = -0.05
+    }
+    trigger = { tag = MRC }
+}
+leunia_heritage = {
+    modifier = {
+        #good
+        riverine_terrain_combat_bonus = 0.15
+        happiness_for_wrong_culture_modifier = 0.05
+        #bad
+        experience_decay = 0.1
+    }
+    trigger = { tag = LUN }
+}
+neria_heritage = {
+    modifier = {
+        #good
+        global_commerce_modifier = 0.1
+        ship_cost = -0.15
+        #bad
+        monthly_corruption = 0.05
+    }
+    trigger = { tag = NRI }
+}
+bracaria_heritage = {
+    modifier = {
+        #good
+        discipline = 0.05
+        monthly_political_influence_modifier = 0.05
+        #bad
+        army_maintenance_cost = 0.05
+    }
+    trigger = { tag = BRC }
+}
+gravia_heritage = {
+    modifier = {
+        #good
+        global_monthly_civilization = 0.02
+        happiness_for_wrong_culture_group_modifier = 0.04
+        #bad
+        improve_relation_cost_modifier = 0.1
+    }
+    trigger = { tag = GRV }
+}
+albionia_heritage = {
+    modifier = {
+        #good
+        ruler_popularity_gain = 0.1
+        naval_range = 0.1
+        #bad
+        build_time = 0.1
+    }
+    trigger = { tag = ABO }
+}
+coporia_heritage = {
+    modifier = {
+        #good
+        global_nobles_happyness = 0.05
+        fort_maintenance_cost = -0.1
+        #bad
+        global_export_commerce_modifier = -0.05
+    }
+    trigger = { tag = COP }
+}
+arronia_heritage = {
+    modifier = {
+        #good
+        mercenary_land_maintenance_cost = -0.1
+        global_monthly_food_modifier = 0.1
+        #bad
+        global_import_commerce_modifier = -0.05
+    }
+    trigger = { tag = ARR }
+}
+baniensia_heritage = {
+    modifier = {
+        #good
+        global_population_growth = 0.03
+        global_freemen_happyness = 0.05
+        #bad
+        global_manpower_modifier = -0.05
+    }
+    trigger = { tag = BAN }
+}
+interamicia_heritage = {
+    modifier = {
+        #good
+        global_monthly_food_modifier = 0.05
+        garrison_growth = 0.1
+        #bad
+        global_tax_modifier = -0.05
+    }
+    trigger = { tag = INT }
+}
+seurria_heritage = {
+    modifier = {
+        #good
+        happiness_for_wrong_religion_modifier = 0.05
+        diplomatic_relations = 1
+        #bad
+        siege_ability = -0.1
+    }
+    trigger = { tag = SUR }
+}
+silenia_heritage = {
+    modifier = {
+        #good
+        build_cost = -0.05
+        global_population_capacity_modifier = 0.05
+        #bad
+        naval_morale_modifier = -0.05
+    }
+    trigger = { tag = SLN }
+}
+tamagania_heritage = {
+    modifier = {
+        #good
+        global_freemen_output = 0.05
+        manpower_recovery_speed = 0.05
+        #bad
+        global_citizen_happyness = -0.05
+    }
+    trigger = { tag = TMG }
+}
+autrigonia_heritage = {
+    modifier = {
+        #good
+        heavy_infantry_defensive = 0.1
+        global_monthly_state_loyalty = 0.05
+        #bad
+        monthly_centralization = -0.03
+    }
+    trigger = { tag = AUG }
+}
+caristia_heritage = {
+    modifier = {
+        #good
+        civic_tech_investment = 0.1
+        price_state_investment_military_cost_modifier = -0.1
+        #bad
+        global_manpower_modifier = -0.05
+    }
+    trigger = { tag = CRI }
+}
+vardulia_heritage = {
+    modifier = {
+        #good
+        improve_relation_impact = 0.1
+        naval_damage_taken = -0.1
+        #bad
+        monthly_military_experience_modifier = -0.05
+    }
+    trigger = { tag = VAD }
+}
+
+portucale_heritage = {
+    modifier = {
+        #good
+        global_export_commerce_modifier = 0.2
+        light_infantry_offensive = 0.15
+
+        #bad
+        agressive_expansion_impact = 0.1
+    }
+    trigger = { tag = PCL }
+}
+
+barcino_heritage = {
+    modifier = {
+        #good
+        global_citizen_output = 0.1
+        garrison_size = 0.15
+
+        #bad
+        character_loyalty = -3
+    }
+    trigger = { tag = BCN }
+}
+
+toletum_heritage = {
+    modifier = {
+        #good
+        happiness_for_same_religion_modifier = 0.06
+        global_pop_conversion_speed_modifier = 0.1
+
+        #bad
+        happiness_for_wrong_religion_modifier = -0.05
+    }
+    trigger = { tag = TLD }
+}
+
+tolosa_heritage = {
+    modifier = {
+        #good
+        global_tax_modifier = 0.1
+        integrate_speed = 0.2
+
+        #bad
+        global_defensive = -0.1
+    }
+    trigger = { tag = TUL }
+}
+
+lesbian_league_heritage = {
+    modifier = {
+        #good
+        global_monthly_food_modifier = 0.15
+        naval_morale_modifier = 0.1
+
+        #bad
+        land_morale_modifier = -0.05
+    }
+    trigger = { tag = LSL }
+}
+
+celtica_heritage = {
+    modifier = {
+        #good
+        omen_power = 0.15
+        happiness_for_wrong_culture_modifier = 0.08
+
+        #bad
+        happiness_for_wrong_culture_group_modifier = -0.06
+    }
+    trigger = { tag = CTC }
+}
+tarbellia_heritage = {
+    modifier = {
+        #good
+        global_goods_from_slaves = -1
+        subject_loyalty = 10
+        #bad
+        agressive_expansion_impact = 0.1
+    }
+    trigger = { tag = TRB }
+}
+vocatia_heritage = {
+    modifier = {
+        #good
+        land_morale_modifier = 0.05
+        siege_ability = 0.1
+        #bad
+        monthly_wage_modifier = 0.1
+    }
+    trigger = { tag = VCT }
+}
+cocosatia_heritage = {
+    modifier = {
+        #good
+        marsh_combat_bonus = 0.1
+        global_manpower_modifier = 0.05
+        #bad
+        global_monthly_food_modifier = -0.1
+    }
+    trigger = { tag = CCS }
+}
+tarusatia_heritage = {
+    modifier = {
+        #good
+        global_start_experience = 10
+        recruit_mercenary_cost_modifier = -0.1
+        #bad
+        general_loyalty = -5
+    }
+    trigger = { tag = TRS }
+}
+auscia_heritage = {
+    modifier = {
+        #good
+        global_population_capacity_modifier = 0.05
+        monthly_political_influence_modifier = 0.05
+        #bad
+        price_state_investment_civic_cost_modifier = 0.1
+    }
+    trigger = { tag = ASC }
+}
+bigerrionia_heritage = {
+    modifier = {
+        #good
+        enact_holy_site_cost_modifier = -0.15
+        global_population_growth = 0.03
+        #bad
+        global_import_commerce_modifier = -0.05
+    }
+    trigger = { tag = BIG }
+}
+consorannia_heritage = {
+    modifier = {
+        #good
+        mountain_combat_bonus = 0.1
+        global_tribesmen_happyness = 0.05
+        #bad
+        global_commerce_modifier = -0.05
+    }
+    trigger = { tag = CNS }
+}
+sibuzatia_heritage = {
+    modifier = {
+        #good
+        global_tribesmen_output = 0.1
+        light_infantry_morale = 0.1
+        #bad
+        build_time = 0.1
+    }
+    trigger = { tag = SBZ }
+}
+tolosatia_heritage = {
+    modifier = {
+        #good
+        global_import_commerce_modifier = 0.1
+        omen_power = 0.1
+        #bad
+        global_export_commerce_modifier = -0.1
+    }
+    trigger = { tag = TCT }
+}
+sequania_heritage = {
+    modifier = {
+        #good
+        global_export_commerce_modifier = 0.1
+        riverine_terrain_combat_bonus = 0.1
+        #bad
+        improve_relation_impact = -0.1
+    }
+    trigger = { tag = SQI }
+}
+mandubia_heritage = {
+    modifier = {
+        #good
+        garrison_size = 0.15
+        happiness_for_wrong_culture_modifier = 0.05
+        #bad
+        siege_ability = -0.1
+    }
+    trigger = { tag = MDB }
+}
+lingonia_heritage = {
+    modifier = {
+        #good
+        global_migration_speed = 0.1
+        price_found_city_cost_modifier = -0.15
+        #bad
+        global_population_capacity_modifier = -0.05
+    }
+    trigger = { tag = LNG }
+}
+leucia_heritage = {
+    modifier = {
+        #good
+        archers_offensive = 0.1
+        archers_morale = 0.1
+        #bad
+        heavy_infantry_defensive = -0.1
+    }
+    trigger = { tag = LCI }
+}
+tricassia_heritage = {
+    modifier = {
+        #good
+        improve_relation_cost_modifier = -0.15
+        global_monthly_food_modifier = 0.1
+        #bad
+        monthly_political_influence_modifier = -0.05
+    }
+    trigger = { tag = TRC }
+}
+senonia_heritage = {
+    modifier = {
+        #good
+        tribute_income_modifier = 0.15
+        diplomatic_relations = 1
+        #bad
+        stability_cost_modifier = 0.1
+    }
+    trigger = { tag = SNN }
+}
+catalaunia_heritage = {
+    modifier = {
+        #good
+        chariots_morale = 0.1
+        general_loyalty = 5
+        #bad
+        monthly_centralization = -0.03
+    }
+    trigger = { tag = CTL }
+}
+nervia_heritage = {
+    modifier = {
+        #good
+        heavy_infantry_offensive = 0.1
+        global_defensive = 0.1
+        #bad
+        global_import_commerce_modifier = -0.15
+    }
+    trigger = { tag = NRV }
+}
+suessionia_heritage = {
+    modifier = {
+        #good
+        subject_opinions = 10
+        global_population_capacity_modifier = 0.05
+        #bad
+        agressive_expansion_impact = 0.1
+    }
+    trigger = { tag = SSS }
+}
+bellovacia_heritage = {
+    modifier = {
+        #good
+        global_manpower_modifier = 0.1
+        monthly_political_influence_modifier = 0.05
+        #bad
+        improve_relation_cost_modifier = 0.1
+    }
+    trigger = { tag = BLV }
+}
+remia_heritage = {
+    modifier = {
+        #good
+        improve_relation_impact = 0.1
+        price_state_investment_oratory_cost_modifier = -0.1
+        #bad
+        happiness_for_same_culture_modifier = -0.04
+    }
+    trigger = { tag = RMI }
+}
+menapia_heritage = {
+    modifier = {
+        #good
+        retreat_delay = -2
+        marsh_combat_bonus = 0.1
+        #bad
+        build_time = 0.1
+    }
+    trigger = { tag = MNP }
+}
+morinia_heritage = {
+    modifier = {
+        #good
+        naval_range = 0.15
+        naval_morale_modifier = 0.1
+        #bad
+        research_points_modifier = -0.05
+    }
+    trigger = { tag = MRN }
+}
+viromanduia_heritage = {
+    modifier = {
+        #good
+        forest_combat_bonus = 0.1
+        cultural_integration_speed_modifier = 0.15
+        #bad
+        global_tax_modifier = -0.05
+    }
+    trigger = { tag = VMD }
+}
+ambiania_heritage = {
+    modifier = {
+        #good
+        global_tax_modifier = 0.05
+        global_capital_trade_routes = 1
+        #bad
+        monthly_corruption = 0.05
+    }
+    trigger = { tag = ABM }
+}
+caletia_heritage = {
+    modifier = {
+        #good
+        naval_damage_taken = -0.1
+        global_monthly_food_modifier = 0.05
+        #bad
+        global_manpower_modifier = -0.05
+    }
+    trigger = { tag = CLT }
+}
+veliocassia_heritage = {
+    modifier = {
+        #good
+        global_export_commerce_modifier = 0.1
+        ship_cost = -0.1
+        #bad
+        global_citizen_happyness = -0.05
+    }
+    trigger = { tag = VCL }
+}
+eburonia_heritage = {
+    modifier = {
+        #good
+        land_morale_recovery = 0.1
+        light_infantry_defensive = 0.1
+        #bad
+        monthly_political_influence_modifier = -0.05
+    }
+    trigger = { tag = EBS }
+}
+caerosia_heritage = {
+    modifier = {
+        #good
+        mountain_combat_bonus = 0.1
+        global_tribesmen_happyness = 0.05
+        #bad
+        global_commerce_modifier = -0.05
+    }
+    trigger = { tag = CAE }
+}
+condrusia_heritage = {
+    modifier = {
+        #good
+        global_population_growth = 0.03
+        global_start_experience = 5
+        #bad
+        diplomatic_reputation = -1
+    }
+    trigger = { tag = CND }
+}
+paemania_heritage = {
+    modifier = {
+        #good
+        garrison_growth = 0.1
+        global_monthly_food_modifier = 0.05
+        #bad
+        build_cost = 0.05
+    }
+    trigger = { tag = PAM }
+}
+mediomatricia_heritage = {
+    modifier = {
+        #good
+        global_monthly_food_modifier = 0.1
+        price_state_investment_religious_cost_modifier = -0.1
+        #bad
+        global_population_capacity_modifier = -0.05
+    }
+    trigger = { tag = MDM }
+}
+verbigenia_heritage = {
+    modifier = {
+        #good
+        fabricate_claim_speed = 0.25
+        cohort_reinforcement_speed = 0.1
+        #bad
+        global_population_capacity_modifier = -0.05
+    }
+    trigger = { tag = VRB }
+}
+tigurinia_heritage = {
+    modifier = {
+        #good
+        movement_speed_if_no_road = 0.1
+        land_unit_attrition = -0.1
+        #bad
+        army_weight_modifier = 0.1
+    }
+    trigger = { tag = TIG }
+}
+tougenia_heritage = {
+    modifier = {
+        #good
+        clan_chief_loyalty = 5
+        hills_combat_bonus = 0.1
+        #bad
+        global_manpower_modifier = -0.05
+    }
+    trigger = { tag = TOU }
+}
+rauracia_heritage = {
+    modifier = {
+        #good
+        spearmen_defensive = 0.1
+        assault_ability = 0.1
+        #bad
+        stability_cost_modifier = 0.1
+    }
+    trigger = { tag = RAU }
+}
+tulingia_heritage = {
+    modifier = {
+        #good
+        light_infantry_offensive = 0.1
+        global_population_growth = 0.03
+        #bad
+        global_tax_modifier = -0.05
+    }
+    trigger = { tag = TLG }
+}
+latobrigia_heritage = {
+    modifier = {
+        #good
+        forest_combat_bonus = 0.1
+        global_monthly_food_modifier = 0.05
+        #bad
+        research_points_modifier = -0.05
+    }
+    trigger = { tag = LTG }
+}
+triboccia_heritage = {
+    modifier = {
+        #good
+        heavy_infantry_discipline = 0.05
+        light_infantry_hills_combat_bonus = 0.1
+        #bad
+        global_tax_modifier = -0.05
+    }
+    trigger = { tag = TBC }
+}
+vangionia_heritage = {
+    modifier = {
+        #good
+        plains_combat_bonus = 0.1
+        light_cavalry_offensive = 0.1
+        #bad
+        global_commerce_modifier = -0.05
+    }
+    trigger = { tag = VAN }
+}
+nemetia_heritage = {
+    modifier = {
+        #good
+        stability_monthly_change = 0.02
+        diplomatic_range_modifier = 0.15
+        #bad
+        global_manpower_modifier = -0.05
+    }
+    trigger = { tag = NMI }
+}
+
+corineia_heritage = {
+    modifier = {
+        #good
+        global_commerce_modifier = 0.1
+        naval_damage_done = 0.1
+
+        #bad
+        global_manpower_modifier = -0.1
+    }
+    trigger = { tag = CRA }
+}
+
+troia_nova_heritage = {
+    modifier = {
+        #good
+        ocean_combat_bonus = 0.15
+        global_defensive = 0.1
+
+        #bad
+        omen_power = -0.1
+    }
+    trigger = { tag = TRV }
+}
+
+hyperborea_heritage = {
+    modifier = {
+        #good
+        global_monthly_food_modifier = 0.15
+        cultural_integration_speed_modifier = 0.15
+
+        #bad
+        agressive_expansion_impact = 0.1
+    }
+    trigger = { tag = HYP }
+}
+
+qart_hadasht_heritage = {
+    modifier = {
+        #good
+        global_slaves_output = 0.1
+        mercenary_land_maintenance_cost = -0.1
+
+        #bad
+        happiness_for_wrong_culture_group_modifier = -0.04
+    }
+    trigger = { tag = QHD }
+}
+
+gallaecia_sueva_heritage = {
+    modifier = {
+        #good
+        cultural_integration_speed_modifier = 0.2
+        happiness_for_wrong_culture_group_modifier = 0.06
+
+        #bad
+        global_manpower_modifier = -0.1
+    }
+    trigger = { tag = GSV }
+}
+
+avar_khaganate_heritage = {
+    modifier = {
+        #good
+        horse_archers_discipline = 0.1
+        tribute_income_modifier = 0.2
+
+        #bad
+        build_cost = 0.1
+    }
+    trigger = { tag = AVR }
+}
+
+hesperides_heritage = {
+    modifier = {
+        #good
+        global_population_capacity_modifier = 0.1
+        global_monthly_food_modifier = 0.1
+
+        #bad
+        land_unit_attrition = 0.1
+    }
+    trigger = { tag = HSP }
+}
+
+themiscyra_heritage = {
+    modifier = {
+        #good
+        horse_archers_morale = 0.1
+        light_cavalry_offensive = 0.1
+
+        #bad
+        diplomatic_reputation = -1
+    }
+    trigger = {
+        OR = {
+            tag = THM
+            tag = AMZ
+        }
+    }
+}
+
+neustria_heritage = {
+    modifier = {
+        #good
+        heavy_cavalry_discipline = 0.15
+        heavy_cavalry_defensive = 0.1
+
+        #bad
+        global_tax_modifier = -0.1
+    }
+    trigger = { tag = NST }
+}
+
+austrasia_heritage = {
+    modifier = {
+        #good
+        heavy_infantry_discipline = 0.1
+        global_manpower_modifier = 0.1
+
+        #bad
+        monthly_legitimacy = -0.03
+    }
+    trigger = { tag = AUS }
+}
+
+burgundia_bgu_heritage = {
+    modifier = {
+        #good
+        happiness_for_wrong_culture_modifier = 0.06
+        global_commerce_modifier = 0.1
+
+        #bad
+        land_morale_modifier = -0.05
+    }
+    trigger = { tag = BGU }
+}
+
+kingdom_of_worms_heritage = {
+    modifier = {
+        #good
+        global_building_slot = 1
+        max_mercenary_stacks = 1
+
+        #bad
+        character_loyalty = -15
+    }
+    trigger = { tag = WRM }
+}
+chattia_heritage = {
+    modifier = {
+        #good
+        discipline = 0.05
+        recruit_general_cost_modifier = -0.15
+        #bad
+        army_movement_speed = -0.05
+    }
+    trigger = { tag = CHA }
+}
+batavia_heritage = {
+    modifier = {
+        #good
+        light_cavalry_movement_speed = 0.1
+        max_mercenary_stacks = 1
+        #bad
+        global_tax_modifier = -0.1
+    }
+    trigger = { tag = BAT }
+}
+usipetia_heritage = {
+    modifier = {
+        #good
+        global_supply_limit_modifier = 0.1
+        global_defensive = 0.1
+        #bad
+        global_monthly_food_modifier = -0.05
+    }
+    trigger = { tag = USI }
+}
+sugambria_heritage = {
+    modifier = {
+        #good
+        happiness_for_wrong_culture_modifier = 0.05
+        forest_combat_bonus = 0.1
+        #bad
+        improve_relation_impact = -0.1
+    }
+    trigger = { tag = SUG }
+}
+bructeria_heritage = {
+    modifier = {
+        #good
+        omen_power = 0.1
+        hostile_attrition = 0.5
+        #bad
+        global_commerce_modifier = -0.05
+    }
+    trigger = { tag = BRU }
+}
+reudignia_heritage = {
+    modifier = {
+        #good
+        war_exhaustion = -0.01
+        stability_monthly_change = 0.02
+        #bad
+        global_slaves_output = -0.05
+    }
+    trigger = { tag = REU }
+}
+chaucia_heritage = {
+    modifier = {
+        #good
+        agressive_expansion_impact = -0.1
+        global_manpower_modifier = 0.1
+        #bad
+        global_monthly_food_modifier = -0.1
+    }
+    trigger = { tag = CHC }
+}
+anglia_heritage = {
+    modifier = {
+        #good
+        naval_damage_done = 0.1
+        global_population_growth = 0.03
+        #bad
+        research_points_modifier = -0.05
+    }
+    trigger = { tag = ANG }
+}
+avionia_heritage = {
+    modifier = {
+        #good
+        naval_morale_modifier = 0.1
+        ship_cost = -0.1
+        #bad
+        global_manpower_modifier = -0.05
+    }
+    trigger = { tag = AVO }
+}
+angrivaria_heritage = {
+    modifier = {
+        #good
+        fortress_building_cost = -0.15
+        garrison_size = 0.15
+        #bad
+        global_tax_modifier = -0.05
+    }
+    trigger = { tag = AGR }
+}
+chamavia_heritage = {
+    modifier = {
+        #good
+        global_migration_speed = 0.1
+        light_infantry_offensive = 0.1
+        #bad
+        improve_relation_cost_modifier = 0.1
+    }
+    trigger = { tag = CHV }
+}
+ampsivaria_heritage = {
+    modifier = {
+        #good
+        tribesmen_move_cost_modifier = -0.1
+        diplomatic_reputation = 1
+        #bad
+        global_population_capacity_modifier = -0.05
+    }
+    trigger = { tag = AMV }
+}
+semnonia_heritage = {
+    modifier = {
+        #good
+        integrate_speed = 0.25
+        levy_size_multiplier = 0.075
+        #bad
+        happiness_for_wrong_religion_modifier = -0.05
+    }
+    trigger = { tag = SMN }
+}
+marcomannia_heritage = {
+    modifier = {
+        #good
+        monthly_centralization = 0.03
+        heavy_infantry_discipline = 0.05
+        #bad
+        civil_war_threshold = -0.1
+    }
+    trigger = { tag = MCM }
+}
+quadia_heritage = {
+    modifier = {
+        #good
+        max_friends = 1
+        light_cavalry_defensive = 0.1
+        #bad
+        happiness_for_same_culture_modifier = -0.04
+    }
+    trigger = { tag = QUA }
+}
+langobardia_heritage = {
+    modifier = {
+        #good
+        land_morale_modifier = 0.05
+        global_start_experience = 10
+        #bad
+        global_manpower_modifier = -0.1
+    }
+    trigger = { tag = LGB }
+}
+hermunduria_heritage = {
+    modifier = {
+        #good
+        global_commerce_modifier = 0.1
+        omen_power = 0.1
+        #bad
+        enslavement_efficiency = -0.1
+    }
+    trigger = { tag = HRD }
+}
+fosia_heritage = {
+    modifier = {
+        #good
+        improve_relation_cost_modifier = -0.15
+        diplomatic_reputation = 1
+        #bad
+        war_exhaustion = 0.01
+    }
+    trigger = { tag = FOS }
+}
+cheruscia_heritage = {
+    modifier = {
+        #good
+        global_population_growth = 0.03
+        global_population_capacity_modifier = 0.05
+        #bad
+        land_morale_modifier = -0.05
+    }
+    trigger = { tag = CRS }
+}
+suardonia_heritage = {
+    modifier = {
+        #good
+        heavy_infantry_offensive = 0.1
+        monthly_military_experience_modifier = 0.05
+        #bad
+        research_points_modifier = -0.05
+    }
+    trigger = { tag = SUA }
+}
+nuithonia_heritage = {
+    modifier = {
+        #good
+        global_export_commerce_modifier = 0.1
+        global_capital_trade_routes = 1
+        #bad
+        global_manpower_modifier = -0.05
+    }
+    trigger = { tag = NUI }
+}
+guthonia_heritage = {
+    modifier = {
+        #good
+        start_migration_cost_modifier = -0.25
+        civil_war_threshold = 0.1
+        #bad
+        global_tribesmen_happyness = -0.05
+    }
+    trigger = { tag = GTH }
+}
+rugia_heritage = {
+    modifier = {
+        #good
+        global_tribesmen_desired_pop_ratio = 0.1
+        light_infantry_offensive = 0.1
+        #bad
+        global_pop_promotion_speed_modifier = -0.1
+    }
+    trigger = { tag = RGG }
+}
+lemovia_heritage = {
+    modifier = {
+        #good
+        heavy_infantry_defensive = 0.1
+        general_loyalty = 5
+        #bad
+        siege_ability = -0.1
+    }
+    trigger = { tag = LVA }
+}
+charudia_heritage = {
+    modifier = {
+        #good
+        war_score_cost = -0.1
+        army_movement_speed = 0.05
+        #bad
+        agressive_expansion_impact = 0.1
+    }
+    trigger = { tag = CHD }
+}
+eudosia_heritage = {
+    modifier = {
+        #good
+        coastal_terrain_combat_bonus = 0.1
+        ship_capture_chance = 0.1
+        #bad
+        global_tax_modifier = -0.05
+    }
+    trigger = { tag = EUD }
+}
+ambronia_heritage = {
+    modifier = {
+        #good
+        light_infantry_morale = 0.1
+        land_morale_recovery = 0.1
+        #bad
+        discipline = -0.05
+    }
+    trigger = { tag = HRE }
+}
+suionia_heritage = {
+    modifier = {
+        #good
+        navy_movement_speed = 0.1
+        global_unrest = -0.05
+        #bad
+        levy_size_multiplier = -0.05
+    }
+    trigger = { tag = SWE }
+}
+sithonia_heritage = {
+    modifier = {
+        #good
+        ruler_popularity_gain = 0.1
+        character_loyalty = 3
+        #bad
+        global_nobles_happyness = -0.05
+    }
+    trigger = { tag = VDL }
+}
+levonia_heritage = {
+    modifier = {
+        #good
+        omen_duration = 0.15
+        enact_holy_site_cost_modifier = -0.15
+        #bad
+        build_time = 0.1
+    }
+    trigger = { tag = LEU }
+}
+goutia_heritage = {
+    modifier = {
+        #good
+        global_population_growth = 0.03
+        global_migration_speed = 0.15
+        #bad
+        global_population_capacity_modifier = -0.1
+    }
+    trigger = { tag = GIT }
+}
+dancionia_heritage = {
+    modifier = {
+        #good
+        global_monthly_food_modifier = 0.1
+        global_tax_modifier = 0.05
+        #bad
+        global_manpower_modifier = -0.05
+    }
+    trigger = { tag = DAN }
+}
+favonia_heritage = {
+    modifier = {
+        #good
+        forest_combat_bonus = 0.1
+        global_supply_limit_modifier = 0.1
+        #bad
+        global_commerce_modifier = -0.05
+    }
+    trigger = { tag = FAV }
+}
+firaesia_heritage = {
+    modifier = {
+        #good
+        naval_damage_taken = -0.1
+        diplomatic_relations = 1
+        #bad
+        global_tax_modifier = -0.05
+    }
+    trigger = { tag = FIR }
+}
+chaidinia_heritage = {
+    modifier = {
+        #good
+        mountain_combat_bonus = 0.1
+        navy_maintenance_cost = -0.1
+        #bad
+        global_monthly_food_modifier = -0.1
+    }
+    trigger = { tag = RUG }
+}
+haria_heritage = {
+    modifier = {
+        #good
+        light_infantry_offensive = 0.15
+        light_infantry_discipline = 0.05
+        #bad
+        diplomatic_reputation = -2
+    }
+    trigger = { tag = HAR }
+}
+naharvalia_heritage = {
+    modifier = {
+        #good
+        subject_opinions = 10
+        change_pantheon_cost_modifier = -0.25
+        #bad
+        global_manpower_modifier = -0.05
+    }
+    trigger = { tag = NAH }
+}
+burgundia_heritage = {
+    modifier = {
+        #good
+        global_monthly_food_modifier = 0.1
+        stability_cost_modifier = -0.1
+        #bad
+        stability_monthly_decay = 0.002
+    }
+    trigger = { tag = BUR }
+}
+helveconia_heritage = {
+    modifier = {
+        #good
+        levy_size_multiplier = 0.05
+        light_infantry_defensive = 0.1
+        #bad
+        global_tax_modifier = -0.05
+    }
+    trigger = { tag = HEV }
+}
+helisia_heritage = {
+    modifier = {
+        #good
+        global_import_commerce_modifier = 0.1
+        global_state_trade_routes = 0.1
+        #bad
+        global_defensive = -0.1
+    }
+    trigger = { tag = HEL }
+}
+manimia_heritage = {
+    modifier = {
+        #good
+        global_pop_assimilation_speed_modifier = 0.1
+        global_population_capacity_modifier = 0.05
+        #bad
+        improve_relation_impact = -0.1
+    }
+    trigger = { tag = MNI }
+}
+aestia_heritage = {
+    modifier = {
+        #good
+        global_export_commerce_modifier = 0.15
+        global_defensive = 0.1
+        #bad
+        army_maintenance_cost = 0.05
+    }
+    trigger = { tag = AUA }
+}
+galindia_heritage = {
+    modifier = {
+        #good
+        land_unit_attrition = -0.1
+        hostile_attrition = 0.5
+        #bad
+        global_commerce_modifier = -0.05
+    }
+    trigger = { tag = AES }
+}
+sudinoia_heritage = {
+    modifier = {
+        #good
+        light_cavalry_offensive = 0.1
+        manpower_recovery_speed = 0.05
+        #bad
+        research_points_modifier = -0.05
+    }
+    trigger = { tag = SUD }
+}
+veltia_heritage = {
+    modifier = {
+        #good
+        riverine_terrain_combat_bonus = 0.1
+        global_population_growth = 0.03
+        #bad
+        global_tax_modifier = -0.05
+    }
+    trigger = { tag = VEL }
+}
+venedia_heritage = {
+    modifier = {
+        #good
+        army_movement_speed = 0.05
+        enslavement_efficiency = 0.1
+        #bad
+        global_population_capacity_modifier = -0.05
+    }
+    trigger = { tag = VND }
+}
+saloia_heritage = {
+    modifier = {
+        #good
+        global_monthly_food_modifier = 0.1
+        global_tribesmen_happyness = 0.05
+        #bad
+        global_commerce_modifier = -0.05
+    }
+    trigger = { tag = SLO }
+}
+xiao_yuezhi_heritage = {
+    modifier = {
+        #good
+        mountain_combat_bonus = 0.15
+        global_tribesmen_output = 0.1
+
+        #bad
+        research_points_modifier = -0.1
+    }
+    trigger = { tag = XYZ }
+}
+alesia_heritage = {
+    modifier = {
+        #good
+        subject_loyalty = 10
+        garrison_size = 0.15
+
+        #bad
+        global_defensive = -0.1
+    }
+    trigger = { tag = ALS }
+}
+artemision_heritage = {
+    modifier = {
+        #good
+        global_freemen_output = 0.05
+        global_commerce_modifier = 0.1
+
+        #bad
+        agressive_expansion_impact = 0.1
+    }
+    trigger = { tag = ATM }
+}
+sakastan_heritage = {
+    modifier = {
+        #good
+        horse_archers_offensive = 0.1
+        global_monthly_food_modifier = 0.1
+
+        #bad
+        build_cost = 0.1
+    }
+    trigger = { tag = SKS }
+}
+eunus_heritage = {
+    modifier = {
+        #good
+        land_morale_modifier = 0.1
+        global_freemen_happyness = 0.08
+
+        #bad
+        global_slaves_output = -0.1
+    }
+    trigger = { tag = EUK }
+}
+sciria_heritage = {
+    modifier = {
+        #good
+        tribute_income_modifier = 0.15
+        recruit_general_cost_modifier = -0.15
+        #bad
+        general_loyalty = -5
+    }
+    trigger = { tag = SCI }
+}
+bregantia_heritage = {
+    modifier = {
+        #good
+        enslavement_efficiency = 0.1
+        army_movement_speed = 0.05
+        #bad
+        happiness_for_wrong_culture_modifier = -0.05
+    }
+    trigger = { tag = BRG }
+}
+licatia_heritage = {
+    modifier = {
+        #good
+        fort_limit = 1
+        riverine_terrain_combat_bonus = 0.1
+        #bad
+        build_cost = 0.05
+    }
+    trigger = { tag = VNN }
+}
+rucinatia_heritage = {
+    modifier = {
+        #good
+        global_tribesmen_output = 0.1
+        global_monthly_food_modifier = 0.05
+        #bad
+        research_points_modifier = -0.05
+    }
+    trigger = { tag = RUC }
+}
+estionia_heritage = {
+    modifier = {
+        #good
+        land_morale_modifier = 0.05
+        manpower_recovery_speed = 0.05
+        #bad
+        global_tax_modifier = -0.05
+    }
+    trigger = { tag = ESO }
+}
+cosuanetia_heritage = {
+    modifier = {
+        #good
+        global_export_commerce_modifier = 0.1
+        global_population_growth = 0.03
+        #bad
+        global_manpower_modifier = -0.05
+    }
+    trigger = { tag = COS }
+}
+catenatia_heritage = {
+    modifier = {
+        #good
+        global_monthly_food_modifier = 0.1
+        improve_relation_impact = 0.1
+        #bad
+        build_time = 0.1
+    }
+    trigger = { tag = CTN }
+}
+alaunia_heritage = {
+    modifier = {
+        #good
+        global_goods_from_slaves = -1
+        global_commerce_modifier = 0.1
+        #bad
+        global_population_growth = -0.02
+    }
+    trigger = { tag = ALN }
+}
+ambisontia_heritage = {
+    modifier = {
+        #good
+        global_tax_modifier = 0.1
+        monthly_wage_modifier = -0.05
+        #bad
+        improve_relation_cost_modifier = 0.1
+    }
+    trigger = { tag = BRE }
+}
+ambidravia_heritage = {
+    modifier = {
+        #good
+        hills_combat_bonus = 0.1
+        global_population_capacity_modifier = 0.05
+        #bad
+        global_commerce_modifier = -0.05
+    }
+    trigger = { tag = AID }
+}
+laiancia_heritage = {
+    modifier = {
+        #good
+        mountain_combat_bonus = 0.1
+        fort_maintenance_cost = -0.1
+        #bad
+        research_points_modifier = -0.05
+    }
+    trigger = { tag = LAI }
+}
+sevacia_heritage = {
+    modifier = {
+        #good
+        light_infantry_defensive = 0.1
+        global_tribesmen_happyness = 0.05
+        #bad
+        global_tax_modifier = -0.05
+    }
+    trigger = { tag = SVC }
+}
+tolistobogia_heritage = {
+    modifier = {
+        #good
+        happiness_for_wrong_culture_group_modifier = 0.06
+        global_start_experience = 5
+        #bad
+        cultural_integration_speed_modifier = -0.1
+    }
+    trigger = { tag = TOL }
+}
+trocmia_heritage = {
+    modifier = {
+        #good
+        tribute_income_modifier = 0.15
+        mercenary_land_maintenance_cost = -0.1
+        #bad
+        diplomatic_reputation = -1
+    }
+    trigger = { tag = TOI }
+}
+anartia_heritage = {
+    modifier = {
+        #good
+        forest_combat_bonus = 0.1
+        hostile_attrition = 0.5
+        #bad
+        global_pop_assimilation_speed_modifier = -0.1
+    }
+    trigger = { tag = ANA }
+}
+ercuniatia_heritage = {
+    modifier = {
+        #good
+        global_monthly_food_modifier = 0.1
+        light_cavalry_morale = 0.1
+        #bad
+        research_points_modifier = -0.05
+    }
+    trigger = { tag = HCN }
+}
+tauriscia_heritage = {
+    modifier = {
+        #good
+        improve_relation_impact = 0.15
+        diplomatic_relations = 1
+        #bad
+        global_defensive = -0.1
+    }
+    trigger = { tag = TSC }
+}
+carnia_heritage = {
+    modifier = {
+        #good
+        price_found_city_cost_modifier = -0.15
+        build_expensive_roads_cost_modifier = -0.3
+        #bad
+        land_morale_modifier = -0.05
+    }
+    trigger = { tag = KRN }
+}
+arabiatia_heritage = {
+    modifier = {
+        #good
+        global_monthly_food_modifier = 0.1
+        light_cavalry_offensive = 0.1
+        #bad
+        global_commerce_modifier = -0.05
+    }
+    trigger = { tag = AIA }
+}
+dindaria_heritage = {
+    modifier = {
+        #good
+        global_export_commerce_modifier = 0.1
+        hills_combat_bonus = 0.1
+        #bad
+        global_slaves_happyness = -0.05
+    }
+    trigger = { tag = DND }
+}
+celegeria_heritage = {
+    modifier = {
+        #good
+        riverine_terrain_combat_bonus = 0.1
+        global_capital_trade_routes = 1
+        #bad
+        fort_maintenance_cost = 0.1
+    }
+    trigger = { tag = CEL }
+}
+timachia_heritage = {
+    modifier = {
+        #good
+        light_cavalry_discipline = 0.05
+        manpower_recovery_speed = 0.05
+        #bad
+        global_tax_modifier = -0.05
+    }
+    trigger = { tag = TIM }
+}
+segestania_heritage = {
+    modifier = {
+        #good
+        global_import_commerce_modifier = 0.1
+        global_defensive = 0.1
+        #bad
+        global_manpower_modifier = -0.05
+    }
+    trigger = { tag = SEG }
+}
+cataria_heritage = {
+    modifier = {
+        #good
+        light_cavalry_movement_speed = 0.1
+        global_tribesmen_output = 0.1
+        #bad
+        global_commerce_modifier = -0.05
+    }
+    trigger = { tag = CAA }
+}
+breucia_heritage = {
+    modifier = {
+        #good
+        levy_size_multiplier = 0.1
+        cohort_reinforcement_speed = 0.15
+        #bad
+        civil_war_threshold = -0.05
+    }
+    trigger = { tag = BCI }
+}
+andizetia_heritage = {
+    modifier = {
+        #good
+        global_population_growth = 0.03
+        light_infantry_defensive = 0.1
+        #bad
+        global_tax_modifier = -0.05
+    }
+    trigger = { tag = ADZ }
+}
+amantinia_heritage = {
+    modifier = {
+        #good
+        improve_relation_cost_modifier = -0.15
+        global_manpower_modifier = 0.05
+        #bad
+        global_commerce_modifier = -0.05
+    }
+    trigger = { tag = AMA }
+}
+appulia_heritage = {
+    modifier = {
+        #good
+        land_morale_modifier = 0.1
+        omen_power = 0.15
+        #bad
+        global_population_growth = -0.02
+    }
+    trigger = { tag = APP }
+}
+albocensia_heritage = {
+    modifier = {
+        #good
+        global_manpower_modifier = 0.05
+        fort_maintenance_cost = -0.1
+        #bad
+        global_commerce_modifier = -0.05
+    }
+    trigger = { tag = ABN }
+}
+biephia_heritage = {
+    modifier = {
+        #good
+        plains_combat_bonus = 0.1
+        global_monthly_food_modifier = 0.05
+        #bad
+        research_points_modifier = -0.05
+    }
+    trigger = { tag = BIE }
+}
+ansamensia_heritage = {
+    modifier = {
+        #good
+        global_commerce_modifier = 0.1
+        light_infantry_defensive = 0.1
+        #bad
+        global_manpower_modifier = -0.05
+    }
+    trigger = { tag = ANS }
+}
+caucoensia_heritage = {
+    modifier = {
+        #good
+        global_nobles_output = 0.05
+        global_goods_from_slaves = -1
+        #bad
+        global_freemen_happyness = -0.05
+    }
+    trigger = { tag = CAC }
+}
+ratacensia_heritage = {
+    modifier = {
+        #good
+        forest_combat_bonus = 0.1
+        land_morale_recovery = 0.1
+        #bad
+        global_tax_modifier = -0.05
+    }
+    trigger = { tag = RAT }
+}
+bastia_heritage = {
+    modifier = {
+        #good
+        light_infantry_offensive = 0.1
+        garrison_size = 0.15
+        #bad
+        light_infantry_defensive = -0.1
+    }
+    trigger = { tag = TYR }
+}
+tilataeia_heritage = {
+    modifier = {
+        #good
+        global_defensive = 0.1
+        global_manpower_modifier = 0.05
+        #bad
+        subject_opinions = -10
+    }
+    trigger = { tag = TLT }
+}
+potulatensia_heritage = {
+    modifier = {
+        #good
+        global_tribesmen_output = 0.1
+        light_cavalry_defensive = 0.1
+        #bad
+        research_points_modifier = -0.05
+    }
+    trigger = { tag = POT }
+}
+athigannadu_heritage = {
+    modifier = {
+        #good
+        religious_tech_investment = 0.1
+        global_pop_conversion_speed_modifier = 0.1
+        #bad
+        land_morale_modifier = -0.05
+    }
+    trigger = { tag = TA1 }
+}
+oaymaannadu_heritage = {
+    modifier = {
+        #good
+        war_exhaustion = -0.03
+        stability_cost_modifier = -0.1
+        #bad
+        global_pop_promotion_speed_modifier = -0.1
+    }
+    trigger = { tag = RAY }
+}
+malinadu_heritage = {
+    modifier = {
+        #good
+        ship_capture_chance = 0.1
+        naval_damage_done = 0.1
+        #bad
+        global_import_commerce_modifier = -0.1
+    }
+    trigger = { tag = TA4 }
+}
+pullinadu_heritage = {
+    modifier = {
+        #good
+        light_infantry_jungle_combat_bonus = 0.15
+        enslavement_efficiency = 0.1
+        #bad
+        diplomatic_reputation = -2
+    }
+    trigger = { tag = TM3 }
+}
+mudhirmalai_heritage = {
+    modifier = {
+        #good
+        omen_power = 0.1
+        happiness_for_same_religion_modifier = 0.05
+        #bad
+        build_time = 0.1
+    }
+    trigger = { tag = TM7 }
+}
+mullurnadu_heritage = {
+    modifier = {
+        #good
+        monthly_legitimacy = 0.05
+        light_cavalry_maintenance_cost = -0.1
+        #bad
+        global_tax_modifier = -0.05
+    }
+    trigger = { tag = TA0 }
+}
+erumainadu_heritage = {
+    modifier = {
+        #good
+        global_monthly_food_modifier = 0.1
+        global_manpower_modifier = 0.05
+        #bad
+        global_commerce_modifier = -0.05
+    }
+    trigger = { tag = TA8 }
+}
+kudanadu_heritage = {
+    modifier = {
+        #good
+        warelephant_discipline = 0.05
+        global_population_capacity_modifier = 0.05
+        #bad
+        research_points_modifier = -0.05
+    }
+    trigger = { tag = TM1 }
+}
+karkanadu_heritage = {
+    modifier = {
+        #good
+        global_tax_modifier = 0.05
+        heavy_infantry_defensive = 0.1
+        #bad
+        global_manpower_modifier = -0.05
+    }
+    trigger = { tag = TM2 }
+}
+vellimalai_heritage = {
+    modifier = {
+        #good
+        jungle_combat_bonus = 0.1
+        hostile_attrition = 0.5
+        #bad
+        global_tax_modifier = -0.05
+    }
+    trigger = { tag = TM5 }
+}
+ambladia_heritage = {
+    modifier = {
+        #good
+        global_population_growth = 0.03
+        global_export_commerce_modifier = 0.1
+        #bad
+        global_monthly_food_modifier = -0.05
+    }
+    trigger = { tag = ABL }
+}
+isindia_heritage = {
+    modifier = {
+        #good
+        garrison_size = 0.15
+        diplomatic_relations = 1
+        #bad
+        global_manpower_modifier = -0.05
+    }
+    trigger = { tag = ISI }
+}
+cetis_heritage = {
+    modifier = {
+        #good
+        ship_cost = -0.1
+        global_tribesmen_output = 0.1
+        #bad
+        global_commerce_modifier = -0.05
+    }
+    trigger = { tag = KLT }
+}
+oroandia_heritage = {
+    modifier = {
+        #good
+        improve_relation_cost_modifier = -0.15
+        global_monthly_food_modifier = 0.05
+        #bad
+        land_morale_modifier = -0.05
+    }
+    trigger = { tag = ORO }
+}
+ormelia_heritage = {
+    modifier = {
+        #good
+        global_monthly_food_modifier = 0.1
+        global_tribesmen_happyness = 0.05
+        #bad
+        research_points_modifier = -0.05
+    }
+    trigger = { tag = OML }
+}
+tymandia_heritage = {
+    modifier = {
+        #good
+        military_tech_investment = 0.1
+        global_freemen_output = 0.05
+        #bad
+        global_commerce_modifier = -0.05
+    }
+    trigger = { tag = TYM }
+}
+atarantia_heritage = {
+    modifier = {
+        #good
+        character_loyalty = 3
+        camels_discipline = 0.1
+        #bad
+        global_population_growth = -0.02
+    }
+    trigger = { tag = ATA }
+}
+atlantia_heritage = {
+    modifier = {
+        #good
+        omen_power = 0.1
+        stability_cost_modifier = -0.1
+        #bad
+        global_monthly_food_modifier = -0.1
+    }
+    trigger = { tag = ATL }
+}
+pharusia_heritage = {
+    modifier = {
+        #good
+        land_unit_attrition = -0.1
+        light_cavalry_offensive = 0.1
+        #bad
+        price_found_city_cost_modifier = 0.15
+    }
+    trigger = { tag = PHU }
+}
+nigirtia_heritage = {
+    modifier = {
+        #good
+        archers_offensive = 0.1
+        global_export_commerce_modifier = 0.1
+        #bad
+        global_population_capacity_modifier = -0.05
+    }
+    trigger = { tag = NGT }
+}
+eburania_heritage = {
+    modifier = {
+        #good
+        global_export_commerce_modifier = 0.1
+        global_monthly_civilization = 0.02
+        #bad
+        global_manpower_modifier = -0.05
+    }
+    trigger = { tag = EBI }
+}
+vidarbha_heritage = {
+    modifier = {
+        #good
+        improve_relation_impact = 0.15
+        global_commerce_modifier = 0.1
+        #bad
+        omen_power = -0.05
+    }
+    trigger = { tag = VDP }
+}
+kaankezhunadu_heritage = {
+    modifier = {
+        #good
+        global_import_commerce_modifier = 0.15
+        global_capital_trade_routes = 1
+        #bad
+        global_defensive = -0.1
+    }
+    trigger = { tag = T10 }
+}
+punanadu_heritage = {
+    modifier = {
+        #good
+        land_morale_modifier = 0.05
+        warelephant_offensive = 0.05
+        #bad
+        global_commerce_modifier = -0.05
+    }
+    trigger = { tag = TM0 }
+}
+midob_heritage = {
+    modifier = {
+        #good
+        camels_movement_speed = 0.1
+        global_tribesmen_output = 0.1
+        #bad
+        global_population_growth = -0.02
+    }
+    trigger = { tag = MOB }
+}
+ein_heritage = {
+    modifier = {
+        #good
+        archers_offensive = 0.1
+        hostile_attrition = 0.5
+        #bad
+        global_commerce_modifier = -0.05
+    }
+    trigger = { tag = EIN }
+}
+sodari_heritage = {
+    modifier = {
+        #good
+        global_capital_trade_routes = 1
+        global_supply_limit_modifier = 0.1
+        #bad
+        global_population_capacity_modifier = -0.05
+    }
+    trigger = { tag = SOI }
+}
+sofyan_heritage = {
+    modifier = {
+        #good
+        global_freemen_output = 0.05
+        happiness_for_same_culture_modifier = 0.04
+        #bad
+        global_manpower_modifier = -0.05
+    }
+    trigger = { tag = SFY }
+}
+zankor_heritage = {
+    modifier = {
+        #good
+        global_monthly_food_modifier = 0.1
+        global_manpower_modifier = 0.05
+        #bad
+        research_points_modifier = -0.05
+    }
+    trigger = { tag = ZKO }
+}
+
+aquitaine_heritage = {
+    modifier = {
+        #good
+        global_tax_modifier = 0.1
+        global_citizen_output = 0.05
+
+        #bad
+        governor_loyalty = -5
+    }
+    trigger = { tag = AQT }
+}
+
+mediolania_heritage = {
+    modifier = {
+        #good
+        build_cost = -0.1
+        global_population_capacity_modifier = 0.1
+
+        #bad
+        war_score_cost = 0.1
+    }
+    trigger = { tag = MDL }
+}
+
+emesa_heritage = {
+    modifier = {
+        #good
+        omen_power = 0.1
+        archers_offensive = 0.1
+
+        #bad
+        diplomatic_reputation = -1
+    }
+    trigger = { tag = EMS }
+}
+
+shamsighiram_heritage = {
+    modifier = {
+        #good
+        global_pop_conversion_speed_modifier = 0.15
+        archers_discipline = 0.1
+
+        #bad
+        diplomatic_reputation = -1
+    }
+    trigger = { tag = SHM }
+}
+
+minoa_heritage = {
+    modifier = {
+        #good
+        global_population_capacity_modifier = 0.1
+        global_import_commerce_modifier = 0.2
+
+        #bad
+        global_defensive = -0.1
+    }
+    trigger = { tag = MNO }
+}
+
+osca_heritage = {
+    modifier = {
+        #good
+        happiness_for_same_culture_modifier = 0.1
+        cultural_integration_speed_modifier = 0.25
+
+        #bad
+        stability_monthly_change = -0.05
+    }
+    trigger = { tag = OSC }
+}
+
+sons_of_the_ant_heritage = {
+    modifier = {
+        #good
+        manpower_recovery_speed = 0.10
+        levy_size_multiplier = 0.25
+
+        #bad
+        global_monthly_food_modifier = -0.10
+    }
+    trigger = { tag = MYR }
+}
+
+kshaharata_heritage = {
+    modifier = {
+        #good
+        global_commerce_modifier = 0.1
+        happiness_for_same_culture_modifier = 0.05
+
+        #bad
+        character_loyalty = -5
+    }
+    trigger = { tag = KHR }
+}
+
+calliste_pirate_heritage = {
+    modifier = {
+        #good
+        liburnian_movement_speed = 0.15
+        recruit_mercenary_cost_modifier = -0.25
+
+        #bad
+        diplomatic_reputation = -2
+    }
+    trigger = {
+        tag = CLS
+        has_variable = calliste_pirate_haven
+    }
+}

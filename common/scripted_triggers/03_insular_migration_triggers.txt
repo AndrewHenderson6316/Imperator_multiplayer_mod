@@ -1,0 +1,14 @@
+﻿# An Insular people has left the British Isles behind
+insular_left_isles_trigger = {
+	custom_tooltip = {
+		text = insular_left_isles_tt
+		NOT = {
+			any_owned_province = {
+				OR = {
+					is_in_region = britain_region
+					is_in_region = caledonia_region
+				}
+			}
+		}
+	}
+}

@@ -81,4 +81,25 @@
 	nova_roma_color = rgb { 120 40 110 }
 	imperium_romaniae_color = rgb { 140 25 45 }
 	taprobane_color = rgb { 205 155 60 }
+	scoti_color = rgb { 30 95 80 }
+	llydaw_color = rgb { 70 72 85 }
+	britonia_color = rgb { 45 90 150 }
+	feni_color = rgb { 90 125 60 }
+	scotia_color = rgb { 35 55 115 }
+	autariatae_color = rgb { 140 25 50 }
+	kadmeia_color = rgb { 110 35 120 }
+	venedia_color = rgb { 165 60 95 }
+	hylleia_color = rgb { 185 45 40 }
+	brygia_color = rgb { 80 25 95 }
+	treres_color = rgb { 30 115 100 }
+	moeris_color = rgb { 70 150 130 }
+	nysa_color = rgb { 95 40 95 }
+	eleutheria_color = rgb { 150 35 35 }
+	costoboci_color = rgb { 115 75 45 }
+	daoi_color = rgb { 140 95 50 }
+	dacian_parthia_color = rgb { 125 80 40 }
+	banna_color = rgb { 90 60 45 }
+	pythagoreia_color = rgb { 85 65 55 }
+	zalmoxia_color = rgb { 105 90 50 }
+	kogaionon_color = rgb { 70 45 30 }
 }

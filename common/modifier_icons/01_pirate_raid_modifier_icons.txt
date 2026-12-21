@@ -1,0 +1,105 @@
+﻿# Icons for the auto-generated modifiers of the captives unit type (reuses the supply train icons)
+
+captives_discipline = {
+	positive = "gfx/interface/icons/modifiers/supply_train_discipline.dds"
+}
+
+captives_morale = {
+	positive = "gfx/interface/icons/modifiers/supply_train_morale.dds"
+}
+
+captives_offensive = {
+	positive = "gfx/interface/icons/modifiers/supply_train_offensive.dds"
+}
+
+captives_defensive = {
+	positive = "gfx/interface/icons/modifiers/supply_train_defensive.dds"
+}
+
+captives_cost = {
+	positive = "gfx/interface/icons/modifiers/supply_train_cost.dds"
+}
+
+captives_maintenance_cost = {
+	positive = "gfx/interface/icons/modifiers/supply_train_maintenance_cost.dds"
+}
+
+captives_movement_speed = {
+	positive = "gfx/interface/icons/modifiers/supply_train_movement_speed.dds"
+}
+
+captives_plains_combat_bonus = {
+	positive = "gfx/interface/icons/modifiers/supply_train_plains_combat_bonus.dds"
+}
+
+captives_mountain_combat_bonus = {
+	positive = "gfx/interface/icons/modifiers/supply_train_mountain_combat_bonus.dds"
+}
+
+captives_hills_combat_bonus = {
+	positive = "gfx/interface/icons/modifiers/supply_train_hills_combat_bonus.dds"
+}
+
+captives_desert_combat_bonus = {
+	positive = "gfx/interface/icons/modifiers/supply_train_desert_combat_bonus.dds"
+}
+
+captives_marsh_combat_bonus = {
+	positive = "gfx/interface/icons/modifiers/supply_train_marsh_combat_bonus.dds"
+}
+
+captives_jungle_combat_bonus = {
+	positive = "gfx/interface/icons/modifiers/supply_train_jungle_combat_bonus.dds"
+}
+
+captives_farmland_combat_bonus = {
+	positive = "gfx/interface/icons/modifiers/supply_train_farmland_combat_bonus.dds"
+}
+
+captives_forest_combat_bonus = {
+	positive = "gfx/interface/icons/modifiers/supply_train_forest_combat_bonus.dds"
+}
+
+captives_steppes_combat_bonus = {
+	positive = "gfx/interface/icons/modifiers/supply_train_steppes_combat_bonus.dds"
+}
+
+captives_ocean_combat_bonus = {
+	positive = "gfx/interface/icons/_default.dds"
+}
+
+captives_coastal_terrain_combat_bonus = {
+	positive = "gfx/interface/icons/_default.dds"
+}
+
+captives_riverine_terrain_combat_bonus = {
+	positive = "gfx/interface/icons/_default.dds"
+}
+
+captives_impassable_terrain_combat_bonus = {
+	positive = "gfx/interface/icons/_default.dds"
+}
+
+captives_desert_hills_combat_bonus = {
+	positive = "gfx/interface/icons/_default.dds"
+}
+
+captives_flood_plain_combat_bonus = {
+	positive = "gfx/interface/icons/_default.dds"
+}
+
+captives_oasis_combat_bonus = {
+	positive = "gfx/interface/icons/_default.dds"
+}
+
+# Pirate Slave Raid torch: vanilla icons kept for positive values, raid torch for negative values
+# (the raid modifiers use these at -0.001; vanilla never uses them negatively)
+local_hostile_food_multiplier = {
+	positive = "gfx/interface/icons/modifiers/local_hostile_food_multiplier.dds"
+	negative = "gfx/interface/icons/modifiers/raid_cost_modifier.dds"
+}
+
+naval_unit_attrition = {
+	positive = "gfx/interface/icons/modifiers/naval_unit_attrition.dds"
+	negative = "gfx/interface/icons/modifiers/raid_cost_modifier.dds"
+}

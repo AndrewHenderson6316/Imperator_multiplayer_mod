@@ -1,0 +1,56 @@
+﻿# Scoti
+scoti_road_of_the_sea = {
+	start_migration_cost_modifier = -0.375
+}
+
+# Llydaw
+llydaw_macsens_veterans = {
+	global_manpower_modifier = 0.10
+	land_morale_modifier = 0.05
+}
+
+llydaw_gathering_at_carnac = {
+	omen_power = 0.10
+}
+
+# Britonia
+britonia_eyes_on_eriu = {
+	improve_relation_impact = 0.20
+	global_import_commerce_modifier = 0.10
+}
+
+# Feni
+feni_school_mod = {
+	cultural_integration_speed_modifier = 0.25
+	research_points_modifier = 0.10
+}
+
+feni_green_mark = {
+	global_population_growth = 0.03
+	stability_monthly_change = 0.01
+}
+
+feni_horse_fairs_mod = {
+	global_export_commerce_modifier = 0.15
+}
+
+feni_horse_fair_province = {
+	base_resources = 1
+}
+
+# Scotia
+scotia_lia_fail = {
+	monthly_legitimacy = 0.10
+}
+
+scotia_seat_of_the_stone = {
+	local_population_capacity_modifier = 0.10
+}
+
+scotia_blood_of_pharaoh = {
+	monthly_legitimacy = 0.05
+}
+
+scotia_gods_of_the_gael = {
+	happiness_for_same_religion_modifier = 0.05
+}

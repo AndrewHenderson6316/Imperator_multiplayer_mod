@@ -1,0 +1,11 @@
+﻿# An Illyrian people has left Illyria behind
+illyrian_left_illyria_trigger = {
+	custom_tooltip = {
+		text = illyrian_left_illyria_tt
+		NOT = {
+			any_owned_province = {
+				is_in_region = illyria_region
+			}
+		}
+	}
+}

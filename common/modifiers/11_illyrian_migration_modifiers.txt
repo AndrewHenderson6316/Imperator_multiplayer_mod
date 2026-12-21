@@ -1,0 +1,64 @@
+﻿# Autariatae
+autariatae_frogs_and_mice = {
+	start_migration_cost_modifier = -0.375
+}
+
+# Kadmeia
+kadmeia_spartoi = {
+	global_manpower_modifier = 0.10
+	land_morale_modifier = 0.05
+}
+
+kadmeia_cadmean_letters = {
+	research_points_modifier = 0.10
+	global_monthly_civilization = 0.01
+}
+
+kadmeia_harmonias_necklace_mod = {
+	monthly_legitimacy = 0.10
+	diplomatic_reputation = 2
+}
+
+kadmeia_offering_at_delphi = {
+	omen_power = 0.10
+}
+
+# Venedia
+venedia_biskupin_stockade_mod = {
+	local_defensive = 0.25
+}
+
+venedia_amber_road_mod = {
+	global_export_commerce_modifier = 0.10
+	global_capital_trade_routes = 1
+}
+
+# Hylleia
+hylleia_heraclean_way_mod = {
+	army_movement_speed = 0.05
+	global_commerce_modifier = 0.05
+}
+
+hylleia_tomb_of_pyrene_mod = {
+	omen_power = 0.10
+	global_population_happiness = 0.03
+}
+
+hylleia_urns_of_the_fathers_mod = {
+	cultural_integration_speed_modifier = 0.15
+	global_population_growth = 0.02
+}
+
+# Brygia
+brygia_gold_of_midas_mod = {
+	global_commerce_modifier = 0.10
+}
+
+brygia_roses_of_bermion_mod = {
+	global_monthly_food_modifier = 0.10
+	global_population_growth = 0.02
+}
+
+brygia_mother_of_the_mountain_mod = {
+	omen_power = 0.15
+}

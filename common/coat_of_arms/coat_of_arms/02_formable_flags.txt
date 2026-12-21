@@ -1082,3 +1082,460 @@ TAPROBANE_FLAG = {
 		instance = { scale = { 0.7 0.7 } }
 	}
 }
+
+SCOTI_FLAG = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 25 85 70 }
+	color2 = rgb { 25 85 70 }
+
+	colored_emblem = {
+		texture = "ce_border_rug_01.tga"
+		color1 = rgb { 235 230 210 }
+		color2 = rgb { 25 85 70 }
+		instance = { }
+		instance = { rotation = 180 }
+	}
+
+	colored_emblem = {
+		texture = "ce_ship_01.dds"
+		color1 = rgb { 235 230 210 }
+		color2 = rgb { 180 175 160 }
+		instance = { scale = { 0.8 0.8 } }
+	}
+}
+
+LLYDAW_FLAG = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 25 25 30 }
+	color2 = rgb { 25 25 30 }
+
+	colored_emblem = {
+		texture = "ce_border_rug_01.tga"
+		color1 = rgb { 235 235 230 }
+		color2 = rgb { 25 25 30 }
+		instance = { }
+		instance = { rotation = 180 }
+	}
+
+	colored_emblem = {
+		texture = "ce_triskelion_02.dds"
+		color1 = rgb { 235 235 230 }
+		color2 = rgb { 180 180 175 }
+		instance = { scale = { 0.75 0.75 } }
+	}
+}
+
+BRITONIA_FLAG = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 35 80 145 }
+	color2 = rgb { 35 80 145 }
+
+	colored_emblem = {
+		texture = "ce_border_rug_01.tga"
+		color1 = rgb { 235 235 230 }
+		color2 = rgb { 35 80 145 }
+		instance = { }
+		instance = { rotation = 180 }
+	}
+
+	colored_emblem = {
+		texture = "ce_whirl_01.dds"
+		color1 = rgb { 235 235 230 }
+		color2 = rgb { 180 180 175 }
+		instance = { scale = { 0.75 0.75 } }
+	}
+}
+
+FENI_FLAG = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 80 115 50 }
+	color2 = rgb { 80 115 50 }
+
+	colored_emblem = {
+		texture = "ce_border_rug_01.tga"
+		color1 = rgb { 215 170 70 }
+		color2 = rgb { 80 115 50 }
+		instance = { }
+		instance = { rotation = 180 }
+	}
+
+	colored_emblem = {
+		texture = "ce_horse_02.dds"
+		color1 = rgb { 215 170 70 }
+		color2 = rgb { 160 120 45 }
+		instance = { scale = { 0.8 0.8 } }
+	}
+}
+
+SCOTIA_FLAG = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 25 40 100 }
+	color2 = rgb { 25 40 100 }
+
+	colored_emblem = {
+		texture = "ce_border_rug_01.tga"
+		color1 = rgb { 215 170 70 }
+		color2 = rgb { 25 40 100 }
+		instance = { }
+		instance = { rotation = 180 }
+	}
+
+	colored_emblem = {
+		texture = "ce_triskelion_01.dds"
+		color1 = rgb { 215 170 70 }
+		color2 = rgb { 160 120 45 }
+		instance = { scale = { 0.7 0.7 } }
+	}
+}
+
+AUTARIATAE_FLAG = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 140 25 50 }
+	color2 = rgb { 140 25 50 }
+
+	colored_emblem = {
+		texture = "ce_border_triangles_01.dds"
+		color1 = rgb { 220 175 70 }
+		color2 = rgb { 220 175 70 }
+		instance = { }
+		instance = { rotation = 180 }
+	}
+
+	colored_emblem = {
+		texture = "ce_illyrian_1.dds"
+		color1 = rgb { 220 175 70 }
+		color2 = rgb { 220 175 70 }
+		color3 = rgb { 120 80 30 }
+		instance = { scale = { 0.62 0.62 } }
+	}
+}
+
+KADMEIA_FLAG = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 110 35 120 }
+	color2 = rgb { 110 35 120 }
+
+	colored_emblem = {
+		texture = "ce_border_triangles_01.dds"
+		color1 = rgb { 220 175 70 }
+		color2 = rgb { 220 175 70 }
+		instance = { }
+		instance = { rotation = 180 }
+	}
+
+	colored_emblem = {
+		texture = "ce_snake_02.dds"
+		color1 = rgb { 220 175 70 }
+		color2 = rgb { 220 175 70 }
+		color3 = rgb { 120 80 30 }
+		instance = { scale = { 0.7 0.7 } }
+	}
+}
+
+VENEDIA_FLAG = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 165 60 95 }
+	color2 = rgb { 165 60 95 }
+
+	colored_emblem = {
+		texture = "ce_border_triangles_01.dds"
+		color1 = rgb { 220 175 70 }
+		color2 = rgb { 220 175 70 }
+		instance = { }
+		instance = { rotation = 180 }
+	}
+
+	colored_emblem = {
+		texture = "ce_star_8.dds"
+		color1 = rgb { 220 175 70 }
+		color2 = rgb { 220 175 70 }
+		color3 = rgb { 120 80 30 }
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+
+HYLLEIA_FLAG = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 185 45 40 }
+	color2 = rgb { 185 45 40 }
+
+	colored_emblem = {
+		texture = "ce_border_triangles_01.dds"
+		color1 = rgb { 220 175 70 }
+		color2 = rgb { 220 175 70 }
+		instance = { }
+		instance = { rotation = 180 }
+	}
+
+	colored_emblem = {
+		texture = "ce_snake_01.dds"
+		color1 = rgb { 220 175 70 }
+		color2 = rgb { 220 175 70 }
+		color3 = rgb { 120 80 30 }
+		instance = { scale = { 0.7 0.7 } }
+	}
+}
+
+BRYGIA_FLAG = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 80 25 95 }
+	color2 = rgb { 80 25 95 }
+
+	colored_emblem = {
+		texture = "ce_border_triangles_01.dds"
+		color1 = rgb { 220 175 70 }
+		color2 = rgb { 220 175 70 }
+		instance = { }
+		instance = { rotation = 180 }
+	}
+
+	colored_emblem = {
+		texture = "ce_flower_03.dds"
+		color1 = rgb { 220 175 70 }
+		color2 = rgb { 220 175 70 }
+		color3 = rgb { 120 80 30 }
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+
+TRERES_FLAG = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 30 115 100 }
+	color2 = rgb { 30 115 100 }
+
+	colored_emblem = {
+		texture = "ce_border_zigzag_02.dds"
+		color1 = rgb { 220 175 70 }
+		color2 = rgb { 220 175 70 }
+		instance = { }
+		instance = { rotation = 180 }
+	}
+
+	colored_emblem = {
+		texture = "ce_horse_01.dds"
+		color1 = rgb { 220 175 70 }
+		color2 = rgb { 220 175 70 }
+		color3 = rgb { 120 80 30 }
+		instance = { scale = { 0.7 0.7 } }
+	}
+}
+
+MOERIS_FLAG = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 70 150 130 }
+	color2 = rgb { 70 150 130 }
+
+	colored_emblem = {
+		texture = "ce_border_zigzag_02.dds"
+		color1 = rgb { 220 175 70 }
+		color2 = rgb { 220 175 70 }
+		instance = { }
+		instance = { rotation = 180 }
+	}
+
+	colored_emblem = {
+		texture = "ce_egyptian_04.dds"
+		color1 = rgb { 220 175 70 }
+		color2 = rgb { 220 175 70 }
+		color3 = rgb { 120 80 30 }
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+
+NYSA_FLAG = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 95 40 95 }
+	color2 = rgb { 95 40 95 }
+
+	colored_emblem = {
+		texture = "ce_border_leaves_01.dds"
+		color1 = rgb { 55 20 55 }
+		color2 = rgb { 220 175 70 }
+		instance = { }
+		instance = { rotation = 180 }
+	}
+
+	colored_emblem = {
+		texture = "ce_panther_01.dds"
+		color1 = rgb { 220 175 70 }
+		color2 = rgb { 220 175 70 }
+		color3 = rgb { 120 80 30 }
+		instance = { scale = { 0.7 0.7 } }
+	}
+}
+
+ELEUTHERIA_FLAG = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 150 35 35 }
+	color2 = rgb { 150 35 35 }
+
+	colored_emblem = {
+		texture = "ce_border_zigzag_02.dds"
+		color1 = rgb { 220 175 70 }
+		color2 = rgb { 220 175 70 }
+		instance = { }
+		instance = { rotation = 180 }
+	}
+
+	colored_emblem = {
+		texture = "ce_sword_01.dds"
+		color1 = rgb { 220 175 70 }
+		color2 = rgb { 220 175 70 }
+		color3 = rgb { 120 80 30 }
+		instance = { scale = { 0.7 0.7 } }
+	}
+}
+
+COSTOBOCI_FLAG = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 115 75 45 }
+	color2 = rgb { 115 75 45 }
+
+	colored_emblem = {
+		texture = "ce_border_checker_01.tga"
+		color1 = rgb { 215 170 80 }
+		color2 = rgb { 115 75 45 }
+		instance = { }
+		instance = { rotation = 180 }
+	}
+
+	colored_emblem = {
+		texture = "ce_dacian_01.dds"
+		color1 = rgb { 215 170 80 }
+		color2 = rgb { 215 170 80 }
+		color3 = rgb { 120 80 30 }
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+
+DAOI_FLAG = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 140 95 50 }
+	color2 = rgb { 140 95 50 }
+
+	colored_emblem = {
+		texture = "ce_border_checker_01.tga"
+		color1 = rgb { 215 170 80 }
+		color2 = rgb { 140 95 50 }
+		instance = { }
+		instance = { rotation = 180 }
+	}
+
+	colored_emblem = {
+		texture = "ce_wolf_01.dds"
+		color1 = rgb { 215 170 80 }
+		color2 = rgb { 215 170 80 }
+		color3 = rgb { 120 80 30 }
+		instance = { scale = { 0.75 0.75 } }
+	}
+}
+
+DACIAN_PARTHIA_FLAG = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 125 80 40 }
+	color2 = rgb { 125 80 40 }
+
+	colored_emblem = {
+		texture = "ce_border_checker_01.tga"
+		color1 = rgb { 215 170 80 }
+		color2 = rgb { 125 80 40 }
+		instance = { }
+		instance = { rotation = 180 }
+	}
+
+	colored_emblem = {
+		texture = "ce_parthia_symbol.dds"
+		color1 = rgb { 215 170 80 }
+		color2 = rgb { 215 170 80 }
+		color3 = rgb { 120 80 30 }
+		instance = { scale = { 0.75 0.75 } }
+	}
+}
+
+BANNA_FLAG = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 90 60 45 }
+	color2 = rgb { 90 60 45 }
+
+	colored_emblem = {
+		texture = "ce_border_checker_01.tga"
+		color1 = rgb { 215 170 80 }
+		color2 = rgb { 90 60 45 }
+		instance = { }
+		instance = { rotation = 180 }
+	}
+
+	colored_emblem = {
+		texture = "ce_dacian_03.dds"
+		color1 = rgb { 215 170 80 }
+		color2 = rgb { 215 170 80 }
+		color3 = rgb { 120 80 30 }
+		instance = { scale = { 0.7 0.7 } }
+	}
+}
+
+PYTHAGOREIA_FLAG = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 85 65 55 }
+	color2 = rgb { 85 65 55 }
+
+	colored_emblem = {
+		texture = "ce_border_checker_01.tga"
+		color1 = rgb { 215 170 80 }
+		color2 = rgb { 85 65 55 }
+		instance = { }
+		instance = { rotation = 180 }
+	}
+
+	colored_emblem = {
+		texture = "ce_circle_concentric_01.dds"
+		color1 = rgb { 215 170 80 }
+		color2 = rgb { 215 170 80 }
+		color3 = rgb { 120 80 30 }
+		instance = { scale = { 0.55 0.55 } }
+	}
+}
+
+ZALMOXIA_FLAG = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 105 90 50 }
+	color2 = rgb { 105 90 50 }
+
+	colored_emblem = {
+		texture = "ce_border_checker_01.tga"
+		color1 = rgb { 215 170 80 }
+		color2 = rgb { 105 90 50 }
+		instance = { }
+		instance = { rotation = 180 }
+	}
+
+	colored_emblem = {
+		texture = "ce_tree_01.dds"
+		color1 = rgb { 215 170 80 }
+		color2 = rgb { 215 170 80 }
+		color3 = rgb { 120 80 30 }
+		instance = { scale = { 0.7 0.7 } }
+	}
+}
+
+KOGAIONON_FLAG = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 70 45 30 }
+	color2 = rgb { 70 45 30 }
+
+	colored_emblem = {
+		texture = "ce_border_checker_01.tga"
+		color1 = rgb { 215 170 80 }
+		color2 = rgb { 70 45 30 }
+		instance = { }
+		instance = { rotation = 180 }
+	}
+
+	colored_emblem = {
+		texture = "ce_dacian_02.dds"
+		color1 = rgb { 215 170 80 }
+		color2 = rgb { 215 170 80 }
+		color3 = rgb { 120 80 30 }
+		instance = { scale = { 0.6 0.6 } }
+	}
+}

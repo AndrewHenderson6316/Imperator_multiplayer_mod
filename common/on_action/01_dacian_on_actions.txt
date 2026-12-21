@@ -1,0 +1,13 @@
+﻿# Zalmoxia: every new ruler gains the Immortal Soul
+on_ruler_change = {
+	events = {
+		dacian.2
+	}
+}
+
+# Kogaionon: winning the civil war against Decaeneus
+on_civil_war_won = {
+	events = {
+		decaeneus.3
+	}
+}

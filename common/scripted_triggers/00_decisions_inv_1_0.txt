@@ -84,6 +84,21 @@ is_tier_1_formable_trigger = {
 		tag = CTA #Carteia
 		tag = NVR #Nova Roma
 		tag = TPB #Taprobane
+		tag = LLY #Llydaw
+		tag = BRX #Britonia
+		tag = FEN #Feni
+		tag = SCT #Scotia
+		tag = KDM #Kadmeia
+		tag = VDA #Venedia
+		tag = HYL #Hylleia
+		tag = BYA #Brygia
+		tag = MRI #Moeris
+		tag = NYS #Nysa
+		tag = ETH #Eleutheria
+		tag = DAO #Daoi
+		tag = BNA #Banna
+		tag = PYT #Pythagoreia
+		tag = ZLM #Zalmoxia
 	}
 }
 
@@ -161,6 +176,7 @@ is_tier_2_formable_trigger = {
 		tag = AUS #Austrasia
 		tag = BGU #Burgundia
 		tag = WRM #Kingdom of Worms
+		tag = KGN #Kogaionon
 		tag = XYZ #Xiao Yuezhi
 		tag = ALS #Alesia
 		tag = AQT #Aquitaine

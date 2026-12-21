@@ -1,0 +1,7 @@
+﻿# Zalmoxia: the rulers of Zalmoxia live longer
+zalmoxia_immortal_soul = {
+	type = status
+
+	prominence = 20
+	health = 0.05
+}

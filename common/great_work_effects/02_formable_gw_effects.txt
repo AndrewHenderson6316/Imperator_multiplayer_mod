@@ -247,3 +247,85 @@ gw_effect_temple_of_sardus_pater = {
 		}
 	}
 }
+
+gw_effect_tower_of_breogan = {
+	icon = "gw_effect_religious_science_doctrine"
+	flags = {
+		"economic"
+	}
+	allow = {
+		always = no
+	}
+
+	great_work_tier_effect_modifiers = {
+		gw_effect_tower_of_breogan_tier_1 = {
+			great_work_effect_tier = gw_effect_tier_1
+			country_modifier = {
+				naval_morale_modifier = 0.025
+				global_export_commerce_modifier = 0.025
+			}
+		}
+		gw_effect_tower_of_breogan_tier_2 = {
+			great_work_effect_tier = gw_effect_tier_2
+			country_modifier = {
+				naval_morale_modifier = 0.05
+				global_export_commerce_modifier = 0.05
+			}
+		}
+		gw_effect_tower_of_breogan_tier_3 = {
+			great_work_effect_tier = gw_effect_tier_3
+			country_modifier = {
+				naval_morale_modifier = 0.075
+				global_export_commerce_modifier = 0.075
+			}
+		}
+		gw_effect_tower_of_breogan_tier_4 = {
+			great_work_effect_tier = gw_effect_tier_4
+			country_modifier = {
+				naval_morale_modifier = 0.1
+				global_export_commerce_modifier = 0.1
+			}
+		}
+	}
+}
+
+gw_effect_temple_of_dionysus_nysa = {
+	icon = "gw_effect_religious_science_doctrine"
+	flags = {
+		"religious"
+	}
+	allow = {
+		always = no
+	}
+
+	great_work_tier_effect_modifiers = {
+		gw_effect_temple_of_dionysus_nysa_tier_1 = {
+			great_work_effect_tier = gw_effect_tier_1
+			country_modifier = {
+				omen_power = 0.025
+				happiness_for_same_religion_modifier = 0.025
+			}
+		}
+		gw_effect_temple_of_dionysus_nysa_tier_2 = {
+			great_work_effect_tier = gw_effect_tier_2
+			country_modifier = {
+				omen_power = 0.05
+				happiness_for_same_religion_modifier = 0.05
+			}
+		}
+		gw_effect_temple_of_dionysus_nysa_tier_3 = {
+			great_work_effect_tier = gw_effect_tier_3
+			country_modifier = {
+				omen_power = 0.075
+				happiness_for_same_religion_modifier = 0.075
+			}
+		}
+		gw_effect_temple_of_dionysus_nysa_tier_4 = {
+			great_work_effect_tier = gw_effect_tier_4
+			country_modifier = {
+				omen_power = 0.1
+				happiness_for_same_religion_modifier = 0.1
+			}
+		}
+	}
+}

@@ -1,0 +1,79 @@
+﻿# Costoboci
+costoboci_road_to_eleusis = {
+	start_migration_cost_modifier = -0.375
+}
+
+# Decaeneus
+decaeneus_high_priest = {
+	omen_power = 0.10
+}
+
+decaeneus_law = {
+	stability_monthly_change = 0.02
+	global_commerce_modifier = -0.10
+}
+
+decaeneus_burebistas_peace = {
+	monthly_legitimacy = 0.10
+}
+
+decaeneus_replanted_vines = {
+	base_resources = 1
+}
+
+# Daoi
+daoi_dahae_riders = {
+	horse_archers_offensive = 0.10
+	light_cavalry_discipline = 0.05
+}
+
+# Banna
+banna_draco_howls = {
+	land_morale_modifier = 0.10
+	army_movement_speed = 0.10
+}
+
+banna_restless_host = {
+	stability_monthly_change = -0.02
+}
+
+banna_falx_mod = {
+	heavy_infantry_offensive = 0.10
+	discipline = 0.025
+}
+
+banna_garrison_mod = {
+	fort_limit = 1
+	garrison_size = 0.25
+}
+
+banna_cocidius_mod = {
+	land_morale_modifier = 0.05
+	omen_power = 0.10
+}
+
+# Pythagoreia
+pythagoreia_homakoeion_mod = {
+	research_points_modifier = 0.10
+	global_monthly_civilization = 0.01
+}
+
+pythagoreia_silence_mod = {
+	monthly_corruption = -0.05
+}
+
+pythagoreia_brotherhood = {
+	monthly_political_influence_modifier = 0.10
+	ruler_popularity_gain = 0.10
+}
+
+pythagoreia_open_teachings = {
+	research_points_modifier = 0.10
+	global_population_happiness = 0.03
+}
+
+# Zalmoxia
+zalmoxia_teachers_of_the_druids = {
+	omen_power = 0.10
+	diplomatic_reputation = 1
+}

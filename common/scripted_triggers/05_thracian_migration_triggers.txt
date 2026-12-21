@@ -1,0 +1,16 @@
+﻿# A Thracian people has left the Thracian homeland behind
+thracian_left_thrace_trigger = {
+	custom_tooltip = {
+		text = thracian_left_thrace_tt
+		NOT = {
+			any_owned_province = {
+				OR = {
+					is_in_region = thrace_region
+					is_in_region = moesia_region
+					is_in_region = moesia_s_region
+					is_in_region = bithynia_region
+				}
+			}
+		}
+	}
+}

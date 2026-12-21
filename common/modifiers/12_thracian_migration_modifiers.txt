@@ -1,0 +1,62 @@
+﻿# Treres
+treres_riders_of_the_storm = {
+	start_migration_cost_modifier = -0.375
+}
+
+# Moeris
+moeris_two_gods_mod = {
+	happiness_for_wrong_religion_modifier = 0.05
+}
+
+moeris_reclaimed_land = {
+	local_population_capacity_modifier = 0.20
+}
+
+moeris_thracian_dionysus = {
+	global_manpower_modifier = 0.10
+	land_morale_modifier = 0.05
+}
+
+moeris_dionysus_osiris = {
+	happiness_for_wrong_culture_modifier = 0.05
+	global_population_growth = 0.02
+}
+
+# Nysa
+nysa_ivy_mod = {
+	omen_power = 0.10
+}
+
+nysa_thiasos_mod = {
+	ruler_popularity_gain = 0.10
+	global_population_happiness = 0.03
+}
+
+nysa_temple_city_mod = {
+	local_happiness_for_same_religion_modifier = 0.10
+	local_population_capacity_modifier = 0.15
+}
+
+# Eleutheria
+eleutheria_ludus_mod = {
+	discipline = 0.025
+	global_start_experience = 10
+}
+
+eleutheria_vesuvius_mod = {
+	hostile_attrition = 1
+}
+
+eleutheria_vesuvius_fort_mod = {
+	local_defensive = 0.25
+}
+
+eleutheria_march_on_rome = {
+	land_morale_modifier = 0.10
+	siege_ability = 0.10
+}
+
+eleutheria_guard_the_free_land = {
+	global_defensive = 0.15
+	garrison_size = 0.25
+}

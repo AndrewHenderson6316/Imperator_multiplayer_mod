@@ -1,0 +1,88 @@
+﻿# Pirate Slave Raid: modifiers
+# Visual markers only for now: no real effects until we balance.
+# Imperator shows a modifier with the icon of its first effect, so each one carries a near-zero effect
+# whose negative icon is remapped to the vanilla raid torch in common/modifier_icons/01_pirate_raid_modifier_icons.txt.
+
+pirate_raid_target_0 = {
+	local_hostile_food_multiplier = -0.001 # torch icon carrier, no real effect
+}
+
+pirate_raid_target_1 = {
+	local_hostile_food_multiplier = -0.001 # torch icon carrier, no real effect
+}
+
+pirate_raid_target_2 = {
+	local_hostile_food_multiplier = -0.001 # torch icon carrier, no real effect
+}
+
+pirate_raid_target_3 = {
+	local_hostile_food_multiplier = -0.001 # torch icon carrier, no real effect
+}
+
+pirate_raid_target_4 = {
+	local_hostile_food_multiplier = -0.001 # torch icon carrier, no real effect
+}
+
+pirate_raid_target_5 = {
+	local_hostile_food_multiplier = -0.001 # torch icon carrier, no real effect
+}
+
+pirate_raid_target_6 = {
+	local_hostile_food_multiplier = -0.001 # torch icon carrier, no real effect
+}
+
+pirate_raid_target_7 = {
+	local_hostile_food_multiplier = -0.001 # torch icon carrier, no real effect
+}
+
+pirate_raid_target_8 = {
+	local_hostile_food_multiplier = -0.001 # torch icon carrier, no real effect
+}
+
+pirate_raid_target_9 = {
+	local_hostile_food_multiplier = -0.001 # torch icon carrier, no real effect
+}
+
+pirate_raid_raider_0 = {
+	naval_unit_attrition = -0.001 # torch icon carrier, no real effect
+}
+
+pirate_raid_raider_1 = {
+	naval_unit_attrition = -0.001 # torch icon carrier, no real effect
+}
+
+pirate_raid_raider_2 = {
+	naval_unit_attrition = -0.001 # torch icon carrier, no real effect
+}
+
+pirate_raid_raider_3 = {
+	naval_unit_attrition = -0.001 # torch icon carrier, no real effect
+}
+
+pirate_raid_raider_4 = {
+	naval_unit_attrition = -0.001 # torch icon carrier, no real effect
+}
+
+pirate_raid_raider_5 = {
+	naval_unit_attrition = -0.001 # torch icon carrier, no real effect
+}
+
+pirate_raid_raider_6 = {
+	naval_unit_attrition = -0.001 # torch icon carrier, no real effect
+}
+
+pirate_raid_raider_7 = {
+	naval_unit_attrition = -0.001 # torch icon carrier, no real effect
+}
+
+pirate_raid_raider_8 = {
+	naval_unit_attrition = -0.001 # torch icon carrier, no real effect
+}
+
+pirate_raid_raider_9 = {
+	naval_unit_attrition = -0.001 # torch icon carrier, no real effect
+}
+
+pirate_raid_recently_raided = {
+	local_hostile_food_multiplier = -0.001 # torch icon carrier, no real effect
+}
